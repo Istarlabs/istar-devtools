@@ -1,9 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Pascal Klose
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+// No console window behind the release build on Windows.
+#![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
+
 slint::include_modules!();
 mod config;
 mod nav_search;
+mod open_external;
 mod pages;
 mod units;
 
