@@ -12,6 +12,8 @@ fn get_desktop_environment() -> String {
         .unwrap_or_else(|_| "Unknown".to_string())
 }
 
+/// Names of all graphics adapters, via `lspci` on Linux.
+#[cfg(not(windows))]
 fn get_gpu_name() -> String {
     let output = std::process::Command::new("lspci")
         .output()
@@ -22,14 +24,53 @@ fn get_gpu_name() -> String {
         return "Unknown".to_string();
     };
 
-    output
+    let names: Vec<String> = output
         .lines()
-        .find(|l| {
+        .filter(|l| {
             l.contains("VGA") || l.contains("3D controller") || l.contains("Display controller")
         })
-        .and_then(|l| l.split(':').nth(2))
+        // "00:02.0 VGA compatible controller: Intel ..." - everything after the second colon.
+        .filter_map(|l| l.splitn(3, ':').nth(2))
         .map(|s| s.trim().to_string())
-        .unwrap_or_else(|| "Unknown".to_string())
+        .collect();
+
+    if names.is_empty() {
+        "Unknown".to_string()
+    } else {
+        names.join(", ")
+    }
+}
+
+/// Names of all graphics adapters (integrated and dedicated), via PowerShell on Windows.
+#[cfg(windows)]
+fn get_gpu_name() -> String {
+    use std::os::windows::process::CommandExt;
+
+    // CREATE_NO_WINDOW: no console flashing up behind the GUI.
+    let output = std::process::Command::new("powershell")
+        .args([
+            "-NoProfile",
+            "-Command",
+            "(Get-CimInstance Win32_VideoController).Name",
+        ])
+        .creation_flags(0x0800_0000)
+        .output()
+        .ok()
+        .and_then(|o| String::from_utf8(o.stdout).ok());
+
+    let names: Vec<&str> = output
+        .as_deref()
+        .unwrap_or_default()
+        .lines()
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .collect();
+
+    if names.is_empty() {
+        "Unknown".to_string()
+    } else {
+        names.join(", ")
+    }
 }
 
 pub fn register(app: &AppWindow) {
