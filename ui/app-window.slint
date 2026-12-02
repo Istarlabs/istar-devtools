@@ -105,22 +105,9 @@ export component AppWindow inherits Window {
     in-out property <AppPages> current-page: AppPages.Home;
     callback page-selected(AppPages);
 
-    VerticalLayout {
-        Rectangle {
-            height: 48px;
-            background: Theme.color-surface;
-
-            LineEdit {
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
-                width: min(420px, parent.width - 2 * Theme.space-lg);
-                placeholder-text: @tr("Search tools");
-                text <=> NavSearch.query;
-            }
-        }
-
-        HorizontalLayout {
-            menu := SideMenu {
+    // Columns: sidebar | (search row over page content)
+    HorizontalLayout {
+        menu := SideMenu {
                 model: [
                     { text: @tr("Get Started"), group: @tr("Start"), tags: "start welcome overview", image: IconSet.House, page: AppPages.Home },
                     { text: @tr("Base64"), group: @tr("Text & Encoding"), tags: "base64 encode decode binary text", image: IconSet.Binary, page: AppPages.Base64 },
@@ -168,9 +155,25 @@ export component AppWindow inherits Window {
                 }
             }
 
-            // Content area — pages fill the remaining space, no padding-left needed
+        VerticalLayout {
+            horizontal-stretch: 1;
+
             Rectangle {
-                horizontal-stretch: 1;
+                height: 48px;
+                background: Theme.color-surface;
+
+                LineEdit {
+                    x: (parent.width - self.width) / 2;
+                    y: (parent.height - self.height) / 2;
+                    width: min(420px, parent.width - 2 * Theme.space-lg);
+                    placeholder-text: @tr("Search tools");
+                    text <=> NavSearch.query;
+                }
+            }
+
+            // Page content fills the rest
+            Rectangle {
+                vertical-stretch: 1;
                 clip: true;
 
                 if current-page == AppPages.Home:         HomePage { }
