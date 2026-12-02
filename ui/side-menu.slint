@@ -4,9 +4,58 @@ import { IconSet, Icon, IconDisplay } from "@lucide";
 import { NavSearch } from "globals.slint";
 import { Theme } from "theme.slint";
 
+component NavRow inherits Rectangle {
+    in property <Icon> icon;
+    in property <bool> chevron: false;
+    in property <string> text;
+    in property <bool> bold: false;
+    in property <bool> collapsed;
+    callback clicked;
+
+    height: 36px;
+    border-radius: 4px;
+    background: ta.has-hover ? #2a2a2a : transparent;
+
+    IconDisplay {
+        icon: root.icon;
+        x: (62px - 2 * Theme.space-xs - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: 20px;
+        height: 20px;
+    }
+
+    if !collapsed: Text {
+        x: 50px;
+        width: parent.width - self.x - (root.chevron ? 24px : Theme.space-xs);
+        height: parent.height;
+        text: root.text;
+        font-size: Theme.font-md;
+        font-weight: root.bold ? 700 : 400;
+        color: ta.pressed ? Theme.color-nav-item-pressed : Theme.color-nav-item;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    if !collapsed && root.chevron: IconDisplay {
+        icon: IconSet.ChevronRight;
+        x: parent.width - self.width - Theme.space-xs;
+        y: (parent.height - self.height) / 2;
+        width: 16px;
+        height: 16px;
+    }
+
+    ta := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
 export component SideMenu inherits Rectangle {
     in property <length> base-width: 50px;
     in-out property <bool> collapsed: false;
+    // Category whose tools are listed; empty shows the category list.
+    in-out property <string> open-group: "";
     in property <[NavItem]> model;
     in property <length> expanded-width: 250px;
     // Extra room on the right edge so the ListView scrollbar does not overlap the icons when collapsed.
@@ -48,70 +97,36 @@ export component SideMenu inherits Rectangle {
             vertical-stretch: 1;
 
             VerticalLayout {
+                // Level 2: back row, then the tools of the open category.
+                if NavSearch.query == "" && open-group != "": NavRow {
+                    icon: IconSet.ChevronLeft;
+                    text: open-group;
+                    bold: true;
+                    collapsed: root.collapsed;
+                    clicked => {
+                        open-group = "";
+                    }
+                }
+
                 for item[idx] in model: VerticalLayout {
-                    // Group headers only in the unfiltered list; a search shows a flat list.
-                    if NavSearch.query == "" && idx > 0 && model[idx - 1].group != item.group: Rectangle {
-                        height: collapsed ? Theme.space-lg : 32px;
-
-                        if collapsed: Rectangle {
-                            y: (parent.height - self.height) / 2;
-                            height: 1px;
-                            width: base-width - Theme.space-md;
-                            x: Theme.space-xs;
-                            background: Theme.color-subtle;
-                        }
-
-                        if !collapsed: IconDisplay {
-                            icon: NavSearch.is-collapsed(item.group, NavSearch.collapsed) ? IconSet.ChevronRight : IconSet.ChevronDown;
-                            x: Theme.space-xs;
-                            y: parent.height - self.height - Theme.space-xs;
-                            height: 14px;
-                            width: 14px;
-                        }
-
-                        if !collapsed: Text {
-                            x: Theme.space-xs + 14px + Theme.space-xs;
-                            y: parent.height - self.height - Theme.space-xs;
-                            width: parent.width - self.x;
-                            text: item.group;
-                            font-size: Theme.font-xs;
-                            font-weight: 700;
-                            color: Theme.color-muted;
-                            overflow: elide;
-                        }
-
-                        TouchArea {
-                            clicked => {
-                                NavSearch.toggle-group(item.group);
-                            }
+                    // Level 1: one row per category (first item of each contiguous group).
+                    if NavSearch.query == "" && open-group == "" && (idx == 0 || model[idx - 1].group != item.group): NavRow {
+                        icon: item.image;
+                        text: item.group;
+                        chevron: true;
+                        collapsed: root.collapsed;
+                        clicked => {
+                            open-group = item.group;
                         }
                     }
 
-                    if NavSearch.query == "" ? !NavSearch.is-collapsed(item.group, NavSearch.collapsed) : NavSearch.matches(NavSearch.query, item.text + " " + item.group + " " + item.tags): Rectangle {
-                        height: base-width;
-                        property <color> fg: ta.pressed ? Theme.color-nav-item-pressed : ta.has-hover ? Theme.color-nav-item-hover : Theme.color-nav-item;
-
-                        IconDisplay {
-                            icon: item.image;
-                            x: Theme.space-xs;
-                            height: base-width - Theme.space-md;
-                            width: base-width - Theme.space-md;
-                        }
-
-                        Text {
-                            x: base-width;
-                            width: parent.width - base-width;
-                            text: item.text;
-                            font-size: base-width * 0.35;
-                            color: parent.fg;
-                            horizontal-alignment: left;
-                            vertical-alignment: center;
-                        }
-
-                        ta := TouchArea {
-                            clicked => {
-                                activated(item.page);
-                            }
+                    // Level 2 tools, or a flat filtered list while searching.
+                    if NavSearch.query == "" ? item.group == open-group : NavSearch.matches(NavSearch.query, item.text + " " + item.group + " " + item.tags): NavRow {
+                        icon: item.image;
+                        text: item.text;
+                        collapsed: root.collapsed;
+                        clicked => {
+                            activated(item.page);
                         }
                     }
                 }

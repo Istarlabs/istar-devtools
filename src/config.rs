@@ -101,9 +101,6 @@ impl AppPages {
 pub struct AppConfig {
     pub language: i32,
     pub last_page: i32,
-    /// Names of the collapsed navigation groups.
-    #[serde(default)]
-    pub collapsed_groups: Vec<String>,
 }
 
 impl AppConfig {
