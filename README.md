@@ -1,6 +1,6 @@
 # Dev Tools
 
-A developer toolbox for the desktop, written in Rust with Slint. It targets Linux with Wayland and works offline.
+A developer toolbox for the desktop, written in Rust with Slint. It runs on Linux (Wayland) and Windows and works offline.
 
 ## Tools
 
@@ -21,7 +21,11 @@ Requires a current stable Rust toolchain.
 cargo run --release
 ```
 
-The Slint UI is compiled by `build.rs`. Clipboard access uses the Wayland data-control protocol and file dialogs use the XDG portal, so a Wayland session with a portal is needed.
+The Slint UI is compiled by `build.rs`.
+
+On Linux, clipboard access uses the Wayland data-control protocol and file dialogs use the XDG portal, so a Wayland session with a portal is needed. On Windows the native clipboard and dialogs are used; the Systemd page is Linux-only and hidden there. A Windows executable can be cross-built from Linux with `cargo build --release --target x86_64-pc-windows-gnu`.
+
+Prebuilt packages (a Windows `.exe` and a Fedora RPM) are on the [releases page](https://github.com/Istarlabs/istar-devtools/releases).
 
 ## Development
 
