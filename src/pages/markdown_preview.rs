@@ -59,7 +59,7 @@ pub fn register(app: &AppWindow) {
         let page = markdown_preview::html_page(ui.global::<MarkdownState>().get_input().as_str());
         let path = std::env::temp_dir().join("istar-devtools-markdown-preview.html");
         if std::fs::write(&path, page).is_ok() {
-            let _ = std::process::Command::new("xdg-open").arg(&path).spawn();
+            crate::open_external::open_external(&path);
         }
     });
 }

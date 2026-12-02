@@ -62,6 +62,11 @@ export component SideMenu inherits Rectangle {
     in property <length> collapsed-width: base-width + Theme.space-md;
     callback activated(AppPages);
 
+    // The Systemd page drives `systemctl`, so it only exists on Linux.
+    pure function available(page: AppPages) -> bool {
+        return page != AppPages.Systemd || Platform.os == OperatingSystemType.linux;
+    }
+
     width: collapsed ? collapsed-width : expanded-width;
     vertical-stretch: 1;
 
@@ -110,7 +115,7 @@ export component SideMenu inherits Rectangle {
 
                 for item[idx] in model: VerticalLayout {
                     // Level 1: one row per category (first item of each contiguous group).
-                    if NavSearch.query == "" && open-group == "" && (idx == 0 || model[idx - 1].group != item.group): NavRow {
+                    if NavSearch.query == "" && open-group == "" && (idx == 0 || model[idx - 1].group != item.group) && available(item.page): NavRow {
                         icon: item.image;
                         text: item.group;
                         chevron: true;
@@ -121,7 +126,7 @@ export component SideMenu inherits Rectangle {
                     }
 
                     // Level 2 tools, or a flat filtered list while searching.
-                    if NavSearch.query == "" ? item.group == open-group : NavSearch.matches(NavSearch.query, item.text + " " + item.group + " " + item.tags): NavRow {
+                    if available(item.page) && (NavSearch.query == "" ? item.group == open-group : NavSearch.matches(NavSearch.query, item.text + " " + item.group + " " + item.tags)): NavRow {
                         icon: item.image;
                         text: item.text;
                         collapsed: root.collapsed;

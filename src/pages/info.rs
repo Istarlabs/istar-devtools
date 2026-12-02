@@ -43,8 +43,6 @@ pub fn register(app: &AppWindow) {
         .set_deps(ModelRc::new(VecModel::from(deps)));
 
     app.global::<LicenseState>().on_open_url(|url| {
-        let _ = std::process::Command::new("xdg-open")
-            .arg(url.as_str())
-            .spawn();
+        crate::open_external::open_external(url.as_str());
     });
 }
