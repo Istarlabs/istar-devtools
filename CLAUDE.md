@@ -30,6 +30,8 @@ The build step compiles Slint UI files via `build.rs`, which uses `slint-build` 
 
 This project targets Wayland on Linux. The Slint backend is `backend-winit-wayland` with `renderer-femtovg-wgpu`, which renders through Vulkan on Linux (Slint excludes wgpu's GL backend) and DX12/Vulkan on Windows; there is deliberately no OpenGL fallback. The clipboard crate (`arboard`) is configured with `wayland-data-control`. The file dialog (`rfd`) uses `xdg-portal`.
 
+**Windows build and `cargo update`:** `wgpu-hal` 28 needs its `gpu-allocator` on `windows 0.62`, but Cargo resolves `gpu-allocator` (which accepts `>=0.53, <=0.62`) to the `windows 0.61` that `accesskit_windows` brings, and the dx12 backend then fails to compile (#21). Cargo.lock has that edge pointed at `windows 0.62.2` by hand. After any `cargo update`, check `rg -A10 '^name = "gpu-allocator"' Cargo.lock` and `cargo build --release --locked --target x86_64-pc-windows-gnu`.
+
 ## Architecture
 
 This is a desktop developer toolbox GUI app built with **Rust + Slint**. The UI is declarative (`.slint` files), and the logic lives in Rust.
