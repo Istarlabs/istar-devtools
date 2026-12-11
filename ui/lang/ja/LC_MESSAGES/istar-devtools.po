@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-11 11:14+0000\n"
+"POT-Creation-Date: 2026-12-11 12:01+0000\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1818,3 +1818,1184 @@ msgstr "正規化A:"
 #: ui/pages/vector-calculator.slint:823
 msgid "View:"
 msgstr "表示:"
+
+#: src/pages/base64.rs:20
+msgid "Invalid base64"
+msgstr "無効な Base64"
+
+#: src/pages/calculator.rs:174
+#, rust-format
+msgid "Error: {}"
+msgstr "エラー: {}"
+
+#: src/pages/cidr.rs:76
+msgid "The split prefix must be a number"
+msgstr "分割プレフィックスは数値で指定してください"
+
+#: src/pages/color_image_converter.rs:258
+#, rust-format
+msgid "Failed to load: {}"
+msgstr "読み込みに失敗しました: {}"
+
+#: src/pages/color_image_converter.rs:276
+msgid "No image loaded"
+msgstr "画像が読み込まれていません"
+
+#: src/pages/color_image_converter.rs:294
+msgid "Resize width/height must be positive integers"
+msgstr "リサイズの幅・高さは正の整数で指定してください"
+
+#: src/pages/color_image_converter.rs:344
+#, rust-format
+msgid "Saved to {}"
+msgstr "{} に保存しました"
+
+#: src/pages/color_image_converter.rs:348
+#, rust-format
+msgid "Save failed: {}"
+msgstr "保存に失敗しました: {}"
+
+#: src/pages/css_tools.rs:52 src/pages/security.rs:41
+#, rust-format
+msgid "{} must be a number"
+msgstr "{} は数値で指定してください"
+
+#: src/pages/css_tools.rs:74
+msgid "Root size"
+msgstr "ルートサイズ"
+
+#: src/pages/css_tools.rs:75
+msgid "Parent size"
+msgstr "親サイズ"
+
+#: src/pages/css_tools.rs:76
+msgid "Viewport width"
+msgstr "ビューポート幅"
+
+#: src/pages/css_tools.rs:79
+msgid "Viewport height"
+msgstr "ビューポート高さ"
+
+#: src/pages/formatter.rs:145 src/pages/schema_validator.rs:192
+#, rust-format
+msgid "line {}: {}"
+msgstr "{} 行目: {}"
+
+#: src/pages/formatter.rs:159
+msgid "Minify is not supported for YAML"
+msgstr "YAML は圧縮に対応していません"
+
+#: src/pages/hex_viewer.rs:147
+msgid "clipboard (text)"
+msgstr "クリップボード (テキスト)"
+
+#: src/pages/hex_viewer.rs:166
+msgid "clipboard (hex)"
+msgstr "クリップボード (16 進)"
+
+#: src/pages/hex_viewer.rs:237
+msgid "No match"
+msgstr "一致なし"
+
+#: src/pages/id_tools.rs:72 src/pages/security.rs:88
+#, rust-format
+msgid "Count must be between 1 and {}"
+msgstr "個数は 1 から {} の間で指定してください"
+
+#: src/pages/id_tools.rs:88
+msgid "Length must be a number"
+msgstr "長さは数値で指定してください"
+
+#: src/pages/id_tools.rs:159
+msgid "Not a Unix timestamp or a recognised date (UTC)"
+msgstr "Unix タイムスタンプでも認識できる日付でもありません (UTC)"
+
+#: src/pages/id_tools.rs:166
+msgid "First ID at that time"
+msgstr "その時刻の最初の ID"
+
+#: src/pages/jwt.rs:133
+msgid "Token must have three dot-separated segments"
+msgstr "トークンはドットで区切られた 3 つの部分が必要です"
+
+#: src/pages/jwt.rs:136
+#, rust-format
+msgid "Header: {}"
+msgstr "ヘッダー: {}"
+
+#: src/pages/jwt.rs:137
+#, rust-format
+msgid "Payload: {}"
+msgstr "ペイロード: {}"
+
+#: src/pages/jwt.rs:141
+#, rust-format
+msgid "Signature: {}"
+msgstr "署名: {}"
+
+#: src/pages/jwt.rs:198
+#, rust-format
+msgid "Payload JSON: {}"
+msgstr "ペイロード JSON: {}"
+
+#: src/pages/qr_code.rs:102
+msgid "Input is empty"
+msgstr "入力が空です"
+
+#: src/pages/random_generator.rs:59
+msgid "Invalid length."
+msgstr "無効な長さです。"
+
+#: src/pages/random_generator.rs:63 src/pages/random_generator.rs:93
+msgid "Invalid count."
+msgstr "無効な個数です。"
+
+#: src/pages/random_generator.rs:73
+msgid "Select at least one character set."
+msgstr "文字セットを 1 つ以上選択してください。"
+
+#: src/pages/random_generator.rs:101 src/pages/random_generator.rs:118
+msgid "Invalid minimum."
+msgstr "無効な最小値です。"
+
+#: src/pages/random_generator.rs:105 src/pages/random_generator.rs:122
+msgid "Invalid maximum."
+msgstr "無効な最大値です。"
+
+#: src/pages/random_generator.rs:108
+msgid "Minimum must be < maximum."
+msgstr "最小値は最大値より小さくしてください。"
+
+#: src/pages/random_generator.rs:125
+msgid "Minimum must be <= maximum."
+msgstr "最小値は最大値以下にしてください。"
+
+#: src/pages/regex_tester.rs:47
+msgid "Replace preview"
+msgstr "置換のプレビュー"
+
+#: src/pages/regex_tester.rs:53
+msgid "No matches"
+msgstr "一致なし"
+
+#: src/pages/regex_tester.rs:54
+msgid "1 match found"
+msgstr "1 件見つかりました"
+
+#: src/pages/regex_tester.rs:55
+#, rust-format
+msgid "{} matches found"
+msgstr "{} 件見つかりました"
+
+#: src/pages/schema_validator.rs:66
+#, rust-format
+msgid "Document JSON: {}"
+msgstr "ドキュメント JSON: {}"
+
+#: src/pages/schema_validator.rs:71
+#, rust-format
+msgid "Schema JSON: {}"
+msgstr "スキーマ JSON: {}"
+
+#: src/pages/schema_validator.rs:83
+#, rust-format
+msgid "Document YAML: {}"
+msgstr "ドキュメント YAML: {}"
+
+#: src/pages/schema_validator.rs:89
+#, rust-format
+msgid "Schema: {}"
+msgstr "スキーマ: {}"
+
+#: src/pages/schema_validator.rs:103
+#, rust-format
+msgid "Invalid schema: {}"
+msgstr "無効なスキーマ: {}"
+
+#: src/pages/schema_validator.rs:146 src/units/path_query.rs:14
+#: src/units/path_query.rs:32
+#, rust-format
+msgid "Document: {}"
+msgstr "ドキュメント: {}"
+
+#: src/pages/system_info.rs:12 src/pages/system_info.rs:24
+#: src/pages/system_info.rs:38 src/pages/system_info.rs:70
+#: src/pages/system_info.rs:99 src/pages/system_info.rs:115
+#: src/pages/system_info.rs:116 src/pages/system_info.rs:117
+msgid "Unknown"
+msgstr "不明"
+
+#: src/pages/systemd.rs:52
+#, rust-format
+msgid "Saved {}"
+msgstr "{} を保存しました"
+
+#: src/pages/systemd.rs:70
+msgid "Cannot determine the config directory"
+msgstr "設定ディレクトリを特定できません"
+
+#: src/pages/systemd.rs:104
+#, rust-format
+msgid "Installed, but enabling {} failed: {}"
+msgstr "インストールしましたが、{} の有効化に失敗しました: {}"
+
+#: src/pages/systemd.rs:265
+#, rust-format
+msgid "Next: {}"
+msgstr "次回: {}"
+
+#: src/pages/uuid_generator.rs:102
+msgid "Name required for v3."
+msgstr "v3 には名前が必要です。"
+
+#: src/pages/uuid_generator.rs:109
+msgid "Name required for v5."
+msgstr "v5 には名前が必要です。"
+
+#: src/pages/uuid_generator.rs:115
+msgid "Unknown version."
+msgstr "不明なバージョンです。"
+
+#: src/pages/vector_calculator.rs:173
+#, rust-format
+msgid "Scalar: {}"
+msgstr "スカラー: {}"
+
+#: src/pages/vector_calculator.rs:200
+#, rust-format
+msgid "Normal: {}"
+msgstr "法線: {}"
+
+#: src/units/certificate.rs:54
+#, rust-format
+msgid "expired {} day(s) ago"
+msgstr "{} 日前に期限切れ"
+
+#: src/units/certificate.rs:56
+#, rust-format
+msgid "expires in {} day(s)"
+msgstr "あと {} 日で期限切れ"
+
+#: src/units/certificate.rs:84
+#, rust-format
+msgid "Not a valid certificate: {}"
+msgstr "有効な証明書ではありません: {}"
+
+#: src/units/certificate.rs:86
+msgid "Subject"
+msgstr "サブジェクト"
+
+#: src/units/certificate.rs:87
+msgid "Issuer"
+msgstr "発行者"
+
+#: src/units/certificate.rs:89
+msgid "Self-signed"
+msgstr "自己署名"
+
+#: src/units/certificate.rs:89
+msgid "yes (subject equals issuer)"
+msgstr "はい (サブジェクトと発行者が同一)"
+
+#: src/units/certificate.rs:91
+msgid "Serial"
+msgstr "シリアル番号"
+
+#: src/units/certificate.rs:97
+msgid "Not before"
+msgstr "有効期間の開始"
+
+#: src/units/certificate.rs:98
+msgid "Not after"
+msgstr "有効期間の終了"
+
+#: src/units/certificate.rs:100
+msgid "not valid yet"
+msgstr "まだ有効ではありません"
+
+#: src/units/certificate.rs:104
+msgid "Status"
+msgstr "状態"
+
+#: src/units/certificate.rs:108
+msgid "Signature algorithm"
+msgstr "署名アルゴリズム"
+
+#: src/units/certificate.rs:116
+msgid "unknown size"
+msgstr "サイズ不明"
+
+#: src/units/certificate.rs:120
+msgid "Public key"
+msgstr "公開鍵"
+
+#: src/units/certificate.rs:126
+msgid "Subject alt. names"
+msgstr "サブジェクト代替名"
+
+#: src/units/certificate.rs:130
+msgid "CA"
+msgstr "CA"
+
+#: src/units/certificate.rs:132
+msgid "not a CA"
+msgstr "CA ではない"
+
+#: src/units/certificate.rs:135
+#, rust-format
+msgid ", path length {}"
+msgstr "、パス長 {}"
+
+#: src/units/certificate.rs:137
+msgid "Basic constraints"
+msgstr "基本制約"
+
+#: src/units/certificate.rs:140
+msgid "Key usage"
+msgstr "キー使用法"
+
+#: src/units/certificate.rs:158
+msgid "Extended key usage"
+msgstr "拡張キー使用法"
+
+#: src/units/certificate.rs:170
+#, rust-format
+msgid "Invalid PEM: {}"
+msgstr "無効な PEM: {}"
+
+#: src/units/certificate.rs:172
+msgid "No PEM block found (expected -----BEGIN ...-----)"
+msgstr "PEM ブロックが見つかりません (-----BEGIN ...----- が必要です)"
+
+#: src/units/certificate.rs:179
+#, rust-format
+msgid "Block {}"
+msgstr "ブロック {}"
+
+#: src/units/certificate.rs:189 src/units/hex_viewer.rs:130
+msgid "Size"
+msgstr "サイズ"
+
+#: src/units/certificate.rs:190
+#, rust-format
+msgid "{} bytes (DER)"
+msgstr "{} バイト (DER)"
+
+#: src/units/certificate.rs:193
+msgid "Note"
+msgstr "注記"
+
+#: src/units/certificate.rs:193
+msgid "Private key: contents are not shown"
+msgstr "秘密鍵: 内容は表示しません"
+
+#: src/units/cidr.rs:95
+msgid "The netmask is not contiguous"
+msgstr "ネットマスクが連続していません"
+
+#: src/units/cidr.rs:100
+#, rust-format
+msgid "The prefix length must be between 0 and {}"
+msgstr "プレフィックス長は 0 から {} の間で指定してください"
+
+#: src/units/cidr.rs:128 src/units/cidr.rs:155
+msgid "Unspecified"
+msgstr "未指定"
+
+#: src/units/cidr.rs:130 src/units/cidr.rs:157
+msgid "Loopback"
+msgstr "ループバック"
+
+#: src/units/cidr.rs:132
+msgid "Private (RFC 1918)"
+msgstr "プライベート (RFC 1918)"
+
+#: src/units/cidr.rs:134
+msgid "Shared address space (CGNAT, RFC 6598)"
+msgstr "共有アドレス空間 (CGNAT、RFC 6598)"
+
+#: src/units/cidr.rs:136
+msgid "Link-local"
+msgstr "リンクローカル"
+
+#: src/units/cidr.rs:138 src/units/cidr.rs:159
+msgid "Multicast"
+msgstr "マルチキャスト"
+
+#: src/units/cidr.rs:140 src/units/cidr.rs:191
+msgid "Broadcast"
+msgstr "ブロードキャスト"
+
+#: src/units/cidr.rs:145
+msgid "Documentation (TEST-NET)"
+msgstr "ドキュメント用 (TEST-NET)"
+
+#: src/units/cidr.rs:147
+msgid "Reserved"
+msgstr "予約済み"
+
+#: src/units/cidr.rs:149
+msgid "Public"
+msgstr "パブリック"
+
+#: src/units/cidr.rs:161
+msgid "Unique local (fc00::/7)"
+msgstr "ユニークローカル (fc00::/7)"
+
+#: src/units/cidr.rs:163
+msgid "Link-local (fe80::/10)"
+msgstr "リンクローカル (fe80::/10)"
+
+#: src/units/cidr.rs:165
+msgid "Documentation (2001:db8::/32)"
+msgstr "ドキュメント用 (2001:db8::/32)"
+
+#: src/units/cidr.rs:167
+msgid "Global unicast"
+msgstr "グローバルユニキャスト"
+
+#: src/units/cidr.rs:188
+msgid "Netmask"
+msgstr "ネットマスク"
+
+#: src/units/cidr.rs:189
+msgid "Wildcard"
+msgstr "ワイルドカード"
+
+#: src/units/cidr.rs:206
+msgid "First host"
+msgstr "最初のホスト"
+
+#: src/units/cidr.rs:207
+msgid "Last host"
+msgstr "最後のホスト"
+
+#: src/units/cidr.rs:208
+msgid "Addresses"
+msgstr "アドレス数"
+
+#: src/units/cidr.rs:209
+msgid "Usable hosts"
+msgstr "利用可能なホスト数"
+
+#: src/units/cidr.rs:211
+msgid "Scope"
+msgstr "スコープ"
+
+#: src/units/cidr.rs:229
+#, rust-format
+msgid "The new prefix must be between {} and {}"
+msgstr "新しいプレフィックスは {} から {} の間で指定してください"
+
+#: src/units/compression.rs:89
+#, rust-format
+msgid "Not valid compressed data: {}"
+msgstr "有効な圧縮データではありません: {}"
+
+#: src/units/compression.rs:92
+#, rust-format
+msgid "The data expands to more than {} MiB; refusing to decompress it"
+msgstr "展開後のデータが {} MiB を超えるため、展開しません"
+
+#: src/units/compression.rs:160
+msgid "The input is neither hex nor Base64"
+msgstr "入力は 16 進でも Base64 でもありません"
+
+#: src/units/css_tools.rs:47
+#, rust-format
+msgid "Unknown unit {}"
+msgstr "不明な単位 {}"
+
+#: src/units/css_tools.rs:57
+msgid "Root size, parent size and viewport must be positive numbers"
+msgstr "ルートサイズ・親サイズ・ビューポートは正の数で指定してください"
+
+#: src/units/css_tools.rs:134
+msgid "Contrast ratio"
+msgstr "コントラスト比"
+
+#: src/units/css_tools.rs:137
+msgid "AA, normal text (4.5)"
+msgstr "AA、通常テキスト (4.5)"
+
+#: src/units/css_tools.rs:138
+msgid "AA, large text (3)"
+msgstr "AA、大きいテキスト (3)"
+
+#: src/units/css_tools.rs:139
+msgid "AAA, normal text (7)"
+msgstr "AAA、通常テキスト (7)"
+
+#: src/units/css_tools.rs:140
+msgid "AAA, large text (4.5)"
+msgstr "AAA、大きいテキスト (4.5)"
+
+#: src/units/hex_viewer.rs:66
+msgid "No hex digits given"
+msgstr "16 進数字がありません"
+
+#: src/units/hex_viewer.rs:68
+#, rust-format
+msgid "Not valid hex: {}"
+msgstr "有効な 16 進ではありません: {}"
+
+#: src/units/hex_viewer.rs:97
+msgid "PNG image"
+msgstr "PNG 画像"
+
+#: src/units/hex_viewer.rs:98
+msgid "JPEG image"
+msgstr "JPEG 画像"
+
+#: src/units/hex_viewer.rs:99 src/units/hex_viewer.rs:100
+msgid "GIF image"
+msgstr "GIF 画像"
+
+#: src/units/hex_viewer.rs:101
+msgid "PDF document"
+msgstr "PDF 文書"
+
+#: src/units/hex_viewer.rs:102
+msgid "ZIP archive (also docx, xlsx, jar, apk)"
+msgstr "ZIP アーカイブ (docx、xlsx、jar、apk を含む)"
+
+#: src/units/hex_viewer.rs:103
+msgid "gzip data"
+msgstr "gzip データ"
+
+#: src/units/hex_viewer.rs:104
+msgid "ELF executable"
+msgstr "ELF 実行ファイル"
+
+#: src/units/hex_viewer.rs:105
+msgid "DOS/Windows executable"
+msgstr "DOS/Windows 実行ファイル"
+
+#: src/units/hex_viewer.rs:106
+msgid "BMP image"
+msgstr "BMP 画像"
+
+#: src/units/hex_viewer.rs:107
+msgid "RIFF container (WAV, WebP, AVI)"
+msgstr "RIFF コンテナー (WAV、WebP、AVI)"
+
+#: src/units/hex_viewer.rs:108
+msgid "Ogg media"
+msgstr "Ogg メディア"
+
+#: src/units/hex_viewer.rs:109
+msgid "MP3 audio (ID3 tag)"
+msgstr "MP3 音声 (ID3 タグ)"
+
+#: src/units/hex_viewer.rs:110
+msgid "FLAC audio"
+msgstr "FLAC 音声"
+
+#: src/units/hex_viewer.rs:111
+msgid "xz data"
+msgstr "xz データ"
+
+#: src/units/hex_viewer.rs:112
+msgid "bzip2 data"
+msgstr "bzip2 データ"
+
+#: src/units/hex_viewer.rs:113
+msgid "7-Zip archive"
+msgstr "7-Zip アーカイブ"
+
+#: src/units/hex_viewer.rs:114
+msgid "Zstandard data"
+msgstr "Zstandard データ"
+
+#: src/units/hex_viewer.rs:115
+msgid "SQLite database"
+msgstr "SQLite データベース"
+
+#: src/units/hex_viewer.rs:116
+msgid "PEM text"
+msgstr "PEM テキスト"
+
+#: src/units/hex_viewer.rs:117
+msgid "RTF document"
+msgstr "RTF 文書"
+
+#: src/units/hex_viewer.rs:118
+msgid "Java class / Mach-O universal binary"
+msgstr "Java クラス / Mach-O ユニバーサルバイナリ"
+
+#: src/units/hex_viewer.rs:129
+#, rust-format
+msgid "{} bytes ({})"
+msgstr "{} バイト ({})"
+
+#: src/units/hex_viewer.rs:132
+msgid "Type"
+msgstr "種類"
+
+#: src/units/hex_viewer.rs:135
+msgid "valid UTF-8"
+msgstr "有効な UTF-8"
+
+#: src/units/hex_viewer.rs:136
+#, rust-format
+msgid "invalid at offset {}"
+msgstr "オフセット {} で無効"
+
+#: src/units/hex_viewer.rs:140
+msgid "UTF-8 byte order mark"
+msgstr "UTF-8 バイトオーダーマーク"
+
+#: src/units/hex_viewer.rs:142
+msgid "UTF-16 byte order mark"
+msgstr "UTF-16 バイトオーダーマーク"
+
+#: src/units/hex_viewer.rs:148
+msgid "Line endings"
+msgstr "改行コード"
+
+#: src/units/hex_viewer.rs:154
+msgid "mixed"
+msgstr "混在"
+
+#: src/units/id_tools.rs:53
+msgid "The first character must be 0-7 (the value exceeds 128 bits)"
+msgstr "最初の文字は 0-7 にしてください (値が 128 ビットを超えます)"
+
+#: src/units/id_tools.rs:68 src/units/id_tools.rs:153
+msgid "out of range"
+msgstr "範囲外"
+
+#: src/units/id_tools.rs:73 src/units/id_tools.rs:156
+msgid "Unix (ms)"
+msgstr "Unix (ミリ秒)"
+
+#: src/units/id_tools.rs:75
+msgid "Randomness"
+msgstr "ランダム部"
+
+#: src/units/id_tools.rs:78
+msgid "As UUID"
+msgstr "UUID として"
+
+#: src/units/id_tools.rs:93
+msgid "The alphabet needs between 2 and 255 characters"
+msgstr "アルファベットは 2 から 255 文字にしてください"
+
+#: src/units/id_tools.rs:99
+msgid "The alphabet must not repeat characters"
+msgstr "アルファベットに重複した文字を含めないでください"
+
+#: src/units/id_tools.rs:113
+msgid "The length must be between 1 and 1024"
+msgstr "長さは 1 から 1024 の間で指定してください"
+
+#: src/units/id_tools.rs:141
+msgid "The custom epoch must be a Unix timestamp in milliseconds"
+msgstr "カスタムエポックはミリ秒単位の Unix タイムスタンプで指定してください"
+
+#: src/units/id_tools.rs:158
+msgid "Worker (5 bit)"
+msgstr "ワーカー (5 ビット)"
+
+#: src/units/id_tools.rs:162
+msgid "Process (5 bit)"
+msgstr "プロセス (5 ビット)"
+
+#: src/units/id_tools.rs:166
+msgid "Machine (10 bit)"
+msgstr "マシン (10 ビット)"
+
+#: src/units/id_tools.rs:169
+msgid "Sequence"
+msgstr "シーケンス"
+
+#: src/units/id_tools.rs:177
+msgid "The time is outside the 41-bit range of this epoch"
+msgstr "時刻がこのエポックの 41 ビット範囲外です"
+
+#: src/units/path_query.rs:45
+msgid "element"
+msgstr "要素"
+
+#: src/units/path_query.rs:46
+msgid "attribute"
+msgstr "属性"
+
+#: src/units/path_query.rs:47
+msgid "text"
+msgstr "テキスト"
+
+#: src/units/path_query.rs:48
+msgid "node"
+msgstr "ノード"
+
+#: src/units/path_query.rs:52
+msgid "result"
+msgstr "結果"
+
+#: src/units/security.rs:73
+#, rust-format
+msgid "Key is not valid hex: {}"
+msgstr "キーが有効な 16 進ではありません: {}"
+
+#: src/units/security.rs:137
+msgid "Select at least one character class"
+msgstr "文字クラスを 1 つ以上選択してください"
+
+#: src/units/security.rs:141
+#, rust-format
+msgid "The length must be at least {} to include every selected class"
+msgstr "選択したすべてのクラスを含めるには長さを {} 以上にしてください"
+
+#: src/units/security.rs:146
+msgid "The length must be at most 1024"
+msgstr "長さは 1024 以下にしてください"
+
+#: src/units/security.rs:191
+msgid "The number of words must be between 1 and 32"
+msgstr "単語数は 1 から 32 の間で指定してください"
+
+#: src/units/string_escape.rs:150
+#, rust-format
+msgid "Expected {} hex digit(s) in the escape sequence"
+msgstr "エスケープシーケンスに 16 進数字が {} 桁必要です"
+
+#: src/units/string_escape.rs:170 src/units/string_escape.rs:256
+#: src/units/string_escape.rs:298
+msgid "The text ends with a lone backslash"
+msgstr "テキストが単独のバックスラッシュで終わっています"
+
+#: src/units/string_escape.rs:201
+msgid "Expected } to close \\u{...}"
+msgstr "\\u{...} を閉じる } が必要です"
+
+#: src/units/string_escape.rs:226
+#, rust-format
+msgid "Unknown escape sequence \\{}"
+msgstr "不明なエスケープシーケンス \\{}"
+
+#: src/units/string_escape.rs:232
+msgid "Invalid surrogate pair"
+msgstr "無効なサロゲートペア"
+
+#: src/units/string_escape.rs:239
+msgid "Unexpected low surrogate"
+msgstr "予期しない下位サロゲート"
+
+#: src/units/string_escape.rs:241
+msgid "Not a valid Unicode scalar value"
+msgstr "有効な Unicode スカラー値ではありません"
+
+#: src/units/string_escape.rs:246
+msgid "The text ends after a high surrogate"
+msgstr "テキストが上位サロゲートの後で終わっています"
+
+#: src/units/string_escape.rs:280
+msgid "Unterminated single quote"
+msgstr "閉じられていない単一引用符"
+
+#: src/units/string_escape.rs:292 src/units/string_escape.rs:295
+msgid "Unterminated double quote"
+msgstr "閉じられていない二重引用符"
+
+#: src/units/systemd.rs:48 src/units/systemd.rs:205
+msgid "Name may only contain letters, digits and - _ . @"
+msgstr "名前に使えるのは英字・数字と - _ . @ だけです"
+
+#: src/units/systemd.rs:52
+msgid "Image is required"
+msgstr "イメージを指定してください"
+
+#: src/units/systemd.rs:245
+msgid "Command is required"
+msgstr "コマンドを指定してください"
+
+#: src/units/systemd.rs:250
+msgid "The command must start with an absolute path (e.g. /usr/bin/true)"
+msgstr "コマンドは絶対パスで始めてください (例: /usr/bin/true)"
+
+#: src/units/systemd.rs:254
+msgid "Schedule is required"
+msgstr "スケジュールを指定してください"
+
+#: src/units/systemd.rs:258
+msgid "Randomized delay must be a number of seconds"
+msgstr "ランダム遅延は秒数で指定してください"
+
+#: src/units/systemd.rs:367
+msgid "Source and target directory are required"
+msgstr "元ディレクトリと保存先ディレクトリを指定してください"
+
+#: src/units/systemd.rs:371
+msgid "Paths must not contain quotes, $, backticks, backslashes or %"
+msgstr "パスに引用符、$、バッククォート、バックスラッシュ、% は使えません"
+
+#: src/units/systemd.rs:375
+msgid "The target directory must be an absolute path"
+msgstr "保存先ディレクトリは絶対パスで指定してください"
+
+#: src/units/systemd.rs:383
+msgid "Retention must be a number of days"
+msgstr "保持期間は日数で指定してください"
+
+#: src/units/systemd.rs:397
+msgid "The source must be an absolute path"
+msgstr "元は絶対パスで指定してください"
+
+#: src/units/systemd.rs:399
+msgid "The source must be an absolute path to a directory"
+msgstr "元はディレクトリへの絶対パスで指定してください"
+
+#: src/units/systemd.rs:407
+msgid "Volume name may only contain letters, digits and - _ . @"
+msgstr "ボリューム名に使えるのは英字・数字と - _ . @ だけです"
+
+#: src/units/systemd.rs:470
+msgid "Invalid file name"
+msgstr "無効なファイル名"
+
+#: src/units/systemd.rs:481
+#, rust-format
+msgid "replaced {}"
+msgstr "{} を置き換えました"
+
+#: src/units/systemd.rs:483
+#, rust-format
+msgid "installed {}"
+msgstr "{} をインストールしました"
+
+#: src/units/systemd.rs:488
+#, rust-format
+msgid "Files written, but daemon-reload failed: {}"
+msgstr "ファイルは書き込みましたが、daemon-reload に失敗しました: {}"
+
+#: src/units/timestamp.rs:132
+msgid "just now"
+msgstr "たった今"
+
+#: src/units/timestamp.rs:133
+#, rust-format
+msgid "{} seconds"
+msgstr "{} 秒"
+
+#: src/units/timestamp.rs:135
+msgid "1 minute"
+msgstr "1 分"
+
+#: src/units/timestamp.rs:136
+#, rust-format
+msgid "{} minutes"
+msgstr "{} 分"
+
+#: src/units/timestamp.rs:139
+msgid "1 hour"
+msgstr "1 時間"
+
+#: src/units/timestamp.rs:140
+#, rust-format
+msgid "{} hours"
+msgstr "{} 時間"
+
+#: src/units/timestamp.rs:143
+msgid "1 day"
+msgstr "1 日"
+
+#: src/units/timestamp.rs:144
+#, rust-format
+msgid "{} days"
+msgstr "{} 日"
+
+#: src/units/timestamp.rs:147
+msgid "1 month"
+msgstr "1 か月"
+
+#: src/units/timestamp.rs:148
+#, rust-format
+msgid "{} months"
+msgstr "{} か月"
+
+#: src/units/timestamp.rs:151
+msgid "1 year"
+msgstr "1 年"
+
+#: src/units/timestamp.rs:152
+#, rust-format
+msgid "{} years"
+msgstr "{} 年"
+
+#: src/units/timestamp.rs:156
+#, rust-format
+msgid "{} ago"
+msgstr "{}前"
+
+#: src/units/timestamp.rs:158
+#, rust-format
+msgid "in {}"
+msgstr "{}後"
+
+#: src/units/timestamp.rs:171
+msgid "Not a Unix timestamp or a recognised date"
+msgstr "Unix タイムスタンプでも認識できる日付でもありません"
+
+#: src/units/timestamp.rs:175
+msgid "Unix (seconds)"
+msgstr "Unix (秒)"
+
+#: src/units/timestamp.rs:179
+msgid "Unix (milliseconds)"
+msgstr "Unix (ミリ秒)"
+
+#: src/units/timestamp.rs:183
+#, rust-format
+msgid "{} (ISO 8601)"
+msgstr "{} (ISO 8601)"
+
+#: src/units/timestamp.rs:184
+#, rust-format
+msgid "{} (RFC 2822)"
+msgstr "{} (RFC 2822)"
+
+#: src/units/timestamp.rs:185
+msgid "Relative"
+msgstr "相対"
+
+#: src/units/unit_converter.rs:19
+msgid "Millimeter"
+msgstr "ミリメートル"
+
+#: src/units/unit_converter.rs:20
+msgid "Centimeter"
+msgstr "センチメートル"
+
+#: src/units/unit_converter.rs:21
+msgid "Meter"
+msgstr "メートル"
+
+#: src/units/unit_converter.rs:22
+msgid "Kilometer"
+msgstr "キロメートル"
+
+#: src/units/unit_converter.rs:23
+msgid "Inch"
+msgstr "インチ"
+
+#: src/units/unit_converter.rs:24
+msgid "Foot"
+msgstr "フィート"
+
+#: src/units/unit_converter.rs:25
+msgid "Yard"
+msgstr "ヤード"
+
+#: src/units/unit_converter.rs:26
+msgid "Mile"
+msgstr "マイル"
+
+#: src/units/unit_converter.rs:27
+msgid "Nautical Mile"
+msgstr "海里"
+
+#: src/units/unit_converter.rs:31
+msgid "Milligram"
+msgstr "ミリグラム"
+
+#: src/units/unit_converter.rs:32
+msgid "Gram"
+msgstr "グラム"
+
+#: src/units/unit_converter.rs:33
+msgid "Kilogram"
+msgstr "キログラム"
+
+#: src/units/unit_converter.rs:34
+msgid "Tonne"
+msgstr "トン"
+
+#: src/units/unit_converter.rs:35
+msgid "Ounce"
+msgstr "オンス"
+
+#: src/units/unit_converter.rs:36
+msgid "Pound"
+msgstr "ポンド"
+
+#: src/units/unit_converter.rs:37
+msgid "Stone"
+msgstr "ストーン"
+
+#: src/units/unit_converter.rs:41
+msgid "Celsius"
+msgstr "摂氏"
+
+#: src/units/unit_converter.rs:42
+msgid "Fahrenheit"
+msgstr "華氏"
+
+#: src/units/unit_converter.rs:43
+msgid "Kelvin"
+msgstr "ケルビン"
+
+#: src/units/unit_converter.rs:47
+msgid "Meter per second"
+msgstr "メートル毎秒"
+
+#: src/units/unit_converter.rs:48
+msgid "Kilometer per hour"
+msgstr "キロメートル毎時"
+
+#: src/units/unit_converter.rs:49
+msgid "Mile per hour"
+msgstr "マイル毎時"
+
+#: src/units/unit_converter.rs:50
+msgid "Knot"
+msgstr "ノット"
+
+#: src/units/unit_converter.rs:51
+msgid "Foot per second"
+msgstr "フィート毎秒"
+
+#: src/units/unit_converter.rs:55
+msgid "Square millimeter"
+msgstr "平方ミリメートル"
+
+#: src/units/unit_converter.rs:56
+msgid "Square centimeter"
+msgstr "平方センチメートル"
+
+#: src/units/unit_converter.rs:57
+msgid "Square meter"
+msgstr "平方メートル"
+
+#: src/units/unit_converter.rs:58
+msgid "Square kilometer"
+msgstr "平方キロメートル"
+
+#: src/units/unit_converter.rs:59
+msgid "Square inch"
+msgstr "平方インチ"
+
+#: src/units/unit_converter.rs:60
+msgid "Square foot"
+msgstr "平方フィート"
+
+#: src/units/unit_converter.rs:61
+msgid "Square yard"
+msgstr "平方ヤード"
+
+#: src/units/unit_converter.rs:62
+msgid "Acre"
+msgstr "エーカー"
+
+#: src/units/unit_converter.rs:63
+msgid "Hectare"
+msgstr "ヘクタール"
+
+#: src/units/unit_converter.rs:64
+msgid "Square mile"
+msgstr "平方マイル"
+
+#: src/units/unit_converter.rs:69
+msgid "Milliliter"
+msgstr "ミリリットル"
+
+#: src/units/unit_converter.rs:70
+msgid "Liter"
+msgstr "リットル"
+
+#: src/units/unit_converter.rs:71
+msgid "Cubic meter"
+msgstr "立方メートル"
+
+#: src/units/unit_converter.rs:72
+msgid "Cubic centimeter"
+msgstr "立方センチメートル"
+
+#: src/units/unit_converter.rs:73
+msgid "Fluid ounce (US)"
+msgstr "液量オンス (米)"
+
+#: src/units/unit_converter.rs:74
+msgid "Cup (US)"
+msgstr "カップ (米)"
+
+#: src/units/unit_converter.rs:75
+msgid "Pint (US)"
+msgstr "パイント (米)"
+
+#: src/units/unit_converter.rs:76
+msgid "Quart (US)"
+msgstr "クォート (米)"
+
+#: src/units/unit_converter.rs:77
+msgid "Gallon (US)"
+msgstr "ガロン (米)"
+
+#: src/units/unit_converter.rs:78
+msgid "Tablespoon (US)"
+msgstr "大さじ (米)"
+
+#: src/units/unit_converter.rs:79
+msgid "Teaspoon (US)"
+msgstr "小さじ (米)"
+
+#: src/units/unit_converter.rs:84
+msgid "Millisecond"
+msgstr "ミリ秒"
+
+#: src/units/unit_converter.rs:85
+msgid "Second"
+msgstr "秒"
+
+#: src/units/unit_converter.rs:89
+msgid "Week"
+msgstr "週"
+
+#: src/units/unit_converter.rs:90
+msgid "Month (avg)"
+msgstr "月 (平均)"
+
+#: src/units/unit_converter.rs:91
+msgid "Year"
+msgstr "年"
+
+#: src/units/url_tools.rs:58
+msgid "The decoded bytes are not valid UTF-8"
+msgstr "デコードしたバイト列は有効な UTF-8 ではありません"
+
+#: src/units/url_tools.rs:65
+msgid "Scheme"
+msgstr "スキーム"
+
+#: src/units/url_tools.rs:67
+msgid "User"
+msgstr "ユーザー"
+
+#: src/units/url_tools.rs:73
+msgid "Host"
+msgstr "ホスト"
+
+#: src/units/url_tools.rs:77
+msgid " (default)"
+msgstr " (既定)"
+
+#: src/units/url_tools.rs:81
+msgid "Port"
+msgstr "ポート"
+
+#: src/units/url_tools.rs:83
+msgid "Path"
+msgstr "パス"
+
+#: src/units/url_tools.rs:85
+msgid "Query"
+msgstr "クエリ"
+
+#: src/units/url_tools.rs:88
+msgid "Fragment"
+msgstr "フラグメント"
+
+#: src/units/url_tools.rs:91
+#, rust-format
+msgid "Param: {}"
+msgstr "パラメーター: {}"

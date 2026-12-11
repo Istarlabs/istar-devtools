@@ -45,11 +45,11 @@ impl ContainerSpec {
     pub fn render(&self) -> Result<String, String> {
         let name = self.name.trim();
         if !is_valid_name(name) {
-            return Err("Name may only contain letters, digits and - _ . @".to_string());
+            return Err(tr!("Name may only contain letters, digits and - _ . @"));
         }
         let image = self.image.trim();
         if image.is_empty() {
-            return Err("Image is required".to_string());
+            return Err(tr!("Image is required"));
         }
 
         let mut out = String::new();
@@ -202,7 +202,7 @@ fn checked_name(name: &str) -> Result<&str, String> {
     if is_valid_name(name) {
         Ok(name)
     } else {
-        Err("Name may only contain letters, digits and - _ . @".to_string())
+        Err(tr!("Name may only contain letters, digits and - _ . @"))
     }
 }
 
@@ -242,20 +242,20 @@ impl TimerSpec {
         checked_name(&self.name)?;
         let command = self.command.trim();
         if command.is_empty() {
-            return Err("Command is required".to_string());
+            return Err(tr!("Command is required"));
         }
         let program = command.trim_start_matches(['-', '@', ':', '+', '!']);
         if !program.starts_with('/') {
-            return Err(
-                "The command must start with an absolute path (e.g. /usr/bin/true)".to_string(),
-            );
+            return Err(tr!(
+                "The command must start with an absolute path (e.g. /usr/bin/true)"
+            ));
         }
         if self.schedule.trim().is_empty() {
-            return Err("Schedule is required".to_string());
+            return Err(tr!("Schedule is required"));
         }
         let delay = self.randomized_delay.trim();
         if !delay.is_empty() && delay.parse::<u64>().is_err() {
-            return Err("Randomized delay must be a number of seconds".to_string());
+            return Err(tr!("Randomized delay must be a number of seconds"));
         }
         Ok(())
     }
@@ -364,15 +364,15 @@ impl BackupSpec {
         let source = self.source.trim();
         let target = self.target_directory.trim();
         if source.is_empty() || target.is_empty() {
-            return Err("Source and target directory are required".to_string());
+            return Err(tr!("Source and target directory are required"));
         }
         if ![source, target].iter().all(|text| is_shell_safe(text)) {
-            return Err(
-                "Paths must not contain quotes, $, backticks, backslashes or %".to_string(),
-            );
+            return Err(tr!(
+                "Paths must not contain quotes, $, backticks, backslashes or %"
+            ));
         }
         if !target.starts_with('/') {
-            return Err("The target directory must be an absolute path".to_string());
+            return Err(tr!("The target directory must be an absolute path"));
         }
         let keep = self.keep_days.trim();
         let keep_days = if keep.is_empty() {
@@ -380,7 +380,7 @@ impl BackupSpec {
         } else {
             Some(
                 keep.parse::<u32>()
-                    .map_err(|_| "Retention must be a number of days".to_string())?,
+                    .map_err(|_| tr!("Retention must be a number of days"))?,
             )
         };
 
@@ -394,18 +394,18 @@ impl BackupSpec {
                 let path = source.trim_end_matches('/');
                 let (parent, base) = path
                     .rsplit_once('/')
-                    .ok_or_else(|| "The source must be an absolute path".to_string())?;
+                    .ok_or_else(|| tr!("The source must be an absolute path"))?;
                 if !path.starts_with('/') || base.is_empty() {
-                    return Err("The source must be an absolute path to a directory".to_string());
+                    return Err(tr!("The source must be an absolute path to a directory"));
                 }
                 let parent = if parent.is_empty() { "/" } else { parent };
                 script.push_str(&format!("tar -caf \"$f\" -C \"{parent}\" \"{base}\""));
             }
             BackupSource::PodmanVolume => {
                 if !is_valid_name(source) {
-                    return Err(
-                        "Volume name may only contain letters, digits and - _ . @".to_string()
-                    );
+                    return Err(tr!(
+                        "Volume name may only contain letters, digits and - _ . @"
+                    ));
                 }
                 script.push_str(&format!(
                     "podman volume export {source} | {} > \"$f\"",
@@ -467,7 +467,7 @@ pub fn user_unit_dir() -> Option<PathBuf> {
 pub fn install_units(dir: &Path, units: &[(&str, &str)]) -> Result<String, String> {
     for (file_name, _) in units {
         if file_name.contains('/') || file_name.starts_with('.') {
-            return Err("Invalid file name".to_string());
+            return Err(tr!("Invalid file name"));
         }
     }
     std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
@@ -477,15 +477,15 @@ pub fn install_units(dir: &Path, units: &[(&str, &str)]) -> Result<String, Strin
         let target = dir.join(file_name);
         let replaced = target.exists();
         std::fs::write(&target, content).map_err(|e| format!("{}: {e}", target.display()))?;
-        written.push(format!(
-            "{} {}",
-            if replaced { "replaced" } else { "installed" },
-            target.display()
-        ));
+        written.push(if replaced {
+            tr!("replaced {}", target.display())
+        } else {
+            tr!("installed {}", target.display())
+        });
     }
 
     systemctl_user(&["daemon-reload"])
-        .map_err(|e| format!("Files written, but daemon-reload failed: {e}"))?;
+        .map_err(|e| tr!("Files written, but daemon-reload failed: {}", e))?;
     Ok(format!("{}; reloaded the user manager", written.join(", ")))
 }
 

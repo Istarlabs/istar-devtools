@@ -126,20 +126,36 @@ pub fn parse_date(text: &str, zone: Zone) -> Option<DateTime<Utc>> {
 pub fn relative(now: DateTime<Utc>, instant: DateTime<Utc>) -> String {
     let seconds = (instant - now).num_seconds();
     let magnitude = seconds.unsigned_abs();
-    let (value, unit) = match magnitude {
-        0..5 => return "just now".to_string(),
-        5..60 => (magnitude, "second"),
-        60..3_600 => (magnitude / 60, "minute"),
-        3_600..86_400 => (magnitude / 3_600, "hour"),
-        86_400..2_592_000 => (magnitude / 86_400, "day"),
-        2_592_000..31_536_000 => (magnitude / 2_592_000, "month"),
-        _ => (magnitude / 31_536_000, "year"),
+    // One message per unit and number, so each language can inflect it (German needs the dative
+    // for both "vor 3 Tagen" and "in 3 Tagen").
+    let amount = match magnitude {
+        0..5 => return tr!("just now"),
+        5..60 => tr!("{} seconds", magnitude),
+        60..3_600 => match magnitude / 60 {
+            1 => tr!("1 minute"),
+            n => tr!("{} minutes", n),
+        },
+        3_600..86_400 => match magnitude / 3_600 {
+            1 => tr!("1 hour"),
+            n => tr!("{} hours", n),
+        },
+        86_400..2_592_000 => match magnitude / 86_400 {
+            1 => tr!("1 day"),
+            n => tr!("{} days", n),
+        },
+        2_592_000..31_536_000 => match magnitude / 2_592_000 {
+            1 => tr!("1 month"),
+            n => tr!("{} months", n),
+        },
+        _ => match magnitude / 31_536_000 {
+            1 => tr!("1 year"),
+            n => tr!("{} years", n),
+        },
     };
-    let plural = if value == 1 { "" } else { "s" };
     if seconds < 0 {
-        format!("{value} {unit}{plural} ago")
+        tr!("{} ago", amount)
     } else {
-        format!("in {value} {unit}{plural}")
+        tr!("in {}", amount)
     }
 }
 
@@ -152,21 +168,18 @@ pub fn convert(
 ) -> Result<Vec<(String, String)>, String> {
     let instant = parse_unix(input)
         .or_else(|| parse_date(input, zone))
-        .ok_or_else(|| "Not a Unix timestamp or a recognised date".to_string())?;
+        .ok_or_else(|| tr!("Not a Unix timestamp or a recognised date"))?;
 
     Ok(vec![
+        (tr!("Unix (seconds)"), instant.timestamp().to_string()),
         (
-            "Unix (seconds)".to_string(),
-            instant.timestamp().to_string(),
-        ),
-        (
-            "Unix (milliseconds)".to_string(),
+            tr!("Unix (milliseconds)"),
             instant.timestamp_millis().to_string(),
         ),
         ("UTC (ISO 8601)".to_string(), instant.to_rfc3339()),
-        (format!("{zone_label} (ISO 8601)"), zone.rfc3339(instant)),
-        (format!("{zone_label} (RFC 2822)"), zone.rfc2822(instant)),
-        ("Relative".to_string(), relative(now, instant)),
+        (tr!("{} (ISO 8601)", zone_label), zone.rfc3339(instant)),
+        (tr!("{} (RFC 2822)", zone_label), zone.rfc2822(instant)),
+        (tr!("Relative"), relative(now, instant)),
     ])
 }
 

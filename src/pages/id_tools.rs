@@ -69,7 +69,7 @@ fn generate(state: &IdToolsState) {
             .parse::<usize>()
             .ok()
             .filter(|count| (1..=MAX_COUNT).contains(count))
-            .ok_or_else(|| format!("Count must be between 1 and {MAX_COUNT}"))?;
+            .ok_or_else(|| tr!("Count must be between 1 and {}", MAX_COUNT))?;
         let mut rng = rand::rngs::OsRng;
 
         match state.get_mode_index() {
@@ -85,7 +85,7 @@ fn generate(state: &IdToolsState) {
                     .get_nanoid_length()
                     .trim()
                     .parse::<usize>()
-                    .map_err(|_| "Length must be a number".to_string())?;
+                    .map_err(|_| tr!("Length must be a number"))?;
                 let custom = state.get_nanoid_custom();
                 let alphabet = match state.get_nanoid_alphabet_index() {
                     0 => id_tools::NANOID_URL_SAFE,
@@ -156,14 +156,14 @@ fn from_time(state: &IdToolsState) {
         } else {
             timestamp::parse_unix(input.as_str())
                 .or_else(|| timestamp::parse_date(input.as_str(), Zone::Utc))
-                .ok_or_else(|| "Not a Unix timestamp or a recognised date (UTC)".to_string())?
+                .ok_or_else(|| tr!("Not a Unix timestamp or a recognised date (UTC)"))?
         };
         id_tools::snowflake_for_time(instant.timestamp_millis(), epoch(state)?)
     })();
     match result {
         Ok(id) => {
             state.set_rows(to_rows(vec![(
-                "First ID at that time".to_string(),
+                tr!("First ID at that time"),
                 id.to_string(),
             )]));
             state.set_snowflake_input(id.to_shared_string());

@@ -171,7 +171,7 @@ pub fn register(app: &AppWindow) {
         let op = match engine.parse(expr_str) {
             Ok(op) => op,
             Err(e) => {
-                state.set_result(format!("Error: {e}").to_shared_string());
+                state.set_result(tr!("Error: {}", e).to_shared_string());
                 state.set_is_error(true);
                 state.set_has_ast(false);
                 state.set_ast_nodes(ModelRc::new(VecModel::default()));

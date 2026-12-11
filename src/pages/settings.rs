@@ -14,6 +14,7 @@ pub fn register(app: &AppWindow) {
             _ => "en",
         };
         let _ = slint::select_bundled_translation(code);
+        crate::i18n::set_language(code);
 
         let mut cfg = config::AppConfig::load();
         cfg.language = index;

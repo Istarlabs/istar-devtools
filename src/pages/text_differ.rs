@@ -103,7 +103,7 @@ fn diff(left: &str, right: &str) -> (Vec<DiffLine>, String) {
 
     let unified = diff
         .unified_diff()
-        .header("Original", "Modified")
+        .header(&tr!("Original"), "Modified")
         .to_string();
 
     (lines, unified)

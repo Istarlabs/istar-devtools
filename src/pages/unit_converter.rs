@@ -164,7 +164,7 @@ fn set_unit_names(app: &AppWindow, category: Category) {
     let names: Vec<SharedString> = category
         .units()
         .iter()
-        .map(|u| format!("{} ({})", u.name, u.symbol).into())
+        .map(|u| format!("{} ({})", crate::i18n::gettext(u.name), u.symbol).into())
         .collect();
 
     app.global::<UnitConverterState>()

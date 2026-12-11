@@ -9,7 +9,7 @@ use sysinfo::{Disks, System};
 fn get_desktop_environment() -> String {
     std::env::var("XDG_CURRENT_DESKTOP")
         .or_else(|_| std::env::var("DESKTOP_SESSION"))
-        .unwrap_or_else(|_| "Unknown".to_string())
+        .unwrap_or_else(|_| tr!("Unknown"))
 }
 
 /// Names of all graphics adapters, via `lspci` on Linux.
@@ -21,7 +21,7 @@ fn get_gpu_name() -> String {
         .and_then(|o| String::from_utf8(o.stdout).ok());
 
     let Some(output) = output else {
-        return "Unknown".to_string();
+        return tr!("Unknown");
     };
 
     let names: Vec<String> = output
@@ -35,7 +35,7 @@ fn get_gpu_name() -> String {
         .collect();
 
     if names.is_empty() {
-        "Unknown".to_string()
+        tr!("Unknown")
     } else {
         names.join(", ")
     }
@@ -67,7 +67,7 @@ fn get_gpu_name() -> String {
         .collect();
 
     if names.is_empty() {
-        "Unknown".to_string()
+        tr!("Unknown")
     } else {
         names.join(", ")
     }
@@ -96,7 +96,7 @@ fn snapshot() -> Snapshot {
         .cpus()
         .first()
         .map(|c| c.brand().to_string())
-        .unwrap_or_else(|| "Unknown".to_string());
+        .unwrap_or_else(|| tr!("Unknown"));
     let cpu_cores = sys.cpus().len();
 
     let disks = Disks::new_with_refreshed_list();
@@ -112,9 +112,9 @@ fn snapshot() -> Snapshot {
         .collect();
 
     Snapshot {
-        os_name: System::name().unwrap_or_else(|| "Unknown".to_string()),
-        os_version: System::os_version().unwrap_or_else(|| "Unknown".to_string()),
-        kernel_version: System::kernel_version().unwrap_or_else(|| "Unknown".to_string()),
+        os_name: System::name().unwrap_or_else(|| tr!("Unknown")),
+        os_version: System::os_version().unwrap_or_else(|| tr!("Unknown")),
+        kernel_version: System::kernel_version().unwrap_or_else(|| tr!("Unknown")),
         desktop_environment: get_desktop_environment(),
         cpu_name: format!("{} ({} cores)", cpu_name, cpu_cores),
         gpu_name: get_gpu_name(),

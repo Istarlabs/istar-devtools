@@ -86,9 +86,9 @@ fn read_capped(reader: impl Read) -> Result<Vec<u8>, String> {
     reader
         .take(MAX_OUTPUT_BYTES + 1)
         .read_to_end(&mut out)
-        .map_err(|e| format!("Not valid compressed data: {e}"))?;
+        .map_err(|e| tr!("Not valid compressed data: {}", e))?;
     if out.len() as u64 > MAX_OUTPUT_BYTES {
-        return Err(format!(
+        return Err(tr!(
             "The data expands to more than {} MiB; refusing to decompress it",
             MAX_OUTPUT_BYTES / 1024 / 1024
         ));
@@ -157,7 +157,7 @@ pub fn compress_text(
 
 /// Decode `text` (hex or Base64) and decompress it into text.
 pub fn decompress_text(text: &str) -> Result<(String, String), String> {
-    let mut last_error = "The input is neither hex nor Base64".to_string();
+    let mut last_error = tr!("The input is neither hex nor Base64");
     for bytes in decode_candidates(text) {
         match decompress(&bytes) {
             Ok((out, format)) => {

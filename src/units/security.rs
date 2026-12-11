@@ -70,7 +70,7 @@ pub fn to_hex(bytes: &[u8]) -> String {
 
 pub fn from_hex(text: &str) -> Result<Vec<u8>, String> {
     let cleaned: String = text.chars().filter(|c| !c.is_whitespace()).collect();
-    hex::decode(&cleaned).map_err(|e| format!("Key is not valid hex: {e}"))
+    hex::decode(&cleaned).map_err(|e| tr!("Key is not valid hex: {}", e))
 }
 
 /// Hex and Base64 of the HMAC.
@@ -134,16 +134,16 @@ pub fn generate_password(
 ) -> Result<String, String> {
     let classes = options.classes();
     if classes.is_empty() {
-        return Err("Select at least one character class".to_string());
+        return Err(tr!("Select at least one character class"));
     }
     if options.length < classes.len() {
-        return Err(format!(
+        return Err(tr!(
             "The length must be at least {} to include every selected class",
             classes.len()
         ));
     }
     if options.length > 1024 {
-        return Err("The length must be at most 1024".to_string());
+        return Err(tr!("The length must be at most 1024"));
     }
 
     let pool: Vec<char> = classes.iter().flatten().copied().collect();
@@ -188,7 +188,7 @@ pub fn generate_passphrase(
     rng: &mut impl RngCore,
 ) -> Result<String, String> {
     if !(1..=32).contains(&options.words) {
-        return Err("The number of words must be between 1 and 32".to_string());
+        return Err(tr!("The number of words must be between 1 and 32"));
     }
     let list = wordlist();
     let mut parts: Vec<String> = (0..options.words)

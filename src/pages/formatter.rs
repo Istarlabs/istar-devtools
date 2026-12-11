@@ -142,7 +142,7 @@ fn format_xml(input: &str, indent: Indent, action: Action) -> Result<String, Str
             Ok(event) => writer.write_event(event).map_err(|e| e.to_string())?,
             Err(e) => {
                 let line = line_at_offset(input, reader.error_position() as usize);
-                return Err(format!("line {line}: {e}"));
+                return Err(tr!("line {}: {}", line, e));
             }
         }
     }
@@ -156,7 +156,7 @@ pub(super) fn format_yaml_document(input: &str) -> Result<String, String> {
 
 fn format_yaml(input: &str, action: Action) -> Result<String, String> {
     if matches!(action, Action::Minify) {
-        return Err("Minify is not supported for YAML".to_string());
+        return Err(tr!("Minify is not supported for YAML"));
     }
 
     // Multi-document streams are formatted document by document.

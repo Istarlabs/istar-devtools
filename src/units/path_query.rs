@@ -11,7 +11,7 @@ use uppsala::{NodeKind, XPathEvaluator, XPathValue};
 fn parse_document(text: &str) -> Result<Value, String> {
     serde_json::from_str(text)
         .or_else(|json_error| serde_norway::from_str(text).map_err(|_| json_error))
-        .map_err(|e| format!("Document: {e}"))
+        .map_err(|e| tr!("Document: {}", e))
 }
 
 /// Matches as `(normalized path, value)` rows.
@@ -29,7 +29,7 @@ pub fn jsonpath(document: &str, expression: &str) -> Result<Vec<(String, String)
 
 /// Matches as `(kind, serialised node)` rows; non-node results give a single `result` row.
 pub fn xpath(document: &str, expression: &str) -> Result<Vec<(String, String)>, String> {
-    let mut doc = uppsala::parse(document).map_err(|e| format!("Document: {e}"))?;
+    let mut doc = uppsala::parse(document).map_err(|e| tr!("Document: {}", e))?;
     // Attribute nodes only exist for XPath after this call.
     doc.prepare_xpath();
     let result = XPathEvaluator::new()
@@ -42,14 +42,14 @@ pub fn xpath(document: &str, expression: &str) -> Result<Vec<(String, String)>, 
             .map(|id| {
                 let string_value = || XPathValue::NodeSet(vec![id]).to_string_value(&doc);
                 match doc.node_kind(id) {
-                    Some(NodeKind::Element(_)) => ("element".to_string(), doc.node_to_xml(id)),
-                    Some(NodeKind::Attribute { .. }) => ("attribute".to_string(), string_value()),
-                    Some(NodeKind::Text(_)) => ("text".to_string(), string_value()),
-                    _ => ("node".to_string(), string_value()),
+                    Some(NodeKind::Element(_)) => (tr!("element"), doc.node_to_xml(id)),
+                    Some(NodeKind::Attribute { .. }) => (tr!("attribute"), string_value()),
+                    Some(NodeKind::Text(_)) => (tr!("text"), string_value()),
+                    _ => (tr!("node"), string_value()),
                 }
             })
             .collect()),
-        other => Ok(vec![("result".to_string(), other.to_string_value(&doc))]),
+        other => Ok(vec![(tr!("result"), other.to_string_value(&doc))]),
     }
 }
 

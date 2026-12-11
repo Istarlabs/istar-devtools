@@ -255,7 +255,7 @@ pub fn register(app: &AppWindow) {
                                 Err(e) => {
                                     state.set_has_image(false);
                                     state.set_image_status(
-                                        format!("Failed to load: {e}").to_shared_string(),
+                                        tr!("Failed to load: {}", e).to_shared_string(),
                                     );
                                 }
                             }
@@ -273,7 +273,7 @@ pub fn register(app: &AppWindow) {
             let state = ui.global::<ColorImageConverterState>();
 
             let Some(source) = cache.borrow().clone() else {
-                state.set_image_status("No image loaded".to_shared_string());
+                state.set_image_status(tr!("No image loaded").to_shared_string());
                 return;
             };
 
@@ -291,7 +291,7 @@ pub fn register(app: &AppWindow) {
                     }
                     _ => {
                         state.set_image_status(
-                            "Resize width/height must be positive integers".to_shared_string(),
+                            tr!("Resize width/height must be positive integers").to_shared_string(),
                         );
                         return;
                     }
@@ -341,12 +341,10 @@ pub fn register(app: &AppWindow) {
                             state.set_image_busy(false);
                             match result {
                                 Ok(()) => state.set_image_status(
-                                    format!("Saved to {}", path.to_string_lossy())
-                                        .to_shared_string(),
+                                    tr!("Saved to {}", path.to_string_lossy()).to_shared_string(),
                                 ),
-                                Err(e) => state.set_image_status(
-                                    format!("Save failed: {e}").to_shared_string(),
-                                ),
+                                Err(e) => state
+                                    .set_image_status(tr!("Save failed: {}", e).to_shared_string()),
                             }
                         },
                     );

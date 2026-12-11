@@ -55,40 +55,40 @@ pub fn decode(text: &str, form: bool) -> Result<String, String> {
     percent_decode_str(&source)
         .decode_utf8()
         .map(|decoded| decoded.into_owned())
-        .map_err(|_| "The decoded bytes are not valid UTF-8".to_string())
+        .map_err(|_| tr!("The decoded bytes are not valid UTF-8"))
 }
 
 /// Break a URL into labelled rows, query parameters last.
 pub fn parse(text: &str) -> Result<Vec<(String, String)>, String> {
     let url = Url::parse(text.trim()).map_err(|e| e.to_string())?;
 
-    let mut rows = vec![("Scheme".to_string(), url.scheme().to_string())];
+    let mut rows = vec![(tr!("Scheme"), url.scheme().to_string())];
     if !url.username().is_empty() {
-        rows.push(("User".to_string(), decode(url.username(), false)?));
+        rows.push((tr!("User"), decode(url.username(), false)?));
     }
     if let Some(password) = url.password() {
-        rows.push(("Password".to_string(), decode(password, false)?));
+        rows.push((tr!("Password"), decode(password, false)?));
     }
     if let Some(host) = url.host_str() {
-        rows.push(("Host".to_string(), host.to_string()));
+        rows.push((tr!("Host"), host.to_string()));
     }
     if let Some(port) = url.port_or_known_default() {
         let note = if url.port().is_none() {
-            " (default)"
+            tr!(" (default)")
         } else {
-            ""
+            String::new()
         };
-        rows.push(("Port".to_string(), format!("{port}{note}")));
+        rows.push((tr!("Port"), format!("{port}{note}")));
     }
-    rows.push(("Path".to_string(), decode(url.path(), false)?));
+    rows.push((tr!("Path"), decode(url.path(), false)?));
     if let Some(query) = url.query() {
-        rows.push(("Query".to_string(), query.to_string()));
+        rows.push((tr!("Query"), query.to_string()));
     }
     if let Some(fragment) = url.fragment() {
-        rows.push(("Fragment".to_string(), decode(fragment, false)?));
+        rows.push((tr!("Fragment"), decode(fragment, false)?));
     }
     for (key, value) in url.query_pairs() {
-        rows.push((format!("Param: {key}"), value.into_owned()));
+        rows.push((tr!("Param: {}", key), value.into_owned()));
     }
     Ok(rows)
 }

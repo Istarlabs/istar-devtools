@@ -144,7 +144,7 @@ pub fn register(app: &AppWindow) {
                 &handle,
                 &data,
                 Bytes::Owned(text.into_bytes()),
-                "clipboard (text)".into(),
+                tr!("clipboard (text)"),
             );
         }
     });
@@ -159,12 +159,7 @@ pub fn register(app: &AppWindow) {
             && let Ok(text) = clipboard.get_text()
         {
             match hex_viewer::parse_hex(&text) {
-                Ok(bytes) => load(
-                    &handle,
-                    &data,
-                    Bytes::Owned(bytes),
-                    "clipboard (hex)".into(),
-                ),
+                Ok(bytes) => load(&handle, &data, Bytes::Owned(bytes), tr!("clipboard (hex)")),
                 Err(e) => ui
                     .global::<HexViewerState>()
                     .set_error(e.to_shared_string()),
@@ -234,7 +229,7 @@ pub fn register(app: &AppWindow) {
                 }
                 state.set_busy(false);
                 if found.is_empty() {
-                    return state.set_error("No match".to_shared_string());
+                    return state.set_error(tr!("No match").to_shared_string());
                 }
                 let rows: Vec<ResultRow> = found
                     .iter()

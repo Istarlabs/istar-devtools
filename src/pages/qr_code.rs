@@ -99,7 +99,7 @@ fn map_ec_level(index: i32) -> EcLevel {
 
 fn render_qr(data: &str, ec_level: EcLevel) -> Result<(Image, Vec<u8>, u32), String> {
     if data.is_empty() {
-        return Err("Input is empty".to_string());
+        return Err(tr!("Input is empty"));
     }
 
     let code = QrCode::with_error_correction_level(data.as_bytes(), ec_level)

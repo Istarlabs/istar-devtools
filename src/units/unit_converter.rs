@@ -16,79 +16,79 @@ impl UnitDef {
 }
 
 static LENGTH_UNITS: &[UnitDef] = &[
-    UnitDef::new("Millimeter", "mm", 0.001),
-    UnitDef::new("Centimeter", "cm", 0.01),
-    UnitDef::new("Meter", "m", 1.0),
-    UnitDef::new("Kilometer", "km", 1_000.0),
-    UnitDef::new("Inch", "in", 0.0254),
-    UnitDef::new("Foot", "ft", 0.3048),
-    UnitDef::new("Yard", "yd", 0.9144),
-    UnitDef::new("Mile", "mi", 1_609.344),
-    UnitDef::new("Nautical Mile", "nmi", 1_852.0),
+    UnitDef::new(tr_noop!("Millimeter"), "mm", 0.001),
+    UnitDef::new(tr_noop!("Centimeter"), "cm", 0.01),
+    UnitDef::new(tr_noop!("Meter"), "m", 1.0),
+    UnitDef::new(tr_noop!("Kilometer"), "km", 1_000.0),
+    UnitDef::new(tr_noop!("Inch"), "in", 0.0254),
+    UnitDef::new(tr_noop!("Foot"), "ft", 0.3048),
+    UnitDef::new(tr_noop!("Yard"), "yd", 0.9144),
+    UnitDef::new(tr_noop!("Mile"), "mi", 1_609.344),
+    UnitDef::new(tr_noop!("Nautical Mile"), "nmi", 1_852.0),
 ];
 
 static MASS_UNITS: &[UnitDef] = &[
-    UnitDef::new("Milligram", "mg", 0.000_001),
-    UnitDef::new("Gram", "g", 0.001),
-    UnitDef::new("Kilogram", "kg", 1.0),
-    UnitDef::new("Tonne", "t", 1_000.0),
-    UnitDef::new("Ounce", "oz", 0.028_349_523),
-    UnitDef::new("Pound", "lb", 0.453_592_37),
-    UnitDef::new("Stone", "st", 6.350_293_18),
+    UnitDef::new(tr_noop!("Milligram"), "mg", 0.000_001),
+    UnitDef::new(tr_noop!("Gram"), "g", 0.001),
+    UnitDef::new(tr_noop!("Kilogram"), "kg", 1.0),
+    UnitDef::new(tr_noop!("Tonne"), "t", 1_000.0),
+    UnitDef::new(tr_noop!("Ounce"), "oz", 0.028_349_523),
+    UnitDef::new(tr_noop!("Pound"), "lb", 0.453_592_37),
+    UnitDef::new(tr_noop!("Stone"), "st", 6.350_293_18),
 ];
 
 static TEMPERATURE_UNITS: &[UnitDef] = &[
-    UnitDef::new("Celsius", "°C", 1.0),
-    UnitDef::new("Fahrenheit", "°F", 1.0),
-    UnitDef::new("Kelvin", "K", 1.0),
+    UnitDef::new(tr_noop!("Celsius"), "°C", 1.0),
+    UnitDef::new(tr_noop!("Fahrenheit"), "°F", 1.0),
+    UnitDef::new(tr_noop!("Kelvin"), "K", 1.0),
 ];
 
 static SPEED_UNITS: &[UnitDef] = &[
-    UnitDef::new("Meter per second", "m/s", 1.0),
-    UnitDef::new("Kilometer per hour", "km/h", 0.277_777_778),
-    UnitDef::new("Mile per hour", "mph", 0.447_04),
-    UnitDef::new("Knot", "kn", 0.514_444),
-    UnitDef::new("Foot per second", "ft/s", 0.3048),
+    UnitDef::new(tr_noop!("Meter per second"), "m/s", 1.0),
+    UnitDef::new(tr_noop!("Kilometer per hour"), "km/h", 0.277_777_778),
+    UnitDef::new(tr_noop!("Mile per hour"), "mph", 0.447_04),
+    UnitDef::new(tr_noop!("Knot"), "kn", 0.514_444),
+    UnitDef::new(tr_noop!("Foot per second"), "ft/s", 0.3048),
 ];
 
 static AREA_UNITS: &[UnitDef] = &[
-    UnitDef::new("Square millimeter", "mm²", 0.000_001),
-    UnitDef::new("Square centimeter", "cm²", 0.000_1),
-    UnitDef::new("Square meter", "m²", 1.0),
-    UnitDef::new("Square kilometer", "km²", 1_000_000.0),
-    UnitDef::new("Square inch", "in²", 0.000_645_16),
-    UnitDef::new("Square foot", "ft²", 0.092_903_04),
-    UnitDef::new("Square yard", "yd²", 0.836_127_36),
-    UnitDef::new("Acre", "ac", 4_046.856_422_4),
-    UnitDef::new("Hectare", "ha", 10_000.0),
-    UnitDef::new("Square mile", "mi²", 2_589_988.110_336),
+    UnitDef::new(tr_noop!("Square millimeter"), "mm²", 0.000_001),
+    UnitDef::new(tr_noop!("Square centimeter"), "cm²", 0.000_1),
+    UnitDef::new(tr_noop!("Square meter"), "m²", 1.0),
+    UnitDef::new(tr_noop!("Square kilometer"), "km²", 1_000_000.0),
+    UnitDef::new(tr_noop!("Square inch"), "in²", 0.000_645_16),
+    UnitDef::new(tr_noop!("Square foot"), "ft²", 0.092_903_04),
+    UnitDef::new(tr_noop!("Square yard"), "yd²", 0.836_127_36),
+    UnitDef::new(tr_noop!("Acre"), "ac", 4_046.856_422_4),
+    UnitDef::new(tr_noop!("Hectare"), "ha", 10_000.0),
+    UnitDef::new(tr_noop!("Square mile"), "mi²", 2_589_988.110_336),
 ];
 
 
 static VOLUME_UNITS: &[UnitDef] = &[
-    UnitDef::new("Milliliter", "ml", 0.001),
-    UnitDef::new("Liter", "l", 1.0),
-    UnitDef::new("Cubic meter", "m³", 1_000.0),
-    UnitDef::new("Cubic centimeter", "cm³", 0.001),
-    UnitDef::new("Fluid ounce (US)", "fl oz", 0.029_573_529_6),
-    UnitDef::new("Cup (US)", "cup", 0.236_588_236_5),
-    UnitDef::new("Pint (US)", "pt", 0.473_176_473),
-    UnitDef::new("Quart (US)", "qt", 0.946_352_946),
-    UnitDef::new("Gallon (US)", "gal", 3.785_411_784),
-    UnitDef::new("Tablespoon (US)", "tbsp", 0.014_786_764_78),
-    UnitDef::new("Teaspoon (US)", "tsp", 0.004_928_921_59),
+    UnitDef::new(tr_noop!("Milliliter"), "ml", 0.001),
+    UnitDef::new(tr_noop!("Liter"), "l", 1.0),
+    UnitDef::new(tr_noop!("Cubic meter"), "m³", 1_000.0),
+    UnitDef::new(tr_noop!("Cubic centimeter"), "cm³", 0.001),
+    UnitDef::new(tr_noop!("Fluid ounce (US)"), "fl oz", 0.029_573_529_6),
+    UnitDef::new(tr_noop!("Cup (US)"), "cup", 0.236_588_236_5),
+    UnitDef::new(tr_noop!("Pint (US)"), "pt", 0.473_176_473),
+    UnitDef::new(tr_noop!("Quart (US)"), "qt", 0.946_352_946),
+    UnitDef::new(tr_noop!("Gallon (US)"), "gal", 3.785_411_784),
+    UnitDef::new(tr_noop!("Tablespoon (US)"), "tbsp", 0.014_786_764_78),
+    UnitDef::new(tr_noop!("Teaspoon (US)"), "tsp", 0.004_928_921_59),
 ];
 
 
 static TIME_UNITS: &[UnitDef] = &[
-    UnitDef::new("Millisecond", "ms", 0.001),
-    UnitDef::new("Second", "s", 1.0),
-    UnitDef::new("Minute", "min", 60.0),
-    UnitDef::new("Hour", "h", 3_600.0),
-    UnitDef::new("Day", "d", 86_400.0),
-    UnitDef::new("Week", "wk", 604_800.0),
-    UnitDef::new("Month (avg)", "mo", 2_629_800.0),
-    UnitDef::new("Year", "yr", 31_557_600.0),
+    UnitDef::new(tr_noop!("Millisecond"), "ms", 0.001),
+    UnitDef::new(tr_noop!("Second"), "s", 1.0),
+    UnitDef::new(tr_noop!("Minute"), "min", 60.0),
+    UnitDef::new(tr_noop!("Hour"), "h", 3_600.0),
+    UnitDef::new(tr_noop!("Day"), "d", 86_400.0),
+    UnitDef::new(tr_noop!("Week"), "wk", 604_800.0),
+    UnitDef::new(tr_noop!("Month (avg)"), "mo", 2_629_800.0),
+    UnitDef::new(tr_noop!("Year"), "yr", 31_557_600.0),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

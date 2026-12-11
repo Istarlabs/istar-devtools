@@ -92,12 +92,12 @@ pub fn parse_network(text: &str) -> Result<Network, String> {
                 if v6 {
                     return Err("A dotted netmask only works with IPv4".to_string());
                 }
-                netmask_to_prefix(mask).ok_or("The netmask is not contiguous")?
+                netmask_to_prefix(mask).ok_or_else(|| tr!("The netmask is not contiguous"))?
             }
         },
     };
     if prefix > max {
-        return Err(format!("The prefix length must be between 0 and {max}"));
+        return Err(tr!("The prefix length must be between 0 and {}", max));
     }
     Ok(Network {
         v6,
@@ -120,51 +120,51 @@ fn count_text(host_bits: u32) -> String {
     }
 }
 
-fn scope(address: IpAddr) -> &'static str {
+fn scope(address: IpAddr) -> String {
     match address {
         IpAddr::V4(v4) => {
             let octets = v4.octets();
             if v4.is_unspecified() {
-                "Unspecified"
+                tr!("Unspecified")
             } else if v4.is_loopback() {
-                "Loopback"
+                tr!("Loopback")
             } else if v4.is_private() {
-                "Private (RFC 1918)"
+                tr!("Private (RFC 1918)")
             } else if octets[0] == 100 && (64..128).contains(&octets[1]) {
-                "Shared address space (CGNAT, RFC 6598)"
+                tr!("Shared address space (CGNAT, RFC 6598)")
             } else if v4.is_link_local() {
-                "Link-local"
+                tr!("Link-local")
             } else if v4.is_multicast() {
-                "Multicast"
+                tr!("Multicast")
             } else if v4.is_broadcast() {
-                "Broadcast"
+                tr!("Broadcast")
             } else if matches!(
                 (octets[0], octets[1], octets[2]),
                 (192, 0, 2) | (198, 51, 100) | (203, 0, 113)
             ) {
-                "Documentation (TEST-NET)"
+                tr!("Documentation (TEST-NET)")
             } else if octets[0] >= 240 {
-                "Reserved"
+                tr!("Reserved")
             } else {
-                "Public"
+                tr!("Public")
             }
         }
         IpAddr::V6(v6) => {
             let first = v6.segments()[0];
             if v6.is_unspecified() {
-                "Unspecified"
+                tr!("Unspecified")
             } else if v6.is_loopback() {
-                "Loopback"
+                tr!("Loopback")
             } else if v6.is_multicast() {
-                "Multicast"
+                tr!("Multicast")
             } else if first & 0xfe00 == 0xfc00 {
-                "Unique local (fc00::/7)"
+                tr!("Unique local (fc00::/7)")
             } else if first & 0xffc0 == 0xfe80 {
-                "Link-local (fe80::/10)"
+                tr!("Link-local (fe80::/10)")
             } else if first == 0x2001 && v6.segments()[1] == 0x0db8 {
-                "Documentation (2001:db8::/32)"
+                tr!("Documentation (2001:db8::/32)")
             } else {
-                "Global unicast"
+                tr!("Global unicast")
             }
         }
     }
@@ -180,15 +180,15 @@ pub fn describe(network: Network) -> Vec<(String, String)> {
             "CIDR".to_string(),
             format!("{}/{}", network.format(first), network.prefix),
         ),
-        ("Network".to_string(), network.format(first)),
+        (tr!("Network"), network.format(first)),
     ];
 
     if !network.v6 {
         let mask = !network.host_mask() & network.all_ones();
-        rows.push(("Netmask".to_string(), network.format(mask)));
-        rows.push(("Wildcard".to_string(), network.format(network.host_mask())));
+        rows.push((tr!("Netmask"), network.format(mask)));
+        rows.push((tr!("Wildcard"), network.format(network.host_mask())));
         if network.prefix <= 30 {
-            rows.push(("Broadcast".to_string(), network.format(last)));
+            rows.push((tr!("Broadcast"), network.format(last)));
         }
     }
 
@@ -203,18 +203,17 @@ pub fn describe(network: Network) -> Vec<(String, String)> {
     } else {
         (first, last, count_text(host_bits))
     };
-    rows.push(("First host".to_string(), network.format(first_host)));
-    rows.push(("Last host".to_string(), network.format(last_host)));
-    rows.push(("Addresses".to_string(), count_text(host_bits)));
-    rows.push(("Usable hosts".to_string(), hosts));
+    rows.push((tr!("First host"), network.format(first_host)));
+    rows.push((tr!("Last host"), network.format(last_host)));
+    rows.push((tr!("Addresses"), count_text(host_bits)));
+    rows.push((tr!("Usable hosts"), hosts));
     rows.push((
-        "Scope".to_string(),
+        tr!("Scope"),
         scope(if network.v6 {
             IpAddr::V6(Ipv6Addr::from(first))
         } else {
             IpAddr::V4(Ipv4Addr::from(first as u32))
-        })
-        .to_string(),
+        }),
     ));
     rows
 }
@@ -226,7 +225,7 @@ pub fn split(
     limit: usize,
 ) -> Result<(Vec<String>, String), String> {
     if new_prefix <= network.prefix || new_prefix > network.bits() {
-        return Err(format!(
+        return Err(tr!(
             "The new prefix must be between {} and {}",
             network.prefix + 1,
             network.bits()
