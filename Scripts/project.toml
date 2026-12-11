@@ -5,6 +5,7 @@ env_prefix = "ISTAR_DEVTOOLS"
 [rust]
 binary = "istar-devtools"
 install_root = "~/.local"
+licenses = "app_licenses.json"
 
 # python3 Scripts/rpm.py publish: the package for an RPM repository (see rpm.py's docstring). It brings the launcher
 # entry, named after the app id the window sets (src/main.rs), which is how Plasma finds the window's icon.
