@@ -10,6 +10,7 @@ import {
     VectorResult,
     DiffLine,
     ResultRow,
+    HexRow,
     MdBlock,
 } from "types.slint";
 export global LicenseState {
@@ -242,6 +243,7 @@ export global TextDifferState {
     in-out property <[DiffLine]> diff-lines;
     in-out property <string>     unified-output;
     in-out property <string>     error;
+    in-out property <bool>       busy: false;
     callback diff();
     callback copy-unified();
     callback clear();
@@ -389,6 +391,7 @@ export global ColorImageConverterState {
     in-out property <string> image-path;
     in-out property <string> image-info;
     in-out property <bool>   has-image: false;
+    in-out property <bool>   image-busy: false;   // decoding or encoding in the background
     in-out property <int>    output-format-index: 0;   // 0=PNG 1=JPEG 2=WebP 3=BMP
     in-out property <int>    jpeg-quality: 85;
     in-out property <bool>   resize-enabled: false;
@@ -550,24 +553,30 @@ export global SqlFormatterState {
 }
 
 export global HexViewerState {
-    in-out property <string>      dump;
+    in-out property <[HexRow]>    rows;          // a model that formats only the rows in view
+    in-out property <string>      line-header;   // "#" padded to the width of the line numbers
+    in-out property <string>      offset-header;
     in-out property <[ResultRow]> facts;
     in-out property <[ResultRow]> matches;
-    in-out property <string>      window-info;
+    in-out property <string>      info;
     in-out property <string>      offset-text;
     in-out property <string>      search-text;
     in-out property <bool>        search-is-hex: false;
     in-out property <bool>        has-data: false;
-    in-out property <bool>        can-prev: false;
-    in-out property <bool>        can-next: false;
+    in-out property <bool>        busy: false;
     in-out property <string>      error;
+    // Scrolling: Rust sets target-row and bumps scroll-request; the page scrolls the list there.
+    in-out property <int>         target-row: 0;
+    in-out property <int>         scroll-request: 0;
+    in-out property <int>         selected-row: -1;
+    in-out property <length>      scroll-y;      // bound to the list's viewport-y
+    out property <length>         row-height: 22px;
     callback open-file();
     callback paste-text();
     callback paste-hex();
     callback go-to();
     callback find();
-    callback prev-page();
-    callback next-page();
+    callback show-match(int);
     callback copy-dump();
     callback copy(string);
 }

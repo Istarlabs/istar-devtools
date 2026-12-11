@@ -44,19 +44,18 @@ pub fn register(app: &AppWindow) {
             return;
         };
 
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("PNG Image", &["png"])
-            .set_file_name("qrcode.png")
-            .save_file()
-        else {
-            return;
-        };
-
-        if let Some(img) = RgbImage::from_raw(size, size, rgb_bytes) {
-            if let Err(e) = img.save(&path) {
-                eprintln!("Save error: {e}");
-            }
-        }
+        crate::background::save_file(
+            rfd::AsyncFileDialog::new()
+                .add_filter("PNG Image", &["png"])
+                .set_file_name("qrcode.png"),
+            move |path| {
+                if let Some(img) = RgbImage::from_raw(size, size, rgb_bytes)
+                    && let Err(e) = img.save(&path)
+                {
+                    eprintln!("Save error: {e}");
+                }
+            },
+        );
     });
 
     let handle = app.as_weak();

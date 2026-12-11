@@ -1,21 +1,33 @@
-import { Button, ScrollView } from "std-widgets.slint";
+import { Button, ListView } from "std-widgets.slint";
 import { PageContainer } from "../components/page-container.slint";
 import { SeparatorLine } from "../components/separator-line.slint";
 import { AdvancedTextEdit } from "../components/advanced-text-edit.slint";
 import { TextDifferState } from "../globals.slint";
-import { DiffLineKind } from "../types.slint";
+import { DiffLine, DiffLineKind } from "../types.slint";
 import { Theme } from "../theme.slint";
 
 component DiffLineItem inherits Rectangle {
     in property <DiffLineKind> kind;
+    in property <string> old-line;
+    in property <string> new-line;
     in property <string> content;
+    in property <bool> selected;
+    callback clicked();
 
     property <color> accent-color: kind == DiffLineKind.Added ? #2ea043
         : (kind == DiffLineKind.Removed ? #da3633 : (kind == DiffLineKind.Header ? #4a9eff : transparent));
 
     height: 22px;
-    background: kind == DiffLineKind.Added ? #0d2a0d
-        : (kind == DiffLineKind.Removed ? #2a0d0d : transparent);
+    background: selected ? #26406b
+        : (touch.has-hover ? #ffffff10
+        : (kind == DiffLineKind.Added ? #0d2a0d
+        : (kind == DiffLineKind.Removed ? #2a0d0d : transparent)));
+
+    touch := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
 
     HorizontalLayout {
         Rectangle {
@@ -23,7 +35,27 @@ component DiffLineItem inherits Rectangle {
             background: accent-color;
         }
 
-        Rectangle { width: 8px; }
+        // Line numbers in the original and in the modified text, for finding the place again.
+        HorizontalLayout {
+            padding-left: 6px;
+            padding-right: 6px;
+            spacing: 8px;
+
+            Text {
+                text: old-line;
+                font-size: Theme.font-sm;
+                font-family: "monospace";
+                color: Theme.color-subtle;
+                vertical-alignment: center;
+            }
+            Text {
+                text: new-line;
+                font-size: Theme.font-sm;
+                font-family: "monospace";
+                color: Theme.color-subtle;
+                vertical-alignment: center;
+            }
+        }
 
         Text {
             text: content;
@@ -44,6 +76,13 @@ component DiffLineItem inherits Rectangle {
 export component TextDifferPage inherits PageContainer {
     title-text: @tr("Text Differ");
     subtitle-text: @tr("Compare two text inputs and view the unified diff");
+
+    property <int> selected-line: -1;
+    // A new diff starts without a selection.
+    property <[DiffLine]> lines: TextDifferState.diff-lines;
+    changed lines => {
+        selected-line = -1;
+    }
 
     HorizontalLayout {
         spacing: Theme.space-md;
@@ -99,6 +138,7 @@ export component TextDifferPage inherits PageContainer {
         Button {
             text: @tr("Compare");
             primary: true;
+            enabled: !TextDifferState.busy;
             clicked => {
                 TextDifferState.diff();
             }
@@ -128,15 +168,19 @@ export component TextDifferPage inherits PageContainer {
         color: #e05050;
     }
 
-    ScrollView {
+    // Only the lines in view are instantiated, however long the diff.
+    ListView {
         vertical-stretch: 1;
-        viewport-height: TextDifferState.diff-lines.length * 22px;
 
-        VerticalLayout {
-            for line in TextDifferState.diff-lines: DiffLineItem {
-                kind: line.kind;
-                content: line.content;
+        for line[index] in TextDifferState.diff-lines: DiffLineItem {
+            selected: index == root.selected-line;
+            clicked => {
+                root.selected-line = index;
             }
+            kind: line.kind;
+            old-line: line.old-line;
+            new-line: line.new-line;
+            content: line.content;
         }
     }
 }

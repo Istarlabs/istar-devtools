@@ -1,43 +1,122 @@
-import { Button, CheckBox, LineEdit } from "std-widgets.slint";
+import { Button, CheckBox, LineEdit, ListView, ScrollView } from "std-widgets.slint";
 import { PageContainer } from "../components/page-container.slint";
-import { ResultList } from "../components/result-list.slint";
-import { AdvancedTextEdit } from "../components/advanced-text-edit.slint";
 import { HexViewerState } from "../globals.slint";
+import { HexRow } from "../types.slint";
 import { Theme } from "../theme.slint";
+
+// One 16-byte row: line number, offset, hex, ASCII. Every column is padded in Rust, so the
+// monospace texts line up without fixed widths.
+component HexRowItem inherits Rectangle {
+    in property <HexRow> data;
+    in property <bool> selected;
+    in property <bool> odd;
+    callback clicked();
+
+    height: HexViewerState.row-height;
+    background: selected ? #26406b : (touch.has-hover ? #ffffff10 : (odd ? #ffffff08 : transparent));
+
+    touch := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: Theme.space-sm;
+        spacing: Theme.space-lg;
+
+        Text {
+            text: data.line;
+            min-width: self.preferred-width;
+            font-family: "monospace";
+            font-size: Theme.font-sm;
+            color: Theme.color-subtle;
+            vertical-alignment: center;
+        }
+        Text {
+            text: data.offset;
+            min-width: self.preferred-width;
+            font-family: "monospace";
+            font-size: Theme.font-sm;
+            color: #8ab4f8;
+            vertical-alignment: center;
+        }
+        Text {
+            text: data.hex;
+            min-width: self.preferred-width;
+            font-family: "monospace";
+            font-size: Theme.font-sm;
+            color: #e0e0e0;
+            vertical-alignment: center;
+        }
+        Text {
+            text: data.ascii;
+            min-width: self.preferred-width;
+            font-family: "monospace";
+            font-size: Theme.font-sm;
+            color: #c9c19a;
+            vertical-alignment: center;
+        }
+    }
+}
 
 export component HexViewerPage inherits PageContainer {
     title-text: @tr("Hex Viewer");
     subtitle-text: @tr("Inspect the bytes of a file or of pasted text");
 
+    // Rust asks for a row by bumping scroll-request; it lands a third down the view.
+    property <int> scroll-request: HexViewerState.scroll-request;
+    changed scroll-request => {
+        let top = HexViewerState.target-row * HexViewerState.row-height - list.visible-height / 3;
+        let bottom = max(0px, list.viewport-height - list.visible-height);
+        list.viewport-y = -min(max(top, 0px), bottom);
+    }
+
+    // Where the bytes come from.
     HorizontalLayout {
         spacing: Theme.space-sm;
 
         Button {
             text: @tr("Open file");
             primary: true;
+            enabled: !HexViewerState.busy;
             clicked => {
                 HexViewerState.open-file();
             }
         }
         Button {
             text: @tr("Paste text");
+            enabled: !HexViewerState.busy;
             clicked => {
                 HexViewerState.paste-text();
             }
         }
         Button {
             text: @tr("Paste hex");
+            enabled: !HexViewerState.busy;
             clicked => {
                 HexViewerState.paste-hex();
             }
         }
 
-        Rectangle { horizontal-stretch: 1; }
+        Text {
+            text: HexViewerState.busy ? @tr("Working…") : HexViewerState.info;
+            font-size: Theme.font-sm;
+            color: Theme.color-muted;
+            vertical-alignment: center;
+            horizontal-alignment: right;
+            horizontal-stretch: 1;
+        }
+    }
+
+    // Moving around in them.
+    HorizontalLayout {
+        spacing: Theme.space-sm;
 
         LineEdit {
             text <=> HexViewerState.offset-text;
             placeholder-text: @tr("Offset (0x… or decimal)");
-            width: 190px;
+            width: 200px;
             accepted(_) => {
                 HexViewerState.go-to();
             }
@@ -50,10 +129,12 @@ export component HexViewerPage inherits PageContainer {
             }
         }
 
+        Rectangle { width: Theme.space-lg; }
+
         LineEdit {
             text <=> HexViewerState.search-text;
             placeholder-text: HexViewerState.search-is-hex ? "de ad be ef" : @tr("Search text");
-            width: 190px;
+            horizontal-stretch: 1;
             accepted(_) => {
                 HexViewerState.find();
             }
@@ -64,9 +145,19 @@ export component HexViewerPage inherits PageContainer {
         }
         Button {
             text: @tr("Find");
-            enabled: HexViewerState.has-data;
+            enabled: HexViewerState.has-data && !HexViewerState.busy;
             clicked => {
                 HexViewerState.find();
+            }
+        }
+
+        Rectangle { width: Theme.space-lg; }
+
+        Button {
+            text: @tr("Copy");
+            enabled: HexViewerState.has-data;
+            clicked => {
+                HexViewerState.copy-dump();
             }
         }
     }
@@ -82,56 +173,70 @@ export component HexViewerPage inherits PageContainer {
         spacing: Theme.space-md;
         vertical-stretch: 1;
 
+        // The dump is exactly as wide as its columns (measured on the heading row, which is padded
+        // like the rows), so they never get squeezed; the details take what is left.
         VerticalLayout {
             spacing: Theme.space-xs;
-            horizontal-stretch: 2;
+            horizontal-stretch: 0;
 
-            HorizontalLayout {
-                spacing: Theme.space-sm;
+            header := HorizontalLayout {
+                padding-left: Theme.space-sm;
+                spacing: Theme.space-lg;
 
                 Text {
-                    text: HexViewerState.window-info;
+                    text: HexViewerState.line-header;
+                    font-family: "monospace";
                     font-size: Theme.font-sm;
-                    color: Theme.color-muted;
-                    vertical-alignment: center;
-                    horizontal-stretch: 1;
+                    color: Theme.color-subtle;
                 }
-                Button {
-                    text: "◀";
-                    enabled: HexViewerState.can-prev;
-                    clicked => {
-                        HexViewerState.prev-page();
-                    }
+                Text {
+                    text: HexViewerState.offset-header;
+                    font-family: "monospace";
+                    font-size: Theme.font-sm;
+                    color: Theme.color-subtle;
                 }
-                Button {
-                    text: "▶";
-                    enabled: HexViewerState.can-next;
-                    clicked => {
-                        HexViewerState.next-page();
-                    }
+                Text {
+                    text: "00 01 02 03 04 05 06 07  08 09 0a 0b 0c 0d 0e 0f ";
+                    font-family: "monospace";
+                    font-size: Theme.font-sm;
+                    color: Theme.color-subtle;
                 }
-                Button {
-                    text: @tr("Copy");
-                    enabled: HexViewerState.has-data;
-                    clicked => {
-                        HexViewerState.copy-dump();
-                    }
+                Text {
+                    text: "ASCII           ";
+                    font-family: "monospace";
+                    font-size: Theme.font-sm;
+                    color: Theme.color-subtle;
                 }
             }
 
-            AdvancedTextEdit {
-                text: HexViewerState.dump;
-                read-only: true;
-                wrap: no-wrap;
-                font-family: "monospace";
-                font-size: Theme.font-sm;
+            Rectangle {
                 vertical-stretch: 1;
+                // + the list's scroll bar and a little air
+                width: header.preferred-width + 24px;
+                border-width: 1px;
+                border-color: #ffffff20;
+                border-radius: 4px;
+
+                // Only the rows in view are instantiated, so the length of the file does not matter.
+                list := ListView {
+                    viewport-y <=> HexViewerState.scroll-y;
+
+                    for row[index] in HexViewerState.rows: HexRowItem {
+                        data: row;
+                        odd: Math.mod(index, 2) == 1;
+                        selected: index == HexViewerState.selected-row;
+                        clicked => {
+                            HexViewerState.selected-row = index;
+                        }
+                    }
+                }
             }
         }
 
         VerticalLayout {
             spacing: Theme.space-xs;
             horizontal-stretch: 1;
+            min-width: 260px;
 
             Text {
                 text: @tr("Details");
@@ -139,31 +244,92 @@ export component HexViewerPage inherits PageContainer {
                 color: Theme.color-muted;
             }
 
-            ResultList {
-                rows: HexViewerState.facts;
-                vertical-stretch: 1;
-                copy-clicked(text) => {
-                    HexViewerState.copy(text);
+            // Label above value: a path or a long description wraps instead of pushing the copy
+            // button out of the column.
+            for fact in HexViewerState.facts: Rectangle {
+                background: Theme.color-surface;
+                border-radius: 6px;
+
+                HorizontalLayout {
+                    padding: Theme.space-sm;
+                    spacing: Theme.space-sm;
+
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 2px;
+
+                        Text {
+                            text: fact.label;
+                            font-size: Theme.font-xs;
+                            color: Theme.color-muted;
+                        }
+                        Text {
+                            text: fact.value;
+                            font-family: "monospace";
+                            font-size: Theme.font-sm;
+                            wrap: char-wrap;
+                        }
+                    }
+
+                    Button {
+                        text: @tr("Copy");
+                        vertical-stretch: 0;
+                        clicked => {
+                            HexViewerState.copy(fact.value);
+                        }
+                    }
                 }
             }
 
-            if HexViewerState.matches.length > 0: VerticalLayout {
-                spacing: Theme.space-xs;
+            if HexViewerState.matches.length > 0: Text {
+                text: @tr("Matches");
+                font-size: Theme.font-sm;
+                color: Theme.color-muted;
+            }
+
+            if HexViewerState.matches.length > 0: ScrollView {
                 vertical-stretch: 1;
 
-                Text {
-                    text: @tr("Matches");
-                    font-size: Theme.font-sm;
-                    color: Theme.color-muted;
-                }
+                VerticalLayout {
+                    alignment: start;
+                    spacing: 2px;
 
-                ResultList {
-                    rows: HexViewerState.matches;
-                    vertical-stretch: 1;
-                    copy-clicked(text) => {
-                        HexViewerState.copy(text);
+                    for match[index] in HexViewerState.matches: Rectangle {
+                        height: 28px;
+                        border-radius: 4px;
+                        background: touch.has-hover ? #ffffff14 : Theme.color-surface;
+
+                        touch := TouchArea {
+                            clicked => {
+                                HexViewerState.show-match(index);
+                            }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: Theme.space-sm;
+                            spacing: Theme.space-md;
+
+                            Text {
+                                text: match.label;
+                                font-size: Theme.font-sm;
+                                color: Theme.color-muted;
+                                vertical-alignment: center;
+                                min-width: 40px;
+                            }
+                            Text {
+                                text: match.value;
+                                font-family: "monospace";
+                                font-size: Theme.font-sm;
+                                vertical-alignment: center;
+                                horizontal-stretch: 1;
+                            }
+                        }
                     }
                 }
+            }
+
+            if HexViewerState.matches.length == 0: Rectangle {
+                vertical-stretch: 1;
             }
         }
     }

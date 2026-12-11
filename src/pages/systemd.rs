@@ -40,16 +40,20 @@ pub fn register(app: &AppWindow) {
         if content.is_empty() {
             return;
         }
-        let Some(path) = rfd::FileDialog::new()
-            .set_file_name(file_name.as_str())
-            .save_file()
-        else {
-            return;
-        };
-        match std::fs::write(&path, content.as_str()) {
-            Ok(()) => set_status(&state, false, format!("Saved {}", path.display())),
-            Err(e) => set_status(&state, true, format!("{}: {e}", path.display())),
-        }
+        let handle = handle.clone();
+        crate::background::save_file(
+            rfd::AsyncFileDialog::new().set_file_name(file_name.as_str()),
+            move |path| {
+                let Some(ui) = handle.upgrade() else {
+                    return;
+                };
+                let state = ui.global::<SystemdState>();
+                match std::fs::write(&path, content.as_str()) {
+                    Ok(()) => set_status(&state, false, format!("Saved {}", path.display())),
+                    Err(e) => set_status(&state, true, format!("{}: {e}", path.display())),
+                }
+            },
+        );
     });
 
     let handle = app.as_weak();

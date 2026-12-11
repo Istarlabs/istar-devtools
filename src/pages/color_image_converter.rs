@@ -11,7 +11,7 @@ use css_color_parser2::Color as CssColor;
 use image::{DynamicImage, ImageFormat, imageops::FilterType};
 use slint::{ComponentHandle, ToSharedString};
 
-use crate::{AppWindow, ColorImageConverterState};
+use crate::{AppWindow, ColorImageConverterState, background};
 
 /// CSS3 named colors (name, r, g, b) for nearest-name lookup.
 const NAMED_COLORS: &[(&str, u8, u8, u8)] = &[
@@ -220,37 +220,49 @@ pub fn register(app: &AppWindow) {
     let cache = loaded_image.clone();
     app.global::<ColorImageConverterState>()
         .on_open_image(move || {
-            let ui = handle.unwrap();
-            let state = ui.global::<ColorImageConverterState>();
-
-            let Some(path) = rfd::FileDialog::new()
-                .add_filter("Image", &["png", "jpg", "jpeg", "webp", "bmp", "gif"])
-                .pick_file()
-            else {
-                return;
-            };
-
-            match image::open(&path) {
-                Ok(img) => {
-                    let info = format!(
-                        "{}  ({} × {})",
-                        path.file_name().and_then(|n| n.to_str()).unwrap_or(""),
-                        img.width(),
-                        img.height()
+            let handle = handle.clone();
+            let cache = cache.clone();
+            background::pick_file(
+                rfd::AsyncFileDialog::new()
+                    .add_filter("Image", &["png", "jpg", "jpeg", "webp", "bmp", "gif"]),
+                move |path| {
+                    set_busy(&handle, true);
+                    let decode_path = path.clone();
+                    background::run(
+                        move || image::open(decode_path),
+                        move |decoded| {
+                            let Some(ui) = handle.upgrade() else {
+                                return;
+                            };
+                            let state = ui.global::<ColorImageConverterState>();
+                            state.set_image_busy(false);
+                            match decoded {
+                                Ok(img) => {
+                                    let info = format!(
+                                        "{}  ({} × {})",
+                                        path.file_name().and_then(|n| n.to_str()).unwrap_or(""),
+                                        img.width(),
+                                        img.height()
+                                    );
+                                    state.set_resize_width(img.width().to_string().into());
+                                    state.set_resize_height(img.height().to_string().into());
+                                    *cache.borrow_mut() = Some(img);
+                                    state.set_image_path(path.to_string_lossy().to_shared_string());
+                                    state.set_image_info(info.to_shared_string());
+                                    state.set_has_image(true);
+                                    state.set_image_status("".to_shared_string());
+                                }
+                                Err(e) => {
+                                    state.set_has_image(false);
+                                    state.set_image_status(
+                                        format!("Failed to load: {e}").to_shared_string(),
+                                    );
+                                }
+                            }
+                        },
                     );
-                    state.set_resize_width(img.width().to_string().into());
-                    state.set_resize_height(img.height().to_string().into());
-                    *cache.borrow_mut() = Some(img);
-                    state.set_image_path(path.to_string_lossy().to_shared_string());
-                    state.set_image_info(info.to_shared_string());
-                    state.set_has_image(true);
-                    state.set_image_status("".to_shared_string());
-                }
-                Err(e) => {
-                    state.set_has_image(false);
-                    state.set_image_status(format!("Failed to load: {e}").to_shared_string());
-                }
-            }
+                },
+            );
         });
 
     let handle = app.as_weak();
@@ -260,24 +272,22 @@ pub fn register(app: &AppWindow) {
             let ui = handle.unwrap();
             let state = ui.global::<ColorImageConverterState>();
 
-            let guard = cache.borrow();
-            let Some(source) = guard.as_ref() else {
+            let Some(source) = cache.borrow().clone() else {
                 state.set_image_status("No image loaded".to_shared_string());
                 return;
             };
 
-            let mut img = source.clone();
-
-            if state.get_resize_enabled() {
+            let resize = if state.get_resize_enabled() {
                 let w = state.get_resize_width().as_str().trim().parse::<u32>().ok();
-                let h = state.get_resize_height().as_str().trim().parse::<u32>().ok();
+                let h = state
+                    .get_resize_height()
+                    .as_str()
+                    .trim()
+                    .parse::<u32>()
+                    .ok();
                 match (w, h) {
                     (Some(w), Some(h)) if w > 0 && h > 0 => {
-                        img = if state.get_keep_aspect_ratio() {
-                            img.resize(w, h, FilterType::Lanczos3)
-                        } else {
-                            img.resize_exact(w, h, FilterType::Lanczos3)
-                        };
+                        Some((w, h, state.get_keep_aspect_ratio()))
                     }
                     _ => {
                         state.set_image_status(
@@ -286,7 +296,9 @@ pub fn register(app: &AppWindow) {
                         return;
                     }
                 }
-            }
+            } else {
+                None
+            };
 
             let (format, ext) = match state.get_output_format_index() {
                 1 => (ImageFormat::Jpeg, "jpg"),
@@ -294,28 +306,59 @@ pub fn register(app: &AppWindow) {
                 3 => (ImageFormat::Bmp, "bmp"),
                 _ => (ImageFormat::Png, "png"),
             };
+            let quality = state.get_jpeg_quality() as u8;
 
-            let Some(path) = rfd::FileDialog::new()
-                .add_filter("Image", &[ext])
-                .set_file_name(format!("converted.{ext}"))
-                .save_file()
-            else {
-                return;
-            };
-
-            let result = if format == ImageFormat::Jpeg {
-                save_jpeg(&img, &path, state.get_jpeg_quality() as u8)
-            } else {
-                img.save_with_format(&path, format).map_err(|e| e.to_string())
-            };
-
-            match result {
-                Ok(()) => state.set_image_status(
-                    format!("Saved to {}", path.to_string_lossy()).to_shared_string(),
-                ),
-                Err(e) => state.set_image_status(format!("Save failed: {e}").to_shared_string()),
-            }
+            let handle = handle.clone();
+            background::save_file(
+                rfd::AsyncFileDialog::new()
+                    .add_filter("Image", &[ext])
+                    .set_file_name(format!("converted.{ext}")),
+                move |path| {
+                    set_busy(&handle, true);
+                    let save_path = path.clone();
+                    background::run(
+                        // Resizing with Lanczos3 and encoding take seconds for a large image.
+                        move || {
+                            let img = match resize {
+                                Some((w, h, true)) => source.resize(w, h, FilterType::Lanczos3),
+                                Some((w, h, false)) => {
+                                    source.resize_exact(w, h, FilterType::Lanczos3)
+                                }
+                                None => source,
+                            };
+                            if format == ImageFormat::Jpeg {
+                                save_jpeg(&img, &save_path, quality)
+                            } else {
+                                img.save_with_format(&save_path, format)
+                                    .map_err(|e| e.to_string())
+                            }
+                        },
+                        move |result| {
+                            let Some(ui) = handle.upgrade() else {
+                                return;
+                            };
+                            let state = ui.global::<ColorImageConverterState>();
+                            state.set_image_busy(false);
+                            match result {
+                                Ok(()) => state.set_image_status(
+                                    format!("Saved to {}", path.to_string_lossy())
+                                        .to_shared_string(),
+                                ),
+                                Err(e) => state.set_image_status(
+                                    format!("Save failed: {e}").to_shared_string(),
+                                ),
+                            }
+                        },
+                    );
+                },
+            );
         });
+}
+
+fn set_busy(handle: &slint::Weak<AppWindow>, busy: bool) {
+    if let Some(ui) = handle.upgrade() {
+        ui.global::<ColorImageConverterState>().set_image_busy(busy);
+    }
 }
 
 fn save_jpeg(img: &DynamicImage, path: &PathBuf, quality: u8) -> Result<(), String> {

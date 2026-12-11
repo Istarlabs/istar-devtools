@@ -5,6 +5,7 @@
 #![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
 
 slint::include_modules!();
+mod background;
 mod config;
 mod nav_search;
 mod open_external;
