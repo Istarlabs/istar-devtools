@@ -6,6 +6,8 @@ import { Theme } from "../theme.slint";
 export component SettingsPage inherits PageContainer {
     title-text: @tr("Settings");
     subtitle-text: @tr("Customize application settings");
+    // Content does not grow: keep it at the top instead of spreading it over the height.
+    alignment: start;
 
     HorizontalLayout {
         spacing: Theme.space-sm;
