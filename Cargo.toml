@@ -54,10 +54,10 @@ css-color-parser2 = "1.0.1"
 
 # The Slint backend differs per platform: Wayland only on Linux, winit on Windows.
 [target.'cfg(target_os = "linux")'.dependencies]
-slint = { version = "1.16.1", features = ["backend-winit-wayland", "renderer-femtovg"] }
+slint = { version = "1.16.1", features = ["backend-winit-wayland", "renderer-femtovg-wgpu"] }
 
 [target.'cfg(windows)'.dependencies]
-slint = { version = "1.16.1", features = ["backend-winit", "renderer-femtovg"] }
+slint = { version = "1.16.1", features = ["backend-winit", "renderer-femtovg-wgpu"] }
 
 [build-dependencies]
 lucide-slint = "1.17.0"
