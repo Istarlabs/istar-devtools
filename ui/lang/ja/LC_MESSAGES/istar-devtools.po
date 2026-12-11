@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-11 11:03+0000\n"
+"POT-Creation-Date: 2026-12-11 11:14+0000\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -83,7 +83,7 @@ msgstr "スキーマ検証"
 msgid "SQL"
 msgstr "SQL"
 
-#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:55
+#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:64
 msgid "Hex Viewer"
 msgstr "16 進ビューアー"
 
@@ -217,10 +217,10 @@ msgstr "切り取り"
 
 #: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45
 #: ui/pages/compression.slint:73 ui/pages/format-converter.slint:55
-#: ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63
-#: ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57
-#: ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222
-#: ui/pages/vector-calculator.slint:280
+#: ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307
+#: ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100
+#: ui/pages/system-info.slint:35 ui/pages/unit-converter.slint:114
+#: ui/pages/url-tools.slint:70
 msgid "Copy"
 msgstr "コピー"
 
@@ -239,7 +239,7 @@ msgstr "すべて選択"
 msgid "Open File"
 msgstr "ファイルを開く"
 
-#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:131
+#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:148
 msgid "Clear"
 msgstr "クリア"
 
@@ -294,11 +294,11 @@ msgstr "式を入力してASTを確認"
 msgid "Decode PEM blocks and X.509 certificates"
 msgstr "PEM ブロックと X.509 証明書をデコード"
 
-#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:71
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:80
 msgid "Open file"
 msgstr "ファイルを開く"
 
-#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:227
+#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:242
 msgid "Details"
 msgstr "詳細"
 
@@ -441,7 +441,7 @@ msgstr "縦横比を維持"
 msgid "Convert & Save"
 msgstr "変換して保存"
 
-#: ui/pages/color-image-converter.slint:271 ui/pages/hex-viewer.slint:94
+#: ui/pages/color-image-converter.slint:271 ui/pages/hex-viewer.slint:103
 msgid "Working…"
 msgstr "処理中…"
 
@@ -636,35 +636,35 @@ msgstr "MD5、SHA1、SHA256、SHA512などのハッシュを計算・検証し�
 msgid "Algorithm"
 msgstr "アルゴリズム"
 
-#: ui/pages/hex-viewer.slint:56
+#: ui/pages/hex-viewer.slint:65
 msgid "Inspect the bytes of a file or of pasted text"
 msgstr "ファイルや貼り付けたテキストのバイトを調べる"
 
-#: ui/pages/hex-viewer.slint:79
+#: ui/pages/hex-viewer.slint:88
 msgid "Paste text"
 msgstr "テキストを貼り付け"
 
-#: ui/pages/hex-viewer.slint:86
+#: ui/pages/hex-viewer.slint:95
 msgid "Paste hex"
 msgstr "16 進を貼り付け"
 
-#: ui/pages/hex-viewer.slint:109
+#: ui/pages/hex-viewer.slint:118
 msgid "Offset (0x… or decimal)"
 msgstr "オフセット (0x… または 10 進)"
 
-#: ui/pages/hex-viewer.slint:116
+#: ui/pages/hex-viewer.slint:125
 msgid "Go"
 msgstr "移動"
 
-#: ui/pages/hex-viewer.slint:127
+#: ui/pages/hex-viewer.slint:136
 msgid "Search text"
 msgstr "テキストを検索"
 
-#: ui/pages/hex-viewer.slint:138
+#: ui/pages/hex-viewer.slint:147
 msgid "Find"
 msgstr "検索"
 
-#: ui/pages/hex-viewer.slint:245 ui/pages/path-query.slint:71
+#: ui/pages/hex-viewer.slint:285 ui/pages/path-query.slint:71
 msgid "Matches"
 msgstr "一致"
 
@@ -1497,35 +1497,35 @@ msgid "Install"
 msgstr "インストール"
 
 # Text Differ
-#: ui/pages/text-differ.slint:67
+#: ui/pages/text-differ.slint:77
 msgid "Text Differ"
 msgstr "テキスト差分"
 
-#: ui/pages/text-differ.slint:68
+#: ui/pages/text-differ.slint:78
 msgid "Compare two text inputs and view the unified diff"
 msgstr "2つのテキストを比較してUnified Diffを表示します"
 
-#: ui/pages/text-differ.slint:79 ui/pages/text-inspector.slint:25
+#: ui/pages/text-differ.slint:96 ui/pages/text-inspector.slint:25
 msgid "Original"
 msgstr "元のテキスト"
 
-#: ui/pages/text-differ.slint:86
+#: ui/pages/text-differ.slint:103
 msgid "Paste original text here…"
 msgstr "元のテキストを貼り付け…"
 
-#: ui/pages/text-differ.slint:101
+#: ui/pages/text-differ.slint:118
 msgid "Modified"
 msgstr "変更後"
 
-#: ui/pages/text-differ.slint:108
+#: ui/pages/text-differ.slint:125
 msgid "Paste modified text here…"
 msgstr "変更後のテキストを貼り付け…"
 
-#: ui/pages/text-differ.slint:122
+#: ui/pages/text-differ.slint:139
 msgid "Compare"
 msgstr "比較"
 
-#: ui/pages/text-differ.slint:140
+#: ui/pages/text-differ.slint:157
 msgid "Copy Diff"
 msgstr "差分をコピー"
 

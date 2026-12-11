@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: istar-devtools VERSION\n"
-"POT-Creation-Date: 2026-12-11 11:03+0000\n"
+"POT-Creation-Date: 2026-12-11 11:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,7 +89,7 @@ msgstr ""
 msgid "SQL"
 msgstr ""
 
-#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:55
+#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:64
 msgid "Hex Viewer"
 msgstr ""
 
@@ -229,13 +229,14 @@ msgstr ""
 #: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45
 #: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73
 #: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222
-#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222 ui/pages/vector-calculator.slint:280
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100 ui/pages/system-info.slint:35
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100 ui/pages/system-info.slint:35 ui/pages/unit-converter.slint:114
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100 ui/pages/system-info.slint:35 ui/pages/unit-converter.slint:114 ui/pages/url-tools.slint:70
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:157 ui/pages/jwt.slint:307 ui/pages/random-generator.slint:205 ui/pages/sql-formatter.slint:100 ui/pages/system-info.slint:35 ui/pages/unit-converter.slint:114 ui/pages/url-tools.slint:70
 msgid "Copy"
 msgstr ""
 
@@ -256,7 +257,7 @@ msgstr ""
 msgid "Open File"
 msgstr ""
 
-#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:131
+#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:148
 msgid "Clear"
 msgstr ""
 
@@ -309,12 +310,12 @@ msgstr ""
 msgid "Decode PEM blocks and X.509 certificates"
 msgstr ""
 
-#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:71
-#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:71
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:80
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:80
 msgid "Open file"
 msgstr ""
 
-#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:227
+#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:242
 msgid "Details"
 msgstr ""
 
@@ -457,7 +458,7 @@ msgstr ""
 msgid "Convert & Save"
 msgstr ""
 
-#: ui/pages/color-image-converter.slint:271 ui/pages/hex-viewer.slint:94
+#: ui/pages/color-image-converter.slint:271 ui/pages/hex-viewer.slint:103
 msgid "Working…"
 msgstr ""
 
@@ -653,35 +654,35 @@ msgstr ""
 msgid "Algorithm"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:56
+#: ui/pages/hex-viewer.slint:65
 msgid "Inspect the bytes of a file or of pasted text"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:79
+#: ui/pages/hex-viewer.slint:88
 msgid "Paste text"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:86
+#: ui/pages/hex-viewer.slint:95
 msgid "Paste hex"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:109
+#: ui/pages/hex-viewer.slint:118
 msgid "Offset (0x… or decimal)"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:116
+#: ui/pages/hex-viewer.slint:125
 msgid "Go"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:127
+#: ui/pages/hex-viewer.slint:136
 msgid "Search text"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:138
+#: ui/pages/hex-viewer.slint:147
 msgid "Find"
 msgstr ""
 
-#: ui/pages/hex-viewer.slint:245 ui/pages/path-query.slint:71
+#: ui/pages/hex-viewer.slint:285 ui/pages/path-query.slint:71
 msgid "Matches"
 msgstr ""
 
@@ -1499,35 +1500,35 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
-#: ui/pages/text-differ.slint:67
+#: ui/pages/text-differ.slint:77
 msgid "Text Differ"
 msgstr ""
 
-#: ui/pages/text-differ.slint:68
+#: ui/pages/text-differ.slint:78
 msgid "Compare two text inputs and view the unified diff"
 msgstr ""
 
-#: ui/pages/text-differ.slint:79 ui/pages/text-inspector.slint:25
+#: ui/pages/text-differ.slint:96 ui/pages/text-inspector.slint:25
 msgid "Original"
 msgstr ""
 
-#: ui/pages/text-differ.slint:86
+#: ui/pages/text-differ.slint:103
 msgid "Paste original text here…"
 msgstr ""
 
-#: ui/pages/text-differ.slint:101
+#: ui/pages/text-differ.slint:118
 msgid "Modified"
 msgstr ""
 
-#: ui/pages/text-differ.slint:108
+#: ui/pages/text-differ.slint:125
 msgid "Paste modified text here…"
 msgstr ""
 
-#: ui/pages/text-differ.slint:122
+#: ui/pages/text-differ.slint:139
 msgid "Compare"
 msgstr ""
 
-#: ui/pages/text-differ.slint:140
+#: ui/pages/text-differ.slint:157
 msgid "Copy Diff"
 msgstr ""
 
