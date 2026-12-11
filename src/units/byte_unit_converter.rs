@@ -65,6 +65,8 @@ pub struct ByteUnitConverter {
     total_bytes: u64,
 }
 
+// The from_* constructors and total_bytes() complete the type's API; not all are called yet.
+#[allow(dead_code)]
 impl ByteUnitConverter {
     pub fn new(bytes: u64) -> Self {
         Self { total_bytes: bytes }

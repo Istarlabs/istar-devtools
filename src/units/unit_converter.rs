@@ -113,6 +113,7 @@ impl Category {
         Category::Time,
     ];
 
+    #[allow(dead_code)] // kept for display/debugging, not called yet
     pub fn name(self) -> &'static str {
         match self {
             Category::Length => "Length",
