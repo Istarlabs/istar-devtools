@@ -1,687 +1,1816 @@
 msgid ""
 msgstr ""
+"POT-Creation-Date: 2026-12-11 10:41+0000\n"
+"Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 # Navigation
+#: ui/app-window.slint:112
 msgid "Get Started"
 msgstr "スタート"
 
-msgid "Text Inspector"
-msgstr "テキスト検査"
-
-msgid "Hash Generator"
-msgstr "ハッシュ生成"
-
-msgid "Chmod-Notation"
-msgstr "chmod記法"
-
-msgid "System Info"
-msgstr "システム情報"
-
-msgid "Number Base"
-msgstr "進数変換"
-
-msgid "Unit Converter"
-msgstr "単位変換"
-
-msgid "Settings"
-msgstr "設定"
-
-# Common buttons
-msgid "Open File"
-msgstr "ファイルを開く"
-
-msgid "Paste"
-msgstr "貼り付け"
-
-msgid "Clear"
-msgstr "クリア"
-
-msgid "Copy"
-msgstr "コピー"
-
-msgid "Copy All"
-msgstr "すべてコピー"
-
-msgid "Edit"
-msgstr "編集"
-
-msgid "Delete"
-msgstr "削除"
-
-# Common labels
-msgid "Encoding"
-msgstr "エンコード中"
-
-msgid "Decoding"
-msgstr "デコード中"
-
-msgid "URL Safe"
-msgstr "URLセーフ"
-
-msgid "Enter value..."
-msgstr "値を入力..."
-
-msgid "Result"
-msgstr "結果"
-
-# Base64
-msgid "Base64 Encoder & Decoder"
-msgstr "Base64 エンコーダー & デコーダー"
-
-msgid "Encode and decode strings using the Base64 format"
-msgstr "Base64形式で文字列をエンコード・デコードします"
-
-# Text Inspector
-msgid "Text Inspector and Case Converter"
-msgstr "テキスト検査とケース変換"
-
-msgid "Shows text statistics and change sentence case"
-msgstr "テキストの統計情報を表示し、ケースを変更します"
-
-msgid "Change case"
-msgstr "ケース変更"
-
-msgid "Line: "
-msgstr "行: "
-
-msgid "Row: "
-msgstr "列: "
-
-msgid "Characters: "
-msgstr "文字数: "
-
-msgid "Words: "
-msgstr "単語数: "
-
-msgid "Lines: "
-msgstr "行数: "
-
-msgid "Sentence case"
-msgstr "文頭大文字"
-
-msgid "lower case"
-msgstr "小文字"
-
-msgid "UPPER CASE"
-msgstr "大文字"
-
-msgid "Title Case"
-msgstr "タイトルケース"
-
-msgid "Reverse"
-msgstr "逆順"
-
-# Hash Generator
-msgid "Calculate and verify hashes for MD5, SHA1, SHA256, SHA512 and more"
-msgstr "MD5、SHA1、SHA256、SHA512などのハッシュを計算・検証します"
-
-msgid "Algorithm"
-msgstr "アルゴリズム"
-
-# Chmod
-msgid "chmod Notation"
-msgstr "chmod記法"
-
-msgid "Calculate numeric and symbolic notation values for chmod"
-msgstr "chmodの数値・シンボル表記を計算します"
-
-msgid "Permission"
-msgstr "権限"
-
-msgid "Set UID"
-msgstr "SUID設定"
-
-msgid "Set GID"
-msgstr "SGID設定"
-
-msgid "Special"
-msgstr "特殊"
-
-msgid "Owner"
-msgstr "所有者"
-
-msgid "Group"
-msgstr "グループ"
-
-msgid "Other"
-msgstr "その他"
-
-msgid "Read"
-msgstr "読み取り"
-
-msgid "Write"
-msgstr "書き込み"
-
-msgid "Execute"
-msgstr "実行"
-
-msgid "Numeric:"
-msgstr "数値:"
-
-msgid "Symbolic:"
-msgstr "シンボル:"
-
-# HTML
-msgid "HTML Encode & Decode"
-msgstr "HTML エンコード & デコード"
-
-msgid "Encode and decode HTML entities"
-msgstr "HTMLエンティティをエンコード・デコードします"
-
-# System Info
-msgid "System Information"
-msgstr "システム情報"
-
-msgid "Overview of your system hardware and OS"
-msgstr "システムのハードウェアとOSの概要"
-
-msgid "Operating System"
-msgstr "オペレーティングシステム"
-
-msgid "Desktop Environment"
-msgstr "デスクトップ環境"
-
-msgid "Storage"
-msgstr "ストレージ"
-
-msgid "used"
-msgstr "使用中"
-
-msgid "total"
-msgstr "合計"
-
-msgid "free"
-msgstr "空き"
-
-# Number Base
-msgid "Number Base Converter"
-msgstr "進数変換"
-
-msgid "Converts numbers into different number bases or ASCII/UTF-8 characters"
-msgstr "数値を異なる進数やASCII/UTF-8文字に変換します"
-
-msgid "Decimal"
-msgstr "10進数"
-
-msgid "Binary"
-msgstr "2進数"
-
-msgid "Octal"
-msgstr "8進数"
-
-msgid "Hexadecimal"
-msgstr "16進数"
-
-# Unit Converter
-msgid "Convert values between different units of measurement"
-msgstr "異なる単位間で値を変換します"
-
-msgid "Category:"
-msgstr "カテゴリ:"
-
-msgid "Length"
-msgstr "長さ"
-
-msgid "Mass"
-msgstr "質量"
-
-msgid "Temperature"
-msgstr "温度"
-
-msgid "Speed"
-msgstr "速度"
-
-msgid "Area"
-msgstr "面積"
-
-msgid "Volume"
-msgstr "体積"
-
-msgid "Time"
-msgstr "時間"
-
-msgid "From"
-msgstr "変換元"
-
-msgid "To"
-msgstr "変換先"
-
-# Settings
-msgid "Customize application settings"
-msgstr "アプリケーション設定を変更します"
-
-msgid "Language"
-msgstr "言語"
+#: ui/app-window.slint:112
+msgid "Start"
+msgstr "スタート"
 
 # Navigation (additional items)
+#: ui/app-window.slint:113
 msgid "Base64"
 msgstr "Base64"
 
+#: ui/app-window.slint:113 ui/app-window.slint:114 ui/app-window.slint:115
+#: ui/app-window.slint:117 ui/app-window.slint:118 ui/app-window.slint:120
+#: ui/app-window.slint:121
+msgid "Text & Encoding"
+msgstr "テキストとエンコード"
+
+#: ui/app-window.slint:114 ui/pages/url-tools.slint:9
+msgid "URL"
+msgstr "URL"
+
+#: ui/app-window.slint:115
 msgid "HTML"
 msgstr "HTML"
 
-msgid "Info"
-msgstr "情報"
+#: ui/app-window.slint:116 ui/pages/string-escape.slint:8
+msgid "Escape"
+msgstr "エスケープ"
 
-msgid "Calculator"
-msgstr "計算機"
+#: ui/app-window.slint:117
+msgid "Text Inspector"
+msgstr "テキスト検査"
 
-msgid "Vector Calc"
-msgstr "ベクトル計算"
-
-msgid "Lorem Ipsum"
-msgstr "Lorem Ipsum"
-
-msgid "UUID"
-msgstr "UUID"
-
-msgid "Random"
-msgstr "ランダム"
-
-msgid "Regex"
-msgstr "正規表現"
-
+#: ui/app-window.slint:118
 msgid "Text Diff"
 msgstr "テキスト比較"
 
+#: ui/app-window.slint:119 ui/pages/markdown-preview.slint:90
+msgid "Markdown"
+msgstr "Markdown"
+
+#: ui/app-window.slint:120
+msgid "Regex"
+msgstr "正規表現"
+
+#: ui/app-window.slint:121
+msgid "Lorem Ipsum"
+msgstr "Lorem Ipsum"
+
+#: ui/app-window.slint:122 ui/pages/format-converter.slint:8
+msgid "Converter"
+msgstr "コンバーター"
+
+#: ui/app-window.slint:122 ui/app-window.slint:123 ui/app-window.slint:124
+#: ui/app-window.slint:126 ui/app-window.slint:127
+msgid "Data & Formats"
+msgstr "データと形式"
+
+#: ui/app-window.slint:123 ui/pages/formatter.slint:9
+msgid "Formatter"
+msgstr "フォーマッター"
+
+#: ui/app-window.slint:124 ui/pages/path-query.slint:9
+msgid "Path Query"
+msgstr "パスクエリ"
+
+#: ui/app-window.slint:125 ui/pages/schema-validator.slint:9
+msgid "Schema Validator"
+msgstr "スキーマ検証"
+
+#: ui/app-window.slint:126 ui/pages/sql-formatter.slint:8
+msgid "SQL"
+msgstr "SQL"
+
+#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:9
+msgid "Hex Viewer"
+msgstr "16 進ビューアー"
+
+#: ui/app-window.slint:128 ui/pages/compression.slint:8
+msgid "Compress"
+msgstr "圧縮"
+
+#: ui/app-window.slint:129 ui/pages/hash-generator.slint:9
+msgid "Hash Generator"
+msgstr "ハッシュ生成"
+
+#: ui/app-window.slint:129 ui/app-window.slint:130 ui/app-window.slint:131
+msgid "Security"
+msgstr "セキュリティ"
+
+#: ui/app-window.slint:130 ui/pages/security.slint:35
+msgid "HMAC & Passwords"
+msgstr "HMAC とパスワード"
+
+#: ui/app-window.slint:131
+msgid "JWT"
+msgstr "JWT"
+
+#: ui/app-window.slint:132 ui/pages/certificate.slint:9
+msgid "Certificate"
+msgstr "証明書"
+
+#: ui/app-window.slint:133
+msgid "UUID"
+msgstr "UUID"
+
+#: ui/app-window.slint:133 ui/app-window.slint:134 ui/app-window.slint:135
+msgid "Generators"
+msgstr "ジェネレーター"
+
+#: ui/app-window.slint:134 ui/pages/id-tools.slint:34
+msgid "ULID / NanoID"
+msgstr "ULID / NanoID"
+
+#: ui/app-window.slint:135
+msgid "Random"
+msgstr "ランダム"
+
+#: ui/app-window.slint:136 ui/pages/timestamp.slint:8
+msgid "Timestamp"
+msgstr "タイムスタンプ"
+
+#: ui/app-window.slint:136 ui/app-window.slint:137 ui/app-window.slint:138
+msgid "Time & Scheduling"
+msgstr "時刻とスケジュール"
+
+#: ui/app-window.slint:137
 msgid "CRON"
 msgstr "CRON"
 
+#: ui/app-window.slint:138 ui/pages/systemd.slint:58
+msgid "Systemd"
+msgstr "Systemd"
+
+#: ui/app-window.slint:139 ui/pages/calculator.slint:58
+msgid "Calculator"
+msgstr "計算機"
+
+#: ui/app-window.slint:139 ui/app-window.slint:140 ui/app-window.slint:141
+msgid "Numbers & Units"
+msgstr "数値と単位"
+
+#: ui/app-window.slint:140
+msgid "Vector Calc"
+msgstr "ベクトル計算"
+
+#: ui/app-window.slint:141
+msgid "Number Base"
+msgstr "進数変換"
+
+#: ui/app-window.slint:142 ui/pages/unit-converter.slint:8
+msgid "Unit Converter"
+msgstr "単位変換"
+
+#: ui/app-window.slint:143
+msgid "Color & Image"
+msgstr "色と画像"
+
+#: ui/app-window.slint:143 ui/app-window.slint:144 ui/app-window.slint:145
+msgid "Color & Media"
+msgstr "色とメディア"
+
+#: ui/app-window.slint:144 ui/pages/css-tools.slint:34
+msgid "CSS"
+msgstr "CSS"
+
+#: ui/app-window.slint:145
 msgid "QR Code"
 msgstr "QRコード"
 
-# Number Base (additional)
-msgid "ASCII"
-msgstr "ASCII"
+#: ui/app-window.slint:146
+msgid "System Info"
+msgstr "システム情報"
 
-msgid "UTF-8"
-msgstr "UTF-8"
+#: ui/app-window.slint:146 ui/app-window.slint:147 ui/app-window.slint:148
+msgid "System & Network"
+msgstr "システムとネットワーク"
 
-# Unit Converter (additional)
-msgid "Byte / Data Size"
-msgstr "バイト / データサイズ"
+#: ui/app-window.slint:147
+msgid "Chmod-Notation"
+msgstr "chmod記法"
 
-msgid "Convert between decimal (SI) and binary (IEC) units"
-msgstr "SI（10進数）とIEC（2進数）の単位を変換します"
+#: ui/app-window.slint:148 ui/pages/cidr.slint:33
+msgid "CIDR"
+msgstr "CIDR"
 
-# System Info (additional)
-msgid "Distribution"
-msgstr "ディストリビューション"
+#: ui/app-window.slint:149
+msgid "Info"
+msgstr "情報"
 
-msgid "Hardware"
-msgstr "ハードウェア"
+#: ui/app-window.slint:149 ui/app-window.slint:150
+msgid "App"
+msgstr "アプリ"
 
-msgid "CPU"
-msgstr "CPU"
+#: ui/app-window.slint:150 ui/pages/settings.slint:7
+msgid "Settings"
+msgstr "設定"
 
-msgid "RAM"
-msgstr "RAM"
+#: ui/app-window.slint:169
+msgid "Search tools"
+msgstr "ツールを検索"
 
-msgid "GPU"
-msgstr "GPU"
+#: ui/components/advanced-text-edit.slint:65
+msgid "Cut"
+msgstr "切り取り"
 
-msgid "Kernel"
-msgstr "カーネル"
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45
+#: ui/pages/compression.slint:73 ui/pages/format-converter.slint:55
+#: ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63
+#: ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57
+#: ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222
+#: ui/pages/vector-calculator.slint:280
+msgid "Copy"
+msgstr "コピー"
 
-# Chmod (additional)
-msgid "Sticky"
-msgstr "スティッキー"
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24
+#: ui/pages/format-converter.slint:48 ui/pages/jwt.slint:66
+#: ui/pages/sql-formatter.slint:32 ui/pages/url-tools.slint:26
+msgid "Paste"
+msgstr "貼り付け"
 
-# Info / About
-msgid "About"
-msgstr "アプリ情報"
+#: ui/components/advanced-text-edit.slint:80
+msgid "Select All"
+msgstr "すべて選択"
 
-msgid "Developer toolbox built with Rust and Slint"
-msgstr "RustとSlintで構築された開発者ツールボックス"
+# Common buttons
+#: ui/components/input-output-panel.slint:36
+msgid "Open File"
+msgstr "ファイルを開く"
 
-msgid "License"
-msgstr "ライセンス"
+#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:108
+msgid "Clear"
+msgstr "クリア"
 
-msgid "Third-Party Dependencies"
-msgstr "サードパーティ依存関係"
+#: ui/components/labeled-field.slint:32 ui/pages/unit-converter.slint:64
+msgid "Enter value..."
+msgstr "値を入力..."
 
-msgid "Version"
-msgstr "バージョン"
+#: ui/components/labeled-field.slint:40
+msgid "Edit"
+msgstr "編集"
 
-msgid "Package"
-msgstr "パッケージ"
+#: ui/components/labeled-field.slint:50
+msgid "Delete"
+msgstr "削除"
 
-msgid "Description"
-msgstr "説明"
+# Base64
+#: ui/pages/base64.slint:9
+msgid "Base64 Encoder & Decoder"
+msgstr "Base64 エンコーダー & デコーダー"
+
+#: ui/pages/base64.slint:10
+msgid "Encode and decode strings using the Base64 format"
+msgstr "Base64形式で文字列をエンコード・デコードします"
+
+# Common labels
+#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+msgid "Encoding"
+msgstr "エンコード中"
+
+#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+msgid "Decoding"
+msgstr "デコード中"
+
+#: ui/pages/base64.slint:34
+msgid "URL Safe"
+msgstr "URLセーフ"
 
 # Calculator
+#: ui/pages/calculator.slint:59
 msgid "Scientific calculator with expression AST visualization"
 msgstr "式のAST可視化付き科学計算機"
 
+#: ui/pages/calculator.slint:210
 msgid "Expression Tree"
 msgstr "式ツリー"
 
+#: ui/pages/calculator.slint:222
 msgid "Evaluate an expression to see the AST"
 msgstr "式を入力してASTを確認"
 
-# Vector Calculator
-msgid "Vector Calculator"
-msgstr "ベクトル計算機"
-
-msgid "2D/3D vector operations with canvas visualization"
-msgstr "キャンバス可視化付き2D/3Dベクトル演算"
-
-msgid "Vector A"
-msgstr "ベクトルA"
-
-msgid "Vector B"
-msgstr "ベクトルB"
-
-msgid "Angle"
-msgstr "角度"
-
-msgid "Length:"
-msgstr "長さ:"
-
-msgid "Angle A,B:"
-msgstr "角度A,B:"
-
-msgid "Dot A·B:"
-msgstr "内積A·B:"
-
-msgid "Dot Product (A · B)"
-msgstr "内積 (A · B)"
-
-msgid "Cross Product (A × B)"
-msgstr "外積 (A × B)"
-
-msgid "Add (A + B)"
-msgstr "加算 (A + B)"
-
-msgid "Subtract (A − B)"
-msgstr "減算 (A − B)"
-
-msgid "Scale A"
-msgstr "スケールA"
-
-msgid "Normalize A"
-msgstr "正規化A"
-
-msgid "Lerp"
-msgstr "補間"
-
-msgid "Reflect (A off normal B)"
-msgstr "反射 (法線BでAを反射)"
-
-msgid "Normal vector (B)"
-msgstr "法線ベクトル (B)"
-
-msgid "Normalized A:"
-msgstr "正規化A:"
-
-msgid "Distance"
-msgstr "距離"
-
-msgid "Operation"
-msgstr "演算"
-
-msgid "Scalar"
-msgstr "スカラー"
-
-msgid "t"
-msgstr "t"
-
-msgid "Calculate"
-msgstr "計算"
-
-msgid "Copy First"
-msgstr "最初をコピー"
-
-msgid "View:"
-msgstr "表示:"
-
-msgid "Unit"
-msgstr "単位"
-
-# Lorem Ipsum Generator
-msgid "Lorem Ipsum Generator"
-msgstr "Lorem Ipsum生成"
-
-msgid "Generate placeholder text by words, sentences, or paragraphs"
-msgstr "単語・文・段落でダミーテキストを生成します"
-
-msgid "Words"
-msgstr "単語"
-
-msgid "Sentences"
-msgstr "文"
-
-msgid "Paragraphs"
-msgstr "段落"
-
-msgid "Count"
-msgstr "個数"
-
-msgid "Classic opening"
-msgstr "クラシック冒頭"
-
-msgid "Generate"
-msgstr "生成"
-
-msgid "Generated text will appear here..."
-msgstr "生成されたテキストがここに表示されます..."
-
-# UUID Generator
-msgid "UUID Generator"
-msgstr "UUID生成"
-
-msgid "Generate universally unique identifiers, versions 1–7"
-msgstr "バージョン1〜7の汎用一意識別子を生成します"
-
-msgid "Namespace"
-msgstr "名前空間"
-
-msgid "v1 – Timestamp + MAC"
-msgstr "v1 – タイムスタンプ + MAC"
-
-msgid "v3 – MD5 name-based"
-msgstr "v3 – MD5名前ベース"
-
-msgid "v4 – Random"
-msgstr "v4 – ランダム"
-
-msgid "v5 – SHA-1 name-based"
-msgstr "v5 – SHA-1名前ベース"
-
-msgid "v6 – Reordered timestamp"
-msgstr "v6 – 再順序化タイムスタンプ"
-
-msgid "v7 – Unix timestamp + random"
-msgstr "v7 – Unixタイムスタンプ + ランダム"
-
-msgid "Generated UUIDs will appear here..."
-msgstr "生成されたUUIDがここに表示されます..."
-
-msgid "e.g. example.com"
-msgstr "例: example.com"
-
-msgid "Name"
-msgstr "名前"
-
-# Random Generator
-msgid "Random Generator"
-msgstr "ランダム生成器"
-
-msgid "Generate random text strings and numbers"
-msgstr "ランダムな文字列と数値を生成します"
-
-msgid "Character set"
-msgstr "文字セット"
-
-msgid "Integer"
-msgstr "整数"
-
-msgid "Float"
-msgstr "浮動小数点"
-
-msgid "Min"
-msgstr "最小"
-
-msgid "Max"
-msgstr "最大"
-
-msgid "Decimal places"
-msgstr "小数点以下の桁数"
-
-msgid "Uppercase A-Z"
-msgstr "大文字A-Z"
-
-msgid "Lowercase a-z"
-msgstr "小文字a-z"
-
-msgid "Digits 0-9"
-msgstr "数字0-9"
-
-msgid "Generated values will appear here..."
-msgstr "生成された値がここに表示されます..."
-
-msgid "Number"
-msgstr "数値"
-
-msgid "Text"
-msgstr "テキスト"
-
-# Regex Tester
-msgid "Regex Tester"
-msgstr "正規表現テスター"
-
-msgid "Test regular expressions against text with match and replace support"
-msgstr "マッチと置換をサポートした正規表現テストツール"
-
-msgid "Pattern"
-msgstr "パターン"
-
-msgid "Enter regex pattern…"
-msgstr "正規表現パターンを入力…"
-
-msgid "(?i)"
-msgstr "(?i)"
-
-msgid "(?m)"
-msgstr "(?m)"
-
-msgid "(?s)"
-msgstr "(?s)"
-
-msgid "Test Input"
-msgstr "テスト入力"
-
-msgid "Paste text to match against…"
-msgstr "照合するテキストを貼り付け…"
-
-msgid "Mode"
-msgstr "モード"
-
-msgid "Match"
-msgstr "マッチ"
-
-msgid "Replace"
-msgstr "置換"
-
-msgid "Replacement"
-msgstr "置換文字列"
-
-msgid "e.g. $1_$2"
-msgstr "例: $1_$2"
-
-msgid "Results will appear here…"
-msgstr "結果がここに表示されます…"
-
-msgid "Run"
+#: ui/pages/certificate.slint:10
+msgid "Decode PEM blocks and X.509 certificates"
+msgstr "PEM ブロックと X.509 証明書をデコード"
+
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:16
+msgid "Open file"
+msgstr "ファイルを開く"
+
+#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:137
+msgid "Details"
+msgstr "詳細"
+
+# Chmod
+#: ui/pages/chmod-notation.slint:8
+msgid "chmod Notation"
+msgstr "chmod記法"
+
+#: ui/pages/chmod-notation.slint:9
+msgid "Calculate numeric and symbolic notation values for chmod"
+msgstr "chmodの数値・シンボル表記を計算します"
+
+#: ui/pages/chmod-notation.slint:16
+msgid "Permission"
+msgstr "権限"
+
+#: ui/pages/chmod-notation.slint:31
+msgid "Set UID"
+msgstr "SUID設定"
+
+#: ui/pages/chmod-notation.slint:37
+msgid "Set GID"
+msgstr "SGID設定"
+
+# Chmod (additional)
+#: ui/pages/chmod-notation.slint:43
+msgid "Sticky"
+msgstr "スティッキー"
+
+#: ui/pages/chmod-notation.slint:51
+msgid "Special"
+msgstr "特殊"
+
+#: ui/pages/chmod-notation.slint:90
+msgid "Owner"
+msgstr "所有者"
+
+#: ui/pages/chmod-notation.slint:96
+msgid "Group"
+msgstr "グループ"
+
+#: ui/pages/chmod-notation.slint:102
+msgid "Other"
+msgstr "その他"
+
+#: ui/pages/chmod-notation.slint:110
+msgid "Read"
+msgstr "読み取り"
+
+#: ui/pages/chmod-notation.slint:139
+msgid "Write"
+msgstr "書き込み"
+
+#: ui/pages/chmod-notation.slint:168
+msgid "Execute"
 msgstr "実行"
 
+#: ui/pages/chmod-notation.slint:206
+msgid "Numeric:"
+msgstr "数値:"
+
+#: ui/pages/chmod-notation.slint:221
+msgid "Symbolic:"
+msgstr "シンボル:"
+
+#: ui/pages/cidr.slint:34
+msgid "IPv4 and IPv6 subnet calculator"
+msgstr "IPv4/IPv6 サブネット計算機"
+
+#: ui/pages/cidr.slint:40
+msgid "Network (address/prefix or address netmask)"
+msgstr "ネットワーク (アドレス/プレフィックス、またはアドレス ネットマスク)"
+
+#: ui/pages/cidr.slint:48
+msgid "Contains address?"
+msgstr "アドレスを含むか？"
+
+#: ui/pages/cidr.slint:56
+msgid "Split into prefix"
+msgstr "プレフィックスで分割"
+
+#: ui/pages/color-image-converter.slint:41
+msgid "Color & Image Converter"
+msgstr "色・画像コンバーター"
+
+#: ui/pages/color-image-converter.slint:42
+msgid "Convert color spaces and image formats"
+msgstr "色空間と画像形式を変換"
+
+#: ui/pages/color-image-converter.slint:50
+msgid "Color"
+msgstr "色"
+
+#: ui/pages/color-image-converter.slint:58 ui/pages/systemd.slint:152
+msgid "Image"
+msgstr "イメージ"
+
+#: ui/pages/color-image-converter.slint:76 ui/pages/format-converter.slint:72
+#: ui/pages/qr-code.slint:15 ui/pages/string-escape.slint:81
 msgid "Input"
 msgstr "入力"
 
-# Text Differ
-msgid "Text Differ"
-msgstr "テキスト差分"
+#: ui/pages/color-image-converter.slint:83
+msgid "#1a2b3c, rgb(26,43,60), hsl(…) or a CSS name"
+msgstr "#1a2b3c、rgb(26,43,60)、hsl(…) または CSS カラー名"
 
-msgid "Compare two text inputs and view the unified diff"
-msgstr "2つのテキストを比較してUnified Diffを表示します"
-
-msgid "Original"
-msgstr "元のテキスト"
-
-msgid "Modified"
-msgstr "変更後"
-
-msgid "Paste original text here…"
-msgstr "元のテキストを貼り付け…"
-
-msgid "Paste modified text here…"
-msgstr "変更後のテキストを貼り付け…"
-
-msgid "Compare"
-msgstr "比較"
-
-msgid "Copy Diff"
-msgstr "差分をコピー"
-
-# CRON Parser / Generator
-msgid "CRON Parser / Generator"
-msgstr "CRONパーサー / ジェネレーター"
-
-msgid "Parse expressions and preview upcoming execution times"
-msgstr "CRON式を解析し次の実行時刻をプレビューします"
-
-msgid "Expression"
-msgstr "式"
-
+#: ui/pages/color-image-converter.slint:91 ui/pages/cron.slint:28
 msgid "Parse"
 msgstr "解析"
 
-msgid "Next 10 Executions (UTC)"
-msgstr "次の10回の実行 (UTC)"
+#: ui/pages/color-image-converter.slint:159
+msgid "Open Image"
+msgstr "画像を開く"
 
+#: ui/pages/color-image-converter.slint:177
+msgid "Output format"
+msgstr "出力形式"
+
+#: ui/pages/color-image-converter.slint:192
+msgid "JPEG quality"
+msgstr "JPEG 品質"
+
+#: ui/pages/color-image-converter.slint:219
+msgid "Resize"
+msgstr "サイズ変更"
+
+#: ui/pages/color-image-converter.slint:229
+msgid "Width"
+msgstr "幅"
+
+#: ui/pages/color-image-converter.slint:240
+msgid "Height"
+msgstr "高さ"
+
+#: ui/pages/color-image-converter.slint:251
+msgid "Keep ratio"
+msgstr "縦横比を維持"
+
+#: ui/pages/color-image-converter.slint:260
+msgid "Convert & Save"
+msgstr "変換して保存"
+
+#: ui/pages/compression.slint:9
+msgid "Compress text with gzip, zlib or deflate, and decompress it"
+msgstr "gzip、zlib、deflate でテキストを圧縮・展開"
+
+#: ui/pages/compression.slint:24
+msgid "Decompress"
+msgstr "展開"
+
+#: ui/pages/compression.slint:48
+msgid "Fast"
+msgstr "高速"
+
+#: ui/pages/compression.slint:48
+msgid "Default"
+msgstr "標準"
+
+#: ui/pages/compression.slint:48
+msgid "Best"
+msgstr "最高"
+
+#: ui/pages/compression.slint:82
+msgid ""
+"Paste Base64 or hex; the format (gzip, zlib, raw deflate) is detected "
+"automatically."
+msgstr ""
+"Base64 または 16 進を貼り付けてください。形式 (gzip、zlib、raw deflate) は自"
+"動で判別します。"
+
+#: ui/pages/compression.slint:96
+msgid "Compressed (Base64 / hex)"
+msgstr "圧縮データ (Base64 / 16 進)"
+
+#: ui/pages/compression.slint:96 ui/pages/random-generator.slint:52
+msgid "Text"
+msgstr "テキスト"
+
+#: ui/pages/compression.slint:117 ui/pages/format-converter.slint:93
+#: ui/pages/sql-formatter.slint:84 ui/pages/url-tools.slint:63
+msgid "Output"
+msgstr "出力"
+
+# CRON Parser / Generator
+#: ui/pages/cron.slint:8
+msgid "CRON Parser / Generator"
+msgstr "CRONパーサー / ジェネレーター"
+
+#: ui/pages/cron.slint:9
+msgid "Parse expressions and preview upcoming execution times"
+msgstr "CRON式を解析し次の実行時刻をプレビューします"
+
+#: ui/pages/cron.slint:16
+msgid "Expression"
+msgstr "式"
+
+#: ui/pages/cron.slint:55
 msgid "Builder"
 msgstr "ビルダー"
 
-msgid "Generate Expression"
-msgstr "式を生成"
-
+#: ui/pages/cron.slint:65
 msgid "Minute"
 msgstr "分"
 
+#: ui/pages/cron.slint:77
 msgid "Hour"
 msgstr "時"
 
+#: ui/pages/cron.slint:89
 msgid "Day"
 msgstr "日"
 
+#: ui/pages/cron.slint:106
 msgid "Month"
 msgstr "月"
 
+#: ui/pages/cron.slint:118
 msgid "Weekday"
 msgstr "曜日"
 
+#: ui/pages/cron.slint:130
+msgid "Generate Expression"
+msgstr "式を生成"
+
+#: ui/pages/cron.slint:144 ui/pages/info.slint:106 ui/pages/systemd.slint:144
+msgid "Description"
+msgstr "説明"
+
+#: ui/pages/cron.slint:161
+msgid "Next 10 Executions (UTC)"
+msgstr "次の10回の実行 (UTC)"
+
+#: ui/pages/css-tools.slint:35
+msgid "Convert CSS units and check colour contrast"
+msgstr "CSS 単位の変換と色のコントラストの確認"
+
+#: ui/pages/css-tools.slint:42
+msgid "Units"
+msgstr "単位"
+
+#: ui/pages/css-tools.slint:50
+msgid "Contrast"
+msgstr "コントラスト"
+
+#: ui/pages/css-tools.slint:64
+msgid "Value"
+msgstr "値"
+
+#: ui/pages/css-tools.slint:73 ui/pages/lorem-ipsum.slint:17
+msgid "Unit"
+msgstr "単位"
+
+#: ui/pages/css-tools.slint:86
+msgid "Root font size (px)"
+msgstr "ルートのフォントサイズ (px)"
+
+#: ui/pages/css-tools.slint:94
+msgid "Parent font size (px)"
+msgstr "親要素のフォントサイズ (px)"
+
+#: ui/pages/css-tools.slint:102
+msgid "Viewport width (px)"
+msgstr "ビューポートの幅 (px)"
+
+#: ui/pages/css-tools.slint:110
+msgid "Viewport height (px)"
+msgstr "ビューポートの高さ (px)"
+
+#: ui/pages/css-tools.slint:124
+msgid "Foreground"
+msgstr "前景色"
+
+#: ui/pages/css-tools.slint:140
+msgid "Background"
+msgstr "背景色"
+
+#: ui/pages/css-tools.slint:158
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr "いろはにほへと ちりぬるを わかよたれそ つねならむ"
+
+#: ui/pages/format-converter.slint:9
+msgid "Convert between JSON, YAML, TOML, CSV and XML"
+msgstr "JSON、YAML、TOML、CSV、XML を相互変換"
+
+#: ui/pages/format-converter.slint:38
+msgid "Comma"
+msgstr "カンマ"
+
+#: ui/pages/format-converter.slint:38
+msgid "Semicolon"
+msgstr "セミコロン"
+
+#: ui/pages/format-converter.slint:38 ui/pages/formatter.slint:132
+msgid "Tab"
+msgstr "タブ"
+
+#: ui/pages/formatter.slint:10
+msgid "Format and minify JSON, XML and YAML"
+msgstr "JSON、XML、YAML の整形と圧縮"
+
+#: ui/pages/formatter.slint:94 ui/pages/sql-formatter.slint:92
+msgid "Use as input"
+msgstr "入力として使用"
+
+#: ui/pages/formatter.slint:125
+msgid "Indent"
+msgstr "インデント"
+
+#: ui/pages/formatter.slint:132 ui/pages/sql-formatter.slint:20
+msgid "2 spaces"
+msgstr "スペース 2 個"
+
+#: ui/pages/formatter.slint:132 ui/pages/sql-formatter.slint:20
+msgid "4 spaces"
+msgstr "スペース 4 個"
+
+#: ui/pages/formatter.slint:137 ui/pages/sql-formatter.slint:39
+msgid "Minify"
+msgstr "圧縮"
+
+#: ui/pages/formatter.slint:145 ui/pages/sql-formatter.slint:46
+msgid "Format"
+msgstr "整形"
+
+# Hash Generator
+#: ui/pages/hash-generator.slint:10
+msgid "Calculate and verify hashes for MD5, SHA1, SHA256, SHA512 and more"
+msgstr "MD5、SHA1、SHA256、SHA512などのハッシュを計算・検証します"
+
+#: ui/pages/hash-generator.slint:17 ui/pages/jwt.slint:156
+msgid "Algorithm"
+msgstr "アルゴリズム"
+
+#: ui/pages/hex-viewer.slint:10
+msgid "Inspect the bytes of a file or of pasted text"
+msgstr "ファイルや貼り付けたテキストのバイトを調べる"
+
+#: ui/pages/hex-viewer.slint:23
+msgid "Paste text"
+msgstr "テキストを貼り付け"
+
+#: ui/pages/hex-viewer.slint:29
+msgid "Paste hex"
+msgstr "16 進を貼り付け"
+
+#: ui/pages/hex-viewer.slint:39
+msgid "Offset (0x… or decimal)"
+msgstr "オフセット (0x… または 10 進)"
+
+#: ui/pages/hex-viewer.slint:46
+msgid "Go"
+msgstr "移動"
+
+#: ui/pages/hex-viewer.slint:55
+msgid "Search text"
+msgstr "テキストを検索"
+
+#: ui/pages/hex-viewer.slint:66
+msgid "Find"
+msgstr "検索"
+
+#: ui/pages/hex-viewer.slint:155 ui/pages/path-query.slint:71
+msgid "Matches"
+msgstr "一致"
+
+# HTML
+#: ui/pages/html-encode-decode.slint:9
+msgid "HTML Encode & Decode"
+msgstr "HTML エンコード & デコード"
+
+#: ui/pages/html-encode-decode.slint:10
+msgid "Encode and decode HTML entities"
+msgstr "HTMLエンティティをエンコード・デコードします"
+
+#: ui/pages/id-tools.slint:35
+msgid "Generate and decode ULIDs, NanoIDs and Snowflake IDs"
+msgstr "ULID、NanoID、Snowflake ID の生成とデコード"
+
+#: ui/pages/id-tools.slint:77 ui/pages/id-tools.slint:108
+#: ui/pages/random-generator.slint:80 ui/pages/security.slint:129
+#: ui/pages/uuid-generator.slint:37
+msgid "Count"
+msgstr "個数"
+
+#: ui/pages/id-tools.slint:82 ui/pages/id-tools.slint:130
+#: ui/pages/qr-code.slint:36 ui/pages/security.slint:144
+#: ui/pages/uuid-generator.slint:47
+msgid "Generate"
+msgstr "生成"
+
+#: ui/pages/id-tools.slint:89
+msgid "Decode a ULID"
+msgstr "ULID をデコード"
+
+#: ui/pages/id-tools.slint:103 ui/pages/random-generator.slint:74
+#: ui/pages/unit-converter.slint:22
+msgid "Length"
+msgstr "長さ"
+
+#: ui/pages/id-tools.slint:115
+msgid "Alphabet"
+msgstr "文字セット"
+
+#: ui/pages/id-tools.slint:120
+msgid "URL-safe (A-Za-z0-9_-)"
+msgstr "URL セーフ (A-Za-z0-9_-)"
+
+#: ui/pages/id-tools.slint:120
+msgid "Alphanumeric"
+msgstr "英数字"
+
+#: ui/pages/id-tools.slint:120 ui/pages/security.slint:134
+msgid "Lowercase"
+msgstr "小文字"
+
+#: ui/pages/id-tools.slint:120 ui/pages/security.slint:139
+msgid "Digits"
+msgstr "数字"
+
+#: ui/pages/id-tools.slint:120 ui/pages/systemd.slint:384
+msgid "Custom"
+msgstr "カスタム"
+
+#: ui/pages/id-tools.slint:125
+msgid "Custom alphabet"
+msgstr "カスタム文字セット"
+
+#: ui/pages/id-tools.slint:142
+msgid "Snowflake ID"
+msgstr "Snowflake ID"
+
+#: ui/pages/id-tools.slint:153
+msgid "Epoch"
+msgstr "エポック"
+
+#: ui/pages/id-tools.slint:158
+msgid "Custom (ms)"
+msgstr "カスタム (ms)"
+
+#: ui/pages/id-tools.slint:166
+msgid "Epoch in ms"
+msgstr "エポック (ms)"
+
+#: ui/pages/id-tools.slint:173
+msgid "ID for time (UTC, empty = now)"
+msgstr "指定時刻の ID (UTC、空欄 = 現在)"
+
+#: ui/pages/id-tools.slint:179
+msgid "Create"
+msgstr "作成"
+
+# Info / About
+#: ui/pages/info.slint:9
+msgid "About"
+msgstr "アプリ情報"
+
+#: ui/pages/info.slint:10
+msgid "Developer toolbox built with Rust and Slint"
+msgstr "RustとSlintで構築された開発者ツールボックス"
+
+#: ui/pages/info.slint:54
+msgid ""
+"This program is free software; you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License, version 2 only, as "
+"published by the Free Software Foundation. It is distributed in the hope "
+"that it will be useful, but WITHOUT ANY WARRANTY; without even the implied "
+"warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+msgstr ""
+"このプログラムはフリーソフトウェアです。Free Software Foundation が公表した "
+"GNU 一般公衆利用許諾書のバージョン 2 のみの条件のもとで、再頒布および改変する"
+"ことができます。このプログラムは有用であることを願って頒布されますが、商品性"
+"や特定目的への適合性の黙示的な保証も含め、一切の保証はありません。"
+
+#: ui/pages/info.slint:63
+msgid "View license"
+msgstr "ライセンスを表示"
+
+#: ui/pages/info.slint:74
+msgid "Third-Party Dependencies"
+msgstr "サードパーティ依存関係"
+
+#: ui/pages/info.slint:85
+msgid "Package"
+msgstr "パッケージ"
+
+#: ui/pages/info.slint:92 ui/pages/uuid-generator.slint:17
+msgid "Version"
+msgstr "バージョン"
+
+#: ui/pages/info.slint:99
+msgid "License"
+msgstr "ライセンス"
+
+#: ui/pages/jwt.slint:9
+msgid "JWT Encoder / Decoder"
+msgstr "JWT エンコーダー / デコーダー"
+
+#: ui/pages/jwt.slint:10
+msgid "Decode, encode and verify JSON Web Tokens"
+msgstr "JSON Web Token のデコード・エンコード・検証"
+
+#: ui/pages/jwt.slint:20 ui/pages/jwt.slint:73 ui/pages/url-tools.slint:16
+msgid "Decode"
+msgstr "デコード"
+
+#: ui/pages/jwt.slint:28 ui/pages/jwt.slint:277
+msgid "Encode"
+msgstr "エンコード"
+
+#: ui/pages/jwt.slint:47
+msgid "Token"
+msgstr "トークン"
+
+#: ui/pages/jwt.slint:54
+msgid "Paste a JWT (header.payload.signature)…"
+msgstr "JWT を貼り付け (header.payload.signature)…"
+
+#: ui/pages/jwt.slint:98
+msgid "Header"
+msgstr "ヘッダー"
+
+#: ui/pages/jwt.slint:117
+msgid "Payload"
+msgstr "ペイロード"
+
+#: ui/pages/jwt.slint:136
+msgid "Signature (hex)"
+msgstr "署名 (16 進)"
+
+#: ui/pages/jwt.slint:166
+msgid "Secret / Public Key"
+msgstr "シークレット / 公開鍵"
+
+#: ui/pages/jwt.slint:172
+msgid "HMAC secret or PEM public key"
+msgstr "HMAC シークレットまたは PEM 公開鍵"
+
+#: ui/pages/jwt.slint:178
+msgid "Verify"
+msgstr "検証"
+
+#: ui/pages/jwt.slint:186
+msgid "Signature valid"
+msgstr "署名は有効です"
+
+#: ui/pages/jwt.slint:192
+msgid "Invalid signature"
+msgstr "署名が無効です"
+
+#: ui/pages/jwt.slint:219
+msgid "Header JSON"
+msgstr "ヘッダー JSON"
+
+#: ui/pages/jwt.slint:237
+msgid "Payload JSON"
+msgstr "ペイロード JSON"
+
+#: ui/pages/jwt.slint:265
+msgid "Secret / Private Key"
+msgstr "シークレット / 秘密鍵"
+
+#: ui/pages/jwt.slint:271
+msgid "HMAC secret or PEM private key"
+msgstr "HMAC シークレットまたは PEM 秘密鍵"
+
+#: ui/pages/jwt.slint:299 ui/pages/unit-converter.slint:110
+#: ui/pages/vector-calculator.slint:315
+msgid "Result"
+msgstr "結果"
+
+# Lorem Ipsum Generator
+#: ui/pages/lorem-ipsum.slint:9
+msgid "Lorem Ipsum Generator"
+msgstr "Lorem Ipsum生成"
+
+#: ui/pages/lorem-ipsum.slint:10
+msgid "Generate placeholder text by words, sentences, or paragraphs"
+msgstr "単語・文・段落でダミーテキストを生成します"
+
+#: ui/pages/lorem-ipsum.slint:22 ui/pages/security.slint:157
+msgid "Words"
+msgstr "単語"
+
+#: ui/pages/lorem-ipsum.slint:22
+msgid "Sentences"
+msgstr "文"
+
+#: ui/pages/lorem-ipsum.slint:22
+msgid "Paragraphs"
+msgstr "段落"
+
+#: ui/pages/lorem-ipsum.slint:37
+msgid "Classic opening"
+msgstr "クラシック冒頭"
+
+#: ui/pages/lorem-ipsum.slint:55
+msgid "Generated text will appear here..."
+msgstr "生成されたテキストがここに表示されます..."
+
+#: ui/pages/markdown-preview.slint:91
+msgid "Write Markdown and preview it"
+msgstr "Markdown を書いてプレビュー"
+
+#: ui/pages/markdown-preview.slint:110
+msgid "Copy HTML"
+msgstr "HTML をコピー"
+
+#: ui/pages/markdown-preview.slint:116
+msgid "Open in browser"
+msgstr "ブラウザーで開く"
+
+#: ui/pages/markdown-preview.slint:154
+msgid "Preview (bold and italic are shown in the browser view)"
+msgstr "プレビュー (太字と斜体はブラウザー表示で反映)"
+
+# Number Base
+#: ui/pages/number-base.slint:7
+msgid "Number Base Converter"
+msgstr "進数変換"
+
+#: ui/pages/number-base.slint:8
+msgid "Converts numbers into different number bases or ASCII/UTF-8 characters"
+msgstr "数値を異なる進数やASCII/UTF-8文字に変換します"
+
+#: ui/pages/number-base.slint:14
+msgid "Decimal"
+msgstr "10進数"
+
+#: ui/pages/number-base.slint:25
+msgid "Binary"
+msgstr "2進数"
+
+#: ui/pages/number-base.slint:36
+msgid "Octal"
+msgstr "8進数"
+
+#: ui/pages/number-base.slint:47
+msgid "Hexadecimal"
+msgstr "16進数"
+
+# Number Base (additional)
+#: ui/pages/number-base.slint:58
+msgid "ASCII"
+msgstr "ASCII"
+
+#: ui/pages/number-base.slint:69
+msgid "UTF-8"
+msgstr "UTF-8"
+
+#: ui/pages/path-query.slint:10
+msgid "Query JSON/YAML with JSONPath or XML with XPath"
+msgstr "JSONPath で JSON/YAML を、XPath で XML を検索"
+
+#: ui/pages/path-query.slint:34
+msgid "Paste document"
+msgstr "ドキュメントを貼り付け"
+
+#: ui/pages/path-query.slint:50
+msgid "JSON / YAML document"
+msgstr "JSON / YAML ドキュメント"
+
+#: ui/pages/path-query.slint:50
+msgid "XML document"
+msgstr "XML ドキュメント"
+
 # QR Code Generator
+#: ui/pages/qr-code.slint:8
 msgid "QR Code Generator"
 msgstr "QRコード生成器"
 
+#: ui/pages/qr-code.slint:9
 msgid "Encode text or URLs as a QR code image"
 msgstr "テキストやURLをQRコード画像としてエンコードします"
 
+#: ui/pages/qr-code.slint:21
 msgid "Enter text or URL…"
 msgstr "テキストまたはURLを入力…"
 
+#: ui/pages/qr-code.slint:26
 msgid "Error Correction"
 msgstr "誤り訂正"
 
+#: ui/pages/qr-code.slint:67
+msgid "QR code will appear here"
+msgstr "QRコードがここに表示されます"
+
+#: ui/pages/qr-code.slint:81
 msgid "Save PNG"
 msgstr "PNGで保存"
 
+#: ui/pages/qr-code.slint:89
 msgid "Copy Image"
 msgstr "画像をコピー"
 
-msgid "QR code will appear here"
-msgstr "QRコードがここに表示されます"
+# Random Generator
+#: ui/pages/random-generator.slint:44
+msgid "Random Generator"
+msgstr "ランダム生成器"
+
+#: ui/pages/random-generator.slint:45
+msgid "Generate random text strings and numbers"
+msgstr "ランダムな文字列と数値を生成します"
+
+#: ui/pages/random-generator.slint:58
+msgid "Number"
+msgstr "数値"
+
+#: ui/pages/random-generator.slint:88
+msgid "Character set"
+msgstr "文字セット"
+
+#: ui/pages/random-generator.slint:98
+msgid "Uppercase A-Z"
+msgstr "大文字A-Z"
+
+#: ui/pages/random-generator.slint:103
+msgid "Lowercase a-z"
+msgstr "小文字a-z"
+
+#: ui/pages/random-generator.slint:108
+msgid "Digits 0-9"
+msgstr "数字0-9"
+
+#: ui/pages/random-generator.slint:113
+msgid "Special !\"#$%..."
+msgstr "記号 !\"#$%..."
+
+#: ui/pages/random-generator.slint:128
+msgid "Integer"
+msgstr "整数"
+
+#: ui/pages/random-generator.slint:134
+msgid "Float"
+msgstr "浮動小数点"
+
+#: ui/pages/random-generator.slint:150
+msgid "Min"
+msgstr "最小"
+
+#: ui/pages/random-generator.slint:156
+msgid "Max"
+msgstr "最大"
+
+#: ui/pages/random-generator.slint:163
+msgid "Decimal places"
+msgstr "小数点以下の桁数"
+
+#: ui/pages/random-generator.slint:197
+msgid "Generated values will appear here..."
+msgstr "生成された値がここに表示されます..."
+
+# Regex Tester
+#: ui/pages/regex-tester.slint:9
+msgid "Regex Tester"
+msgstr "正規表現テスター"
+
+#: ui/pages/regex-tester.slint:10
+msgid "Test regular expressions against text with match and replace support"
+msgstr "マッチと置換をサポートした正規表現テストツール"
+
+#: ui/pages/regex-tester.slint:16
+msgid "Pattern"
+msgstr "パターン"
+
+#: ui/pages/regex-tester.slint:22
+msgid "Enter regex pattern…"
+msgstr "正規表現パターンを入力…"
+
+#: ui/pages/regex-tester.slint:27
+msgid "(?i)"
+msgstr "(?i)"
+
+#: ui/pages/regex-tester.slint:32
+msgid "(?m)"
+msgstr "(?m)"
+
+#: ui/pages/regex-tester.slint:37
+msgid "(?s)"
+msgstr "(?s)"
+
+#: ui/pages/regex-tester.slint:42
+msgid "Run"
+msgstr "実行"
+
+#: ui/pages/regex-tester.slint:62
+msgid "Mode"
+msgstr "モード"
+
+#: ui/pages/regex-tester.slint:68
+msgid "Match"
+msgstr "マッチ"
+
+#: ui/pages/regex-tester.slint:76
+msgid "Replace"
+msgstr "置換"
+
+#: ui/pages/regex-tester.slint:95
+msgid "Test Input"
+msgstr "テスト入力"
+
+#: ui/pages/regex-tester.slint:102
+msgid "Paste text to match against…"
+msgstr "照合するテキストを貼り付け…"
+
+#: ui/pages/regex-tester.slint:111
+msgid "Replacement"
+msgstr "置換文字列"
+
+#: ui/pages/regex-tester.slint:117
+msgid "e.g. $1_$2"
+msgstr "例: $1_$2"
+
+#: ui/pages/regex-tester.slint:151
+msgid "Results will appear here…"
+msgstr "結果がここに表示されます…"
+
+#: ui/pages/schema-validator.slint:10
+msgid "Validate JSON, XML and YAML documents against schemas"
+msgstr "JSON、XML、YAML ドキュメントをスキーマで検証"
+
+#: ui/pages/schema-validator.slint:43
+msgid ""
+"XML is validated against the XSD (XSD 1.1). Without an XSD only well-"
+"formedness is checked. xs:include/xs:import of external files are not "
+"resolved."
+msgstr ""
+"XML は XSD (XSD 1.1) で検証します。XSD がない場合は整形式かどうかのみを確認し"
+"ます。外部ファイルの xs:include/xs:import は解決しません。"
+
+#: ui/pages/schema-validator.slint:50
+msgid ""
+"YAML is validated against a JSON Schema, which may be written as YAML or "
+"JSON."
+msgstr ""
+"YAML は JSON Schema で検証します。スキーマは YAML でも JSON でも記述できま"
+"す。"
+
+#: ui/pages/schema-validator.slint:68
+msgid "Document"
+msgstr "ドキュメント"
+
+#: ui/pages/schema-validator.slint:103
+msgid "XSD Schema (optional)"
+msgstr "XSD スキーマ (任意)"
+
+#: ui/pages/schema-validator.slint:103
+msgid "JSON Schema"
+msgstr "JSON Schema"
+
+#: ui/pages/schema-validator.slint:139
+msgid "Pretty-print"
+msgstr "整形表示"
+
+#: ui/pages/schema-validator.slint:146
+msgid "Validate"
+msgstr "検証"
+
+#: ui/pages/schema-validator.slint:162
+msgid "Valid"
+msgstr "有効"
+
+#: ui/pages/schema-validator.slint:172
+msgid "{} error(s)"
+msgstr "{} 件のエラー"
+
+#: ui/pages/security.slint:36
+msgid "Compute HMACs, generate passwords and passphrases"
+msgstr "HMAC の計算、パスワードとパスフレーズの生成"
+
+#: ui/pages/security.slint:51
+msgid "Password"
+msgstr "パスワード"
+
+#: ui/pages/security.slint:59
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#: ui/pages/security.slint:83
+msgid "Key is hex"
+msgstr "キーは 16 進"
+
+#: ui/pages/security.slint:92
+msgid "Key"
+msgstr "キー"
+
+#: ui/pages/security.slint:105
+msgid "Message"
+msgstr "メッセージ"
+
+#: ui/pages/security.slint:135
+msgid "Uppercase"
+msgstr "大文字"
+
+#: ui/pages/security.slint:140
+msgid "Symbols"
+msgstr "記号"
+
+#: ui/pages/security.slint:142
+msgid "Exclude look-alikes (Il1O0o|)"
+msgstr "紛らわしい文字を除外 (Il1O0o|)"
+
+#: ui/pages/security.slint:161
+msgid "Separator"
+msgstr "区切り文字"
+
+#: ui/pages/security.slint:169
+msgid "Capitalize"
+msgstr "先頭を大文字に"
+
+#: ui/pages/security.slint:170
+msgid "Add a digit"
+msgstr "数字を追加"
+
+# Settings
+#: ui/pages/settings.slint:8
+msgid "Customize application settings"
+msgstr "アプリケーション設定を変更します"
+
+#: ui/pages/settings.slint:17
+msgid "Language"
+msgstr "言語"
+
+#: ui/pages/sql-formatter.slint:9
+msgid "Format and minify SQL"
+msgstr "SQL の整形と圧縮"
+
+#: ui/pages/sql-formatter.slint:15
+msgid "Generic"
+msgstr "汎用"
+
+#: ui/pages/sql-formatter.slint:25
+msgid "Keep keyword case"
+msgstr "キーワードの大文字小文字を維持"
+
+#: ui/pages/sql-formatter.slint:25
+msgid "UPPERCASE"
+msgstr "大文字"
+
+#: ui/pages/sql-formatter.slint:25
+msgid "lowercase"
+msgstr "小文字"
+
+#: ui/pages/string-escape.slint:9
+msgid "Escape and unescape text for string literals and formats"
+msgstr "文字列リテラルや各種形式向けにテキストをエスケープ・アンエスケープ"
+
+#: ui/pages/string-escape.slint:32
+msgid "Unescape"
+msgstr "アンエスケープ"
+
+#: ui/pages/string-escape.slint:66
+msgid ""
+"The result is the text between the quotes; Shell and CSV include their own "
+"quoting. Surrounding double quotes are accepted when unescaping."
+msgstr ""
+"結果は引用符の内側のテキストです。Shell と CSV は独自の引用符を含みます。アン"
+"エスケープ時は前後の二重引用符も受け付けます。"
+
+# System Info
+#: ui/pages/system-info.slint:43
+msgid "System Information"
+msgstr "システム情報"
+
+#: ui/pages/system-info.slint:44
+msgid "Overview of your system hardware and OS"
+msgstr "システムのハードウェアとOSの概要"
+
+#: ui/pages/system-info.slint:55
+msgid "Operating System"
+msgstr "オペレーティングシステム"
+
+# System Info (additional)
+#: ui/pages/system-info.slint:60
+msgid "Distribution"
+msgstr "ディストリビューション"
+
+#: ui/pages/system-info.slint:69
+msgid "Kernel"
+msgstr "カーネル"
+
+#: ui/pages/system-info.slint:78
+msgid "Desktop Environment"
+msgstr "デスクトップ環境"
+
+#: ui/pages/system-info.slint:89
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: ui/pages/system-info.slint:94
+msgid "CPU"
+msgstr "CPU"
+
+#: ui/pages/system-info.slint:103
+msgid "GPU"
+msgstr "GPU"
+
+#: ui/pages/system-info.slint:112
+msgid "RAM"
+msgstr "RAM"
+
+#: ui/pages/system-info.slint:113 ui/pages/system-info.slint:125
+msgid "used"
+msgstr "使用中"
+
+#: ui/pages/system-info.slint:113 ui/pages/system-info.slint:125
+msgid "total"
+msgstr "合計"
+
+#: ui/pages/system-info.slint:119
+msgid "Storage"
+msgstr "ストレージ"
+
+#: ui/pages/system-info.slint:125
+msgid "free"
+msgstr "空き"
+
+#: ui/pages/system-info.slint:133 ui/pages/uuid-generator.slint:116
+msgid "Copy All"
+msgstr "すべてコピー"
+
+#: ui/pages/systemd.slint:59
+msgid "Generate Podman Quadlet and systemd units"
+msgstr "Podman Quadlet と systemd ユニットを生成"
+
+#: ui/pages/systemd.slint:66
+msgid "Container"
+msgstr "コンテナー"
+
+#: ui/pages/systemd.slint:75 ui/pages/unit-converter.slint:27
+msgid "Volume"
+msgstr "体積"
+
+#: ui/pages/systemd.slint:84 ui/pages/systemd.slint:184
+msgid "Network"
+msgstr "ネットワーク"
+
+#: ui/pages/systemd.slint:93
+msgid "Pod"
+msgstr "Pod"
+
+#: ui/pages/systemd.slint:102 ui/pages/systemd.slint:540
+msgid "Timer"
+msgstr "タイマー"
+
+#: ui/pages/systemd.slint:111
+msgid "Backup"
+msgstr "バックアップ"
+
+#: ui/pages/systemd.slint:136 ui/pages/systemd.slint:228
+#: ui/pages/systemd.slint:308 ui/pages/systemd.slint:429
+msgid "Name"
+msgstr "名前"
+
+#: ui/pages/systemd.slint:145
+msgid "Web server"
+msgstr "Web サーバー"
+
+#: ui/pages/systemd.slint:160
+msgid "Ports (one per line)"
+msgstr "ポート (1 行に 1 つ)"
+
+#: ui/pages/systemd.slint:168
+msgid "Volumes (one per line)"
+msgstr "ボリューム (1 行に 1 つ)"
+
+#: ui/pages/systemd.slint:176
+msgid "Environment (KEY=VALUE, one per line)"
+msgstr "環境変数 (KEY=VALUE、1 行に 1 つ)"
+
+#: ui/pages/systemd.slint:196
+msgid "Restart"
+msgstr "再起動"
+
+#: ui/pages/systemd.slint:209
+msgid "Auto-update (registry)"
+msgstr "自動更新 (レジストリ)"
+
+#: ui/pages/systemd.slint:216 ui/pages/systemd.slint:332
+msgid "Start on login/boot"
+msgstr "ログイン時/起動時に開始"
+
+#: ui/pages/systemd.slint:236 ui/pages/systemd.slint:265
+msgid "Driver (optional)"
+msgstr "ドライバー (任意)"
+
+#: ui/pages/systemd.slint:244
+msgid "Labels (key=value, one per line)"
+msgstr "ラベル (key=value、1 行に 1 つ)"
+
+#: ui/pages/systemd.slint:273
+msgid "Subnet"
+msgstr "サブネット"
+
+#: ui/pages/systemd.slint:281
+msgid "Gateway"
+msgstr "ゲートウェイ"
+
+#: ui/pages/systemd.slint:289
+msgid "IPv6"
+msgstr "IPv6"
+
+#: ui/pages/systemd.slint:296
+msgid "Internal (no external access)"
+msgstr "内部 (外部アクセスなし)"
+
+#: ui/pages/systemd.slint:316
+msgid "Published ports (one per line)"
+msgstr "公開ポート (1 行に 1 つ)"
+
+#: ui/pages/systemd.slint:360
+msgid "Command (absolute path)"
+msgstr "コマンド (絶対パス)"
+
+#: ui/pages/systemd.slint:368
+msgid "Working directory (optional)"
+msgstr "作業ディレクトリ (任意)"
+
+#: ui/pages/systemd.slint:380 ui/pages/systemd.slint:494
+msgid "Schedule"
+msgstr "スケジュール"
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Hourly"
+msgstr "毎時"
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Daily"
+msgstr "毎日"
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Weekly"
+msgstr "毎週"
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Monthly"
+msgstr "毎月"
+
+#: ui/pages/systemd.slint:393 ui/pages/systemd.slint:507
+msgid "OnCalendar expression"
+msgstr "OnCalendar 式"
+
+#: ui/pages/systemd.slint:402
+msgid "Randomized delay in seconds (optional)"
+msgstr "ランダム遅延 (秒、任意)"
+
+#: ui/pages/systemd.slint:410
+msgid "Persistent (catch up after downtime)"
+msgstr "永続 (停止中の分を後で実行)"
+
+#: ui/pages/systemd.slint:417 ui/pages/systemd.slint:516
+msgid "Enable and start the timer when installing"
+msgstr "インストール時にタイマーを有効化して開始"
+
+#: ui/pages/systemd.slint:440
+msgid "Source"
+msgstr "ソース"
+
+#: ui/pages/systemd.slint:444
+msgid "Directory"
+msgstr "ディレクトリ"
+
+#: ui/pages/systemd.slint:444
+msgid "Podman volume"
+msgstr "Podman ボリューム"
+
+#: ui/pages/systemd.slint:452
+msgid "Source (absolute directory or volume name)"
+msgstr "ソース (絶対ディレクトリまたはボリューム名)"
+
+#: ui/pages/systemd.slint:460
+msgid "Target directory"
+msgstr "ターゲットディレクトリ"
+
+#: ui/pages/systemd.slint:471
+msgid "Compression"
+msgstr "圧縮"
+
+#: ui/pages/systemd.slint:483
+msgid "Keep archives for days (0 = forever)"
+msgstr "アーカイブ保持日数 (0 = 無期限)"
+
+#: ui/pages/systemd.slint:547
+msgid "Service"
+msgstr "サービス"
+
+#: ui/pages/systemd.slint:562
+msgid "Save as file"
+msgstr "ファイルとして保存"
+
+#: ui/pages/systemd.slint:569
+msgid "Install"
+msgstr "インストール"
+
+# Text Differ
+#: ui/pages/text-differ.slint:45
+msgid "Text Differ"
+msgstr "テキスト差分"
+
+#: ui/pages/text-differ.slint:46
+msgid "Compare two text inputs and view the unified diff"
+msgstr "2つのテキストを比較してUnified Diffを表示します"
+
+#: ui/pages/text-differ.slint:57 ui/pages/text-inspector.slint:25
+msgid "Original"
+msgstr "元のテキスト"
+
+#: ui/pages/text-differ.slint:64
+msgid "Paste original text here…"
+msgstr "元のテキストを貼り付け…"
+
+#: ui/pages/text-differ.slint:79
+msgid "Modified"
+msgstr "変更後"
+
+#: ui/pages/text-differ.slint:86
+msgid "Paste modified text here…"
+msgstr "変更後のテキストを貼り付け…"
+
+#: ui/pages/text-differ.slint:100
+msgid "Compare"
+msgstr "比較"
+
+#: ui/pages/text-differ.slint:117
+msgid "Copy Diff"
+msgstr "差分をコピー"
+
+# Text Inspector
+#: ui/pages/text-inspector.slint:9
+msgid "Text Inspector and Case Converter"
+msgstr "テキスト検査とケース変換"
+
+#: ui/pages/text-inspector.slint:10
+msgid "Shows text statistics and change sentence case"
+msgstr "テキストの統計情報を表示し、ケースを変更します"
+
+#: ui/pages/text-inspector.slint:19
+msgid "Change case"
+msgstr "ケース変更"
+
+#: ui/pages/text-inspector.slint:26
+msgid "Sentence case"
+msgstr "文頭大文字"
+
+#: ui/pages/text-inspector.slint:27
+msgid "lower case"
+msgstr "小文字"
+
+#: ui/pages/text-inspector.slint:28
+msgid "UPPER CASE"
+msgstr "大文字"
+
+#: ui/pages/text-inspector.slint:29
+msgid "Title Case"
+msgstr "タイトルケース"
+
+#: ui/pages/text-inspector.slint:39
+msgid "Reverse"
+msgstr "逆順"
+
+#: ui/pages/text-inspector.slint:52
+msgid "Line: "
+msgstr "行: "
+
+#: ui/pages/text-inspector.slint:56
+msgid "Row: "
+msgstr "列: "
+
+#: ui/pages/text-inspector.slint:60
+msgid "Characters: "
+msgstr "文字数: "
+
+#: ui/pages/text-inspector.slint:64
+msgid "Words: "
+msgstr "単語数: "
+
+#: ui/pages/text-inspector.slint:68
+msgid "Lines: "
+msgstr "行数: "
+
+#: ui/pages/timestamp.slint:9
+msgid "Convert Unix timestamps and dates, in any time zone"
+msgstr "Unix タイムスタンプと日時を任意のタイムゾーンで変換"
+
+#: ui/pages/timestamp.slint:16
+msgid "Unix timestamp or date, e.g. 1700000000 or 2024-01-15 12:00:00"
+msgstr "Unix タイムスタンプまたは日時 (例: 1700000000、2024-01-15 12:00:00)"
+
+#: ui/pages/timestamp.slint:24
+msgid "Local"
+msgstr "ローカル"
+
+#: ui/pages/timestamp.slint:32
+msgid "Now"
+msgstr "現在"
+
+#: ui/pages/timestamp.slint:41
+msgid ""
+"Numbers are read as Unix time (seconds, milliseconds, microseconds or "
+"nanoseconds, guessed by size). Dates without an offset are read in the "
+"selected zone."
+msgstr ""
+"数値は Unix 時間として読み取ります (桁数から秒・ミリ秒・マイクロ秒・ナノ秒を"
+"推定)。オフセットのない日時は選択したタイムゾーンで解釈します。"
+
+# Unit Converter
+#: ui/pages/unit-converter.slint:9
+msgid "Convert values between different units of measurement"
+msgstr "異なる単位間で値を変換します"
+
+#: ui/pages/unit-converter.slint:16
+msgid "Category:"
+msgstr "カテゴリ:"
+
+#: ui/pages/unit-converter.slint:23
+msgid "Mass"
+msgstr "質量"
+
+#: ui/pages/unit-converter.slint:24
+msgid "Temperature"
+msgstr "温度"
+
+#: ui/pages/unit-converter.slint:25
+msgid "Speed"
+msgstr "速度"
+
+#: ui/pages/unit-converter.slint:26
+msgid "Area"
+msgstr "面積"
+
+#: ui/pages/unit-converter.slint:28
+msgid "Time"
+msgstr "時間"
+
+#: ui/pages/unit-converter.slint:49 ui/pages/unit-converter.slint:145
+msgid "From"
+msgstr "変換元"
+
+#: ui/pages/unit-converter.slint:90 ui/pages/unit-converter.slint:192
+msgid "To"
+msgstr "変換先"
+
+# Unit Converter (additional)
+#: ui/pages/unit-converter.slint:126
+msgid "Byte / Data Size"
+msgstr "バイト / データサイズ"
+
+#: ui/pages/unit-converter.slint:131
+msgid "Convert between decimal (SI) and binary (IEC) units"
+msgstr "SI（10進数）とIEC（2進数）の単位を変換します"
+
+#: ui/pages/url-tools.slint:10
+msgid "Percent-encode, decode and parse URLs"
+msgstr "URL のパーセントエンコード・デコード・解析"
+
+#: ui/pages/url-tools.slint:16
+msgid "Encode component"
+msgstr "コンポーネントとしてエンコード"
+
+#: ui/pages/url-tools.slint:16
+msgid "Encode URL"
+msgstr "URL をエンコード"
+
+#: ui/pages/url-tools.slint:16
+msgid "Decode form data (+ = space)"
+msgstr "フォームデータとしてデコード (+ = スペース)"
+
+#: ui/pages/url-tools.slint:16
+msgid "Parse URL"
+msgstr "URL を解析"
+
+# UUID Generator
+#: ui/pages/uuid-generator.slint:9
+msgid "UUID Generator"
+msgstr "UUID生成"
+
+#: ui/pages/uuid-generator.slint:10
+msgid "Generate universally unique identifiers, versions 1–7"
+msgstr "バージョン1〜7の汎用一意識別子を生成します"
+
+#: ui/pages/uuid-generator.slint:23
+msgid "v1 – Timestamp + MAC"
+msgstr "v1 – タイムスタンプ + MAC"
+
+#: ui/pages/uuid-generator.slint:24
+msgid "v3 – MD5 name-based"
+msgstr "v3 – MD5名前ベース"
+
+#: ui/pages/uuid-generator.slint:25
+msgid "v4 – Random"
+msgstr "v4 – ランダム"
+
+#: ui/pages/uuid-generator.slint:26
+msgid "v5 – SHA-1 name-based"
+msgstr "v5 – SHA-1名前ベース"
+
+#: ui/pages/uuid-generator.slint:27
+msgid "v6 – Reordered timestamp"
+msgstr "v6 – 再順序化タイムスタンプ"
+
+#: ui/pages/uuid-generator.slint:28
+msgid "v7 – Unix timestamp + random"
+msgstr "v7 – Unixタイムスタンプ + ランダム"
+
+#: ui/pages/uuid-generator.slint:61
+msgid "Namespace"
+msgstr "名前空間"
+
+#: ui/pages/uuid-generator.slint:77
+msgid "e.g. example.com"
+msgstr "例: example.com"
+
+#: ui/pages/uuid-generator.slint:100
+msgid "Generated UUIDs will appear here..."
+msgstr "生成されたUUIDがここに表示されます..."
+
+#: ui/pages/uuid-generator.slint:109
+msgid "Copy First"
+msgstr "最初をコピー"
+
+# Vector Calculator
+#: ui/pages/vector-calculator.slint:151
+msgid "Vector Calculator"
+msgstr "ベクトル計算機"
+
+#: ui/pages/vector-calculator.slint:152
+msgid "2D/3D vector operations with canvas visualization"
+msgstr "キャンバス可視化付き2D/3Dベクトル演算"
+
+#: ui/pages/vector-calculator.slint:165
+msgid "Vector A"
+msgstr "ベクトルA"
+
+#: ui/pages/vector-calculator.slint:175
+msgid "Normal vector (B)"
+msgstr "法線ベクトル (B)"
+
+#: ui/pages/vector-calculator.slint:175
+msgid "Vector B"
+msgstr "ベクトルB"
+
+#: ui/pages/vector-calculator.slint:187
+msgid "Scalar"
+msgstr "スカラー"
+
+#: ui/pages/vector-calculator.slint:204
+msgid "t"
+msgstr "t"
+
+#: ui/pages/vector-calculator.slint:234
+msgid "Operation"
+msgstr "演算"
+
+#: ui/pages/vector-calculator.slint:241
+msgid "Add (A + B)"
+msgstr "加算 (A + B)"
+
+#: ui/pages/vector-calculator.slint:242
+msgid "Subtract (A − B)"
+msgstr "減算 (A − B)"
+
+#: ui/pages/vector-calculator.slint:243
+msgid "Dot Product (A · B)"
+msgstr "内積 (A · B)"
+
+#: ui/pages/vector-calculator.slint:244
+msgid "Cross Product (A × B)"
+msgstr "外積 (A × B)"
+
+#: ui/pages/vector-calculator.slint:245
+msgid "Scale A"
+msgstr "スケールA"
+
+#: ui/pages/vector-calculator.slint:246
+msgid "Normalize A"
+msgstr "正規化A"
+
+#: ui/pages/vector-calculator.slint:247
+msgid "Angle"
+msgstr "角度"
+
+#: ui/pages/vector-calculator.slint:248
+msgid "Distance"
+msgstr "距離"
+
+#: ui/pages/vector-calculator.slint:249
+msgid "Reflect (A off normal B)"
+msgstr "反射 (法線BでAを反射)"
+
+#: ui/pages/vector-calculator.slint:250
+msgid "Lerp"
+msgstr "補間"
+
+#: ui/pages/vector-calculator.slint:263
+msgid "Calculate"
+msgstr "計算"
+
+#: ui/pages/vector-calculator.slint:386
+msgid "Length:"
+msgstr "長さ:"
+
+#: ui/pages/vector-calculator.slint:392
+msgid "Dot A·B:"
+msgstr "内積A·B:"
+
+#: ui/pages/vector-calculator.slint:398
+msgid "Angle A,B:"
+msgstr "角度A,B:"
+
+#: ui/pages/vector-calculator.slint:404
+msgid "Normalized A:"
+msgstr "正規化A:"
+
+#: ui/pages/vector-calculator.slint:823
+msgid "View:"
+msgstr "表示:"

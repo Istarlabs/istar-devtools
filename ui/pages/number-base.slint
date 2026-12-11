@@ -6,6 +6,8 @@ import { NumberBaseType } from "../types.slint";
 export component NumberBasePage inherits PageContainer {
     title-text: @tr("Number Base Converter");
     subtitle-text: @tr("Converts numbers into different number bases or ASCII/UTF-8 characters");
+    // Content does not grow: keep it at the top instead of spreading it over the height.
+    alignment: start;
 
     LabeledField {
         value <=> NumberBaseState.data.decimal;
