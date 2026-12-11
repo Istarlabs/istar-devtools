@@ -37,9 +37,5 @@ fn main() {
         .with_library_paths(library)
         .with_bundled_translations("ui/lang/")
         .with_default_translation_context(slint_build::DefaultTranslationContext::None);
-    println!(
-        "cargo:warning=lucide path: {}",
-        lucide_slint::lib().to_string()
-    );
     slint_build::compile_with_config("ui/app-window.slint", config).expect("Slint build failed");
 }
