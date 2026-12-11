@@ -27,21 +27,26 @@ pub fn register(app: &AppWindow) {
 
     let handle = app.as_weak();
     app.global::<MarkdownState>().on_open_file(move || {
-        let ui = handle.unwrap();
-        let state = ui.global::<MarkdownState>();
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("Markdown", &["md", "markdown", "txt"])
-            .pick_file()
-        else {
-            return;
-        };
-        match std::fs::read_to_string(&path) {
-            Ok(text) => {
-                state.set_input(text.to_shared_string());
-                render(&state);
-            }
-            Err(e) => eprintln!("{}: {e}", path.display()),
-        }
+        let handle = handle.clone();
+        crate::background::open_and_read(
+            rfd::AsyncFileDialog::new().add_filter("Markdown", &["md", "markdown", "txt"]),
+            move |path, read| {
+                let Some(ui) = handle.upgrade() else {
+                    return;
+                };
+                let state = ui.global::<MarkdownState>();
+                match read.and_then(|bytes| {
+                    String::from_utf8(bytes)
+                        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
+                }) {
+                    Ok(text) => {
+                        state.set_input(text.to_shared_string());
+                        render(&state);
+                    }
+                    Err(e) => eprintln!("{}: {e}", path.display()),
+                }
+            },
+        );
     });
 
     let handle = app.as_weak();

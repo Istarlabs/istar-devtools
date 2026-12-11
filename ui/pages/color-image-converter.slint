@@ -157,6 +157,7 @@ export component ColorImageConverterPage inherits PageContainer {
 
             Button {
                 text: @tr("Open Image");
+                enabled: !ColorImageConverterState.image-busy;
                 clicked => {
                     ColorImageConverterState.open-image();
                 }
@@ -259,15 +260,15 @@ export component ColorImageConverterPage inherits PageContainer {
             Button {
                 text: @tr("Convert & Save");
                 primary: true;
-                enabled: ColorImageConverterState.has-image;
+                enabled: ColorImageConverterState.has-image && !ColorImageConverterState.image-busy;
                 clicked => {
                     ColorImageConverterState.convert-image();
                 }
             }
         }
 
-        if !ColorImageConverterState.image-status.is-empty: Text {
-            text: ColorImageConverterState.image-status;
+        if ColorImageConverterState.image-busy || !ColorImageConverterState.image-status.is-empty: Text {
+            text: ColorImageConverterState.image-busy ? @tr("Working…") : ColorImageConverterState.image-status;
             font-size: Theme.font-sm;
             color: Theme.color-muted;
             wrap: word-wrap;

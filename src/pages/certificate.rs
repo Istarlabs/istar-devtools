@@ -28,27 +28,32 @@ pub fn register(app: &AppWindow) {
 
     let handle = app.as_weak();
     app.global::<CertificateState>().on_open_file(move || {
-        let ui = handle.unwrap();
-        let state = ui.global::<CertificateState>();
-        let Some(path) = rfd::FileDialog::new()
-            .add_filter("Certificates", &["pem", "crt", "cer", "der", "csr", "key"])
-            .pick_file()
-        else {
-            return;
-        };
-        match std::fs::read(&path) {
-            Ok(bytes) => {
-                // Text files are PEM already; anything else is taken to be a DER certificate.
-                let text = match String::from_utf8(bytes) {
-                    Ok(text) if text.contains("-----BEGIN") => text,
-                    Ok(text) => certificate::der_to_pem(text.as_bytes()),
-                    Err(e) => certificate::der_to_pem(e.as_bytes()),
+        let handle = handle.clone();
+        crate::background::open_and_read(
+            rfd::AsyncFileDialog::new()
+                .add_filter("Certificates", &["pem", "crt", "cer", "der", "csr", "key"]),
+            move |path, read| {
+                let Some(ui) = handle.upgrade() else {
+                    return;
                 };
-                state.set_input(text.to_shared_string());
-                decode(&state);
-            }
-            Err(e) => state.set_error(format!("{}: {e}", path.display()).to_shared_string()),
-        }
+                let state = ui.global::<CertificateState>();
+                match read {
+                    Ok(bytes) => {
+                        // Text files are PEM already; anything else is taken to be a DER certificate.
+                        let text = match String::from_utf8(bytes) {
+                            Ok(text) if text.contains("-----BEGIN") => text,
+                            Ok(text) => certificate::der_to_pem(text.as_bytes()),
+                            Err(e) => certificate::der_to_pem(e.as_bytes()),
+                        };
+                        state.set_input(text.to_shared_string());
+                        decode(&state);
+                    }
+                    Err(e) => {
+                        state.set_error(format!("{}: {e}", path.display()).to_shared_string())
+                    }
+                }
+            },
+        );
     });
 
     app.global::<CertificateState>().on_copy(|text| {

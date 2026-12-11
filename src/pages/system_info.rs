@@ -73,28 +73,24 @@ fn get_gpu_name() -> String {
     }
 }
 
-pub fn register(app: &AppWindow) {
+/// Everything the page shows, gathered off the UI thread.
+struct Snapshot {
+    os_name: String,
+    os_version: String,
+    kernel_version: String,
+    desktop_environment: String,
+    cpu_name: String,
+    gpu_name: String,
+    ram_total: String,
+    ram_used: String,
+    disks: Vec<DiskInfo>,
+}
+
+/// `refresh_all()` and `lspci` (`powershell` on Windows) take a noticeable moment - before this
+/// ran in the background, the window waited for them before it opened.
+fn snapshot() -> Snapshot {
     let mut sys = System::new_all();
     sys.refresh_all();
-
-    let state = app.global::<SystemInfoState>();
-
-    state.set_os_name(
-        System::name()
-            .unwrap_or_else(|| "Unknown".to_string())
-            .to_shared_string(),
-    );
-    state.set_os_version(
-        System::os_version()
-            .unwrap_or_else(|| "Unknown".to_string())
-            .to_shared_string(),
-    );
-    state.set_kernel_version(
-        System::kernel_version()
-            .unwrap_or_else(|| "Unknown".to_string())
-            .to_shared_string(),
-    );
-    state.set_desktop_environment(get_desktop_environment().to_shared_string());
 
     let cpu_name = sys
         .cpus()
@@ -102,17 +98,9 @@ pub fn register(app: &AppWindow) {
         .map(|c| c.brand().to_string())
         .unwrap_or_else(|| "Unknown".to_string());
     let cpu_cores = sys.cpus().len();
-    state.set_cpu_name(format!("{} ({} cores)", cpu_name, cpu_cores).to_shared_string());
-
-    state.set_gpu_name(get_gpu_name().to_shared_string());
-
-    let total_ram = sys.total_memory();
-    let used_ram = sys.used_memory();
-    state.set_ram_total(ByteUnitConverter::new(total_ram).to_shared_string());
-    state.set_ram_used(ByteUnitConverter::new(used_ram).to_shared_string());
 
     let disks = Disks::new_with_refreshed_list();
-    let disk_entries: Vec<DiskInfo> = disks
+    let disks = disks
         .iter()
         .map(|d| DiskInfo {
             mount: d.mount_point().to_string_lossy().to_shared_string(),
@@ -123,7 +111,36 @@ pub fn register(app: &AppWindow) {
         })
         .collect();
 
-    state.set_disks(Rc::new(VecModel::from(disk_entries)).into());
+    Snapshot {
+        os_name: System::name().unwrap_or_else(|| "Unknown".to_string()),
+        os_version: System::os_version().unwrap_or_else(|| "Unknown".to_string()),
+        kernel_version: System::kernel_version().unwrap_or_else(|| "Unknown".to_string()),
+        desktop_environment: get_desktop_environment(),
+        cpu_name: format!("{} ({} cores)", cpu_name, cpu_cores),
+        gpu_name: get_gpu_name(),
+        ram_total: ByteUnitConverter::new(sys.total_memory()).to_string(),
+        ram_used: ByteUnitConverter::new(sys.used_memory()).to_string(),
+        disks,
+    }
+}
+
+pub fn register(app: &AppWindow) {
+    let handle = app.as_weak();
+    crate::background::run(snapshot, move |info| {
+        let Some(ui) = handle.upgrade() else {
+            return;
+        };
+        let state = ui.global::<SystemInfoState>();
+        state.set_os_name(info.os_name.to_shared_string());
+        state.set_os_version(info.os_version.to_shared_string());
+        state.set_kernel_version(info.kernel_version.to_shared_string());
+        state.set_desktop_environment(info.desktop_environment.to_shared_string());
+        state.set_cpu_name(info.cpu_name.to_shared_string());
+        state.set_gpu_name(info.gpu_name.to_shared_string());
+        state.set_ram_total(info.ram_total.to_shared_string());
+        state.set_ram_used(info.ram_used.to_shared_string());
+        state.set_disks(Rc::new(VecModel::from(info.disks)).into());
+    });
 
     let ui_handle = app.as_weak();
     app.global::<SystemInfoState>().on_copy_all(move || {

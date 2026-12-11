@@ -90,15 +90,20 @@ pub fn register(app: &AppWindow) {
     let ui_handle = app.as_weak();
     app.global::<HashGeneratorState>()
         .on_open_from_file(move || {
-            let ui = ui_handle.unwrap();
-            let state = ui.global::<HashGeneratorState>();
-
-            if let Some(path) = rfd::FileDialog::new()
-                .set_title("Select a file to import from")
-                .pick_file()
-            {
-                let content = std::fs::read_to_string(path).unwrap_or_else(|e| e.to_string());
-                state.set_input(content.into());
-            }
+            let ui_handle = ui_handle.clone();
+            crate::background::open_and_read(
+                rfd::AsyncFileDialog::new().set_title("Select a file to import from"),
+                move |_, read| {
+                    let Some(ui) = ui_handle.upgrade() else {
+                        return;
+                    };
+                    let state = ui.global::<HashGeneratorState>();
+                    let content = read
+                        .map_err(|e| e.to_string())
+                        .and_then(|bytes| String::from_utf8(bytes).map_err(|e| e.to_string()))
+                        .unwrap_or_else(|e| e);
+                    state.set_input(content.into());
+                },
+            );
         });
 }

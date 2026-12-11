@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-11 10:41+0000\n"
+"POT-Creation-Date: 2026-12-11 11:03+0000\n"
 "Language: de\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -83,7 +83,7 @@ msgstr "Schema-Validator"
 msgid "SQL"
 msgstr "SQL"
 
-#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:9
+#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:55
 msgid "Hex Viewer"
 msgstr "Hex-Viewer"
 
@@ -217,7 +217,7 @@ msgstr "Ausschneiden"
 
 #: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45
 #: ui/pages/compression.slint:73 ui/pages/format-converter.slint:55
-#: ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63
+#: ui/pages/hex-viewer.slint:148 ui/pages/lorem-ipsum.slint:63
 #: ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57
 #: ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222
 #: ui/pages/vector-calculator.slint:280
@@ -239,7 +239,7 @@ msgstr "Alles auswählen"
 msgid "Open File"
 msgstr "Datei öffnen"
 
-#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:108
+#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:131
 msgid "Clear"
 msgstr "Leeren"
 
@@ -294,11 +294,11 @@ msgstr "Ausdruck eingeben, um den AST zu sehen"
 msgid "Decode PEM blocks and X.509 certificates"
 msgstr "PEM-Blöcke und X.509-Zertifikate dekodieren"
 
-#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:16
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:71
 msgid "Open file"
 msgstr "Datei öffnen"
 
-#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:137
+#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:227
 msgid "Details"
 msgstr "Details"
 
@@ -413,33 +413,37 @@ msgstr "Parsen"
 msgid "Open Image"
 msgstr "Bild öffnen"
 
-#: ui/pages/color-image-converter.slint:177
+#: ui/pages/color-image-converter.slint:178
 msgid "Output format"
 msgstr "Ausgabeformat"
 
-#: ui/pages/color-image-converter.slint:192
+#: ui/pages/color-image-converter.slint:193
 msgid "JPEG quality"
 msgstr "JPEG-Qualität"
 
-#: ui/pages/color-image-converter.slint:219
+#: ui/pages/color-image-converter.slint:220
 msgid "Resize"
 msgstr "Größe ändern"
 
-#: ui/pages/color-image-converter.slint:229
+#: ui/pages/color-image-converter.slint:230
 msgid "Width"
 msgstr "Breite"
 
-#: ui/pages/color-image-converter.slint:240
+#: ui/pages/color-image-converter.slint:241
 msgid "Height"
 msgstr "Höhe"
 
-#: ui/pages/color-image-converter.slint:251
+#: ui/pages/color-image-converter.slint:252
 msgid "Keep ratio"
 msgstr "Seitenverhältnis beibehalten"
 
-#: ui/pages/color-image-converter.slint:260
+#: ui/pages/color-image-converter.slint:261
 msgid "Convert & Save"
 msgstr "Umwandeln & speichern"
+
+#: ui/pages/color-image-converter.slint:271 ui/pages/hex-viewer.slint:94
+msgid "Working…"
+msgstr "Wird verarbeitet…"
 
 #: ui/pages/compression.slint:9
 msgid "Compress text with gzip, zlib or deflate, and decompress it"
@@ -632,35 +636,35 @@ msgstr "Hashes für MD5, SHA1, SHA256, SHA512 und mehr berechnen und überprüfe
 msgid "Algorithm"
 msgstr "Algorithmus"
 
-#: ui/pages/hex-viewer.slint:10
+#: ui/pages/hex-viewer.slint:56
 msgid "Inspect the bytes of a file or of pasted text"
 msgstr "Die Bytes einer Datei oder eines eingefügten Textes untersuchen"
 
-#: ui/pages/hex-viewer.slint:23
+#: ui/pages/hex-viewer.slint:79
 msgid "Paste text"
 msgstr "Text einfügen"
 
-#: ui/pages/hex-viewer.slint:29
+#: ui/pages/hex-viewer.slint:86
 msgid "Paste hex"
 msgstr "Hex einfügen"
 
-#: ui/pages/hex-viewer.slint:39
+#: ui/pages/hex-viewer.slint:109
 msgid "Offset (0x… or decimal)"
 msgstr "Offset (0x… oder dezimal)"
 
-#: ui/pages/hex-viewer.slint:46
+#: ui/pages/hex-viewer.slint:116
 msgid "Go"
 msgstr "Los"
 
-#: ui/pages/hex-viewer.slint:55
+#: ui/pages/hex-viewer.slint:127
 msgid "Search text"
 msgstr "Text suchen"
 
-#: ui/pages/hex-viewer.slint:66
+#: ui/pages/hex-viewer.slint:138
 msgid "Find"
 msgstr "Suchen"
 
-#: ui/pages/hex-viewer.slint:155 ui/pages/path-query.slint:71
+#: ui/pages/hex-viewer.slint:245 ui/pages/path-query.slint:71
 msgid "Matches"
 msgstr "Treffer"
 
@@ -1498,35 +1502,35 @@ msgid "Install"
 msgstr "Installieren"
 
 # Text Differ
-#: ui/pages/text-differ.slint:45
+#: ui/pages/text-differ.slint:67
 msgid "Text Differ"
 msgstr "Textvergleich"
 
-#: ui/pages/text-differ.slint:46
+#: ui/pages/text-differ.slint:68
 msgid "Compare two text inputs and view the unified diff"
 msgstr "Zwei Texteingaben vergleichen und den Unified Diff anzeigen"
 
-#: ui/pages/text-differ.slint:57 ui/pages/text-inspector.slint:25
+#: ui/pages/text-differ.slint:79 ui/pages/text-inspector.slint:25
 msgid "Original"
 msgstr "Original"
 
-#: ui/pages/text-differ.slint:64
+#: ui/pages/text-differ.slint:86
 msgid "Paste original text here…"
 msgstr "Originaltext hier einfügen…"
 
-#: ui/pages/text-differ.slint:79
+#: ui/pages/text-differ.slint:101
 msgid "Modified"
 msgstr "Geändert"
 
-#: ui/pages/text-differ.slint:86
+#: ui/pages/text-differ.slint:108
 msgid "Paste modified text here…"
 msgstr "Geänderten Text hier einfügen…"
 
-#: ui/pages/text-differ.slint:100
+#: ui/pages/text-differ.slint:122
 msgid "Compare"
 msgstr "Vergleichen"
 
-#: ui/pages/text-differ.slint:117
+#: ui/pages/text-differ.slint:140
 msgid "Copy Diff"
 msgstr "Diff kopieren"
 
