@@ -4,76 +4,120 @@
 use crate::{AppWindow, HashGeneratorState};
 use adler::Adler32;
 use crc::{CRC_32_ISO_HDLC, Crc};
-use md5;
 use sha1::{Digest, Sha1};
 use sha2::{Sha256, Sha512};
 use sha3::{Sha3_256, Sha3_512};
 use slint::{ComponentHandle, ToSharedString};
-#[repr(i32)]
-#[derive(Copy, Clone)]
-enum HashGeneratorOption {
-    Md5 = 0,
-    Sha1 = 1,
-    Sha256 = 2,
-    Sha512 = 3,
-    Sha3256 = 4,
-    Sha3512 = 5,
-    Adler = 6,
-    Crc = 7,
-}
+use std::cell::Cell;
+use std::io::{self, Read};
+use std::rc::Rc;
 
-impl HashGeneratorOption {
-    pub fn from_i32(value: i32) -> Option<Self> {
-        match value {
-            0 => Some(Self::Md5),
-            1 => Some(Self::Sha1),
-            2 => Some(Self::Sha256),
-            3 => Some(Self::Sha512),
-            4 => Some(Self::Sha3256),
-            5 => Some(Self::Sha3512),
-            6 => Some(Self::Adler),
-            7 => Some(Self::Crc),
-            _ => None,
+/// Feed `reader` to `consume` in chunks, so a file of any size is hashed in constant memory.
+fn feed(mut reader: impl Read, mut consume: impl FnMut(&[u8])) -> io::Result<()> {
+    let mut buffer = vec![0; 64 * 1024];
+    loop {
+        match reader.read(&mut buffer) {
+            Ok(0) => return Ok(()),
+            Ok(n) => consume(&buffer[..n]),
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(e),
         }
     }
 }
 
+fn digest<D: Digest>(reader: impl Read) -> io::Result<String> {
+    let mut hasher = D::new();
+    feed(reader, |chunk| hasher.update(chunk))?;
+    Ok(hex::encode(hasher.finalize()))
+}
+
+/// The hash of everything `reader` yields, by the index of the algorithm combo box.
+fn hash(algorithm: i32, reader: impl Read) -> io::Result<String> {
+    match algorithm {
+        0 => {
+            let mut context = md5::Context::new();
+            feed(reader, |chunk| context.consume(chunk))?;
+            Ok(format!("{:x}", context.finalize()))
+        }
+        1 => digest::<Sha1>(reader),
+        2 => digest::<Sha256>(reader),
+        3 => digest::<Sha512>(reader),
+        4 => digest::<Sha3_256>(reader),
+        5 => digest::<Sha3_512>(reader),
+        6 => {
+            let mut adler = Adler32::new();
+            feed(reader, |chunk| adler.write_slice(chunk))?;
+            Ok(format!("{:08x}", adler.checksum()))
+        }
+        7 => {
+            let crc = Crc::<u32>::new(&CRC_32_ISO_HDLC);
+            let mut digest = crc.digest();
+            feed(reader, |chunk| digest.update(chunk))?;
+            Ok(format!("{:08x}", digest.finalize()))
+        }
+        _ => Ok(String::new()),
+    }
+}
+
+/// "name (1234 bytes)": the line that says which file a page works on.
+pub fn file_info(path: &std::path::Path) -> String {
+    let name = path
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| path.display().to_string());
+    match std::fs::metadata(path) {
+        Ok(metadata) => tr!("{} ({} bytes)", name, metadata.len()),
+        Err(_) => name,
+    }
+}
+
 pub fn register(app: &AppWindow) {
+    // Bumped by every file run, so a slow hash does not overwrite the result of a later one.
+    let generation = Rc::new(Cell::new(0u64));
+
     let ui_handle = app.as_weak();
-    app.global::<HashGeneratorState>().on_convert(move |idx| {
-        let ui = ui_handle.unwrap();
-        let state = ui.global::<HashGeneratorState>();
-        let input = state.get_input();
+    app.global::<HashGeneratorState>()
+        .on_convert(move |algorithm| {
+            let Some(ui) = ui_handle.upgrade() else {
+                return;
+            };
+            let state = ui.global::<HashGeneratorState>();
+            generation.set(generation.get() + 1);
+            let file = state.get_file_path();
+            if file.is_empty() {
+                let result =
+                    hash(algorithm, state.get_input().as_bytes()).unwrap_or_else(|e| e.to_string());
+                state.set_output(result.into());
+                return;
+            }
 
-        let converted = match HashGeneratorOption::from_i32(idx) {
-            Some(HashGeneratorOption::Md5) => {
-                format!("{:x}", md5::compute(input.as_bytes()))
-            }
-            Some(HashGeneratorOption::Sha1) => hex::encode(Sha1::digest(input.as_bytes())),
-            Some(HashGeneratorOption::Sha256) => hex::encode(Sha256::digest(input.as_bytes())),
-            Some(HashGeneratorOption::Sha512) => hex::encode(Sha512::digest(input.as_bytes())),
-            Some(HashGeneratorOption::Sha3256) => hex::encode(Sha3_256::digest(input.as_bytes())),
-            Some(HashGeneratorOption::Sha3512) => hex::encode(Sha3_512::digest(input.as_bytes())),
-            Some(HashGeneratorOption::Adler) => {
-                let mut adler = Adler32::new();
-                adler.write_slice(input.as_bytes());
-                format!("{:08x}", adler.checksum())
-            }
-            Some(HashGeneratorOption::Crc) => {
-                let crc = Crc::<u32>::new(&CRC_32_ISO_HDLC);
-                format!("{:08x}", crc.checksum(input.as_bytes()))
-            }
-            None => String::new(),
-        };
-
-        state.set_output(converted.into());
-    });
+            let run = generation.get();
+            let generation = generation.clone();
+            let ui_handle = ui_handle.clone();
+            state.set_output(tr!("Hashing…").into());
+            crate::background::run(
+                move || {
+                    std::fs::File::open(file.as_str())
+                        .and_then(|file| hash(algorithm, io::BufReader::new(file)))
+                },
+                move |result| {
+                    if generation.get() != run {
+                        return;
+                    }
+                    if let Some(ui) = ui_handle.upgrade() {
+                        let text = result.unwrap_or_else(|e| tr!("Reading the file failed: {}", e));
+                        ui.global::<HashGeneratorState>().set_output(text.into());
+                    }
+                },
+            );
+        });
 
     let ui_handle = app.as_weak();
     app.global::<HashGeneratorState>().on_paste_input(move || {
         let ui = ui_handle.unwrap();
         let state = ui.global::<HashGeneratorState>();
         let mut clipboard = arboard::Clipboard::new().unwrap();
+        state.set_file_path("".into());
         state.set_input(clipboard.get_text().unwrap_or_default().to_shared_string());
     });
 
@@ -91,19 +135,51 @@ pub fn register(app: &AppWindow) {
     app.global::<HashGeneratorState>()
         .on_open_from_file(move || {
             let ui_handle = ui_handle.clone();
-            crate::background::open_and_read(
-                rfd::AsyncFileDialog::new().set_title("Select a file to import from"),
-                move |_, read| {
+            crate::background::pick_file(
+                rfd::AsyncFileDialog::new().set_title(tr!("Select a file to hash")),
+                move |path| {
                     let Some(ui) = ui_handle.upgrade() else {
                         return;
                     };
                     let state = ui.global::<HashGeneratorState>();
-                    let content = read
-                        .map_err(|e| e.to_string())
-                        .and_then(|bytes| String::from_utf8(bytes).map_err(|e| e.to_string()))
-                        .unwrap_or_else(|e| e);
-                    state.set_input(content.into());
+                    state.set_input("".into());
+                    state.set_file_info(file_info(&path).into());
+                    state.set_file_path(path.to_string_lossy().to_shared_string());
+                    state.invoke_convert(state.get_selected_algorithm());
                 },
             );
         });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A reader that hands out one byte per call, so `feed` has to loop over many chunks.
+    struct Trickle<'a>(&'a [u8]);
+
+    impl Read for Trickle<'_> {
+        fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+            let Some((first, rest)) = self.0.split_first() else {
+                return Ok(0);
+            };
+            buffer[0] = *first;
+            self.0 = rest;
+            Ok(1)
+        }
+    }
+
+    #[test]
+    fn streamed_hashes_match_the_known_values() {
+        let expected = [
+            "900150983cd24fb0d6963f7d28e17f72",
+            "a9993e364706816aba3e25717850c26c9cd0d89d",
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        ];
+        for (algorithm, expected) in expected.iter().enumerate() {
+            assert_eq!(hash(algorithm as i32, Trickle(b"abc")).unwrap(), *expected);
+        }
+        assert_eq!(hash(7, Trickle(b"abc")).unwrap(), "352441c2");
+        assert_eq!(hash(6, &b"abc"[..]).unwrap(), "024d0127");
+    }
 }

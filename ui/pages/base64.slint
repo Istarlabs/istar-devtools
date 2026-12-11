@@ -1,4 +1,4 @@
-import { Switch } from "std-widgets.slint";
+import { Button, Switch } from "std-widgets.slint";
 import { SeparatorLine } from "../components/separator-line.slint";
 import { Base64State } from "../globals.slint";
 import { PageContainer } from "../components/page-container.slint";
@@ -8,6 +8,15 @@ import { Theme } from "../theme.slint";
 export component Base64EncoderDecoder inherits PageContainer {
     title-text: @tr("Base64 Encoder & Decoder");
     subtitle-text: @tr("Encode and decode strings using the Base64 format");
+
+    // Typing into the input leaves the opened file behind.
+    property <string> typed: Base64State.input;
+    changed typed => {
+        if (self.typed != "" && Base64State.file-path != "") {
+            Base64State.file-path = "";
+            Base64State.file-info = "";
+        }
+    }
 
     HorizontalLayout {
         spacing: Theme.space-xl;
@@ -42,9 +51,45 @@ export component Base64EncoderDecoder inherits PageContainer {
                 }
             }
         }
+
+        Button {
+            text: @tr("Save as file");
+            primary: Base64State.binary-output;
+            enabled: Base64State.output != "";
+            clicked => {
+                Base64State.save-output();
+            }
+        }
     }
 
     SeparatorLine { }
+
+    if Base64State.file-path != "" || Base64State.status != "": HorizontalLayout {
+        spacing: Theme.space-sm;
+
+        Text {
+            text: Base64State.file-path != "" ? @tr("File: {}", Base64State.file-info) : "";
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+
+        Text {
+            text: Base64State.status;
+            color: Theme.color-muted;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+
+        if Base64State.file-path != "": Button {
+            text: @tr("Back to text input");
+            clicked => {
+                Base64State.file-path = "";
+                Base64State.file-info = "";
+                Base64State.convert();
+            }
+        }
+    }
 
     InputOutputPanel {
         input-text <=> Base64State.input;
@@ -54,6 +99,12 @@ export component Base64EncoderDecoder inherits PageContainer {
         }
         paste => {
             Base64State.paste-input();
+        }
+        clear => {
+            Base64State.file-path = "";
+            Base64State.file-info = "";
+            Base64State.binary-output = false;
+            Base64State.status = "";
         }
         copy => {
             Base64State.copy-output();

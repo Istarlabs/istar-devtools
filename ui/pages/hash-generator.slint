@@ -1,4 +1,4 @@
-import { ComboBox } from "std-widgets.slint";
+import { Button, ComboBox } from "std-widgets.slint";
 import { SeparatorLine } from "../components/separator-line.slint";
 import { HashGeneratorState } from "../globals.slint";
 import { PageContainer } from "../components/page-container.slint";
@@ -8,6 +8,15 @@ import { Theme } from "../theme.slint";
 export component HashGenerator inherits PageContainer {
     title-text: @tr("Hash Generator");
     subtitle-text: @tr("Calculate and verify hashes for MD5, SHA1, SHA256, SHA512 and more");
+
+    // Typing into the input leaves the opened file behind.
+    property <string> typed: HashGeneratorState.input;
+    changed typed => {
+        if (self.typed != "" && HashGeneratorState.file-path != "") {
+            HashGeneratorState.file-path = "";
+            HashGeneratorState.file-info = "";
+        }
+    }
 
     HorizontalLayout {
         spacing: Theme.space-sm;
@@ -29,18 +38,39 @@ export component HashGenerator inherits PageContainer {
 
     SeparatorLine { }
 
+    if HashGeneratorState.file-path != "": HorizontalLayout {
+        spacing: Theme.space-sm;
+
+        Text {
+            text: @tr("File: {}", HashGeneratorState.file-info);
+            vertical-alignment: center;
+            overflow: elide;
+            horizontal-stretch: 1;
+        }
+
+        Button {
+            text: @tr("Back to text input");
+            clicked => {
+                HashGeneratorState.file-path = "";
+                HashGeneratorState.file-info = "";
+                HashGeneratorState.convert(HashGeneratorState.selected-algorithm);
+            }
+        }
+    }
+
     InputOutputPanel {
         input-text <=> HashGeneratorState.input;
         output-text <=> HashGeneratorState.output;
         open-file => {
             HashGeneratorState.open-from-file();
-            HashGeneratorState.convert(HashGeneratorState.selected-algorithm);
         }
         paste => {
             HashGeneratorState.paste-input();
             HashGeneratorState.convert(HashGeneratorState.selected-algorithm);
         }
         clear => {
+            HashGeneratorState.file-path = "";
+            HashGeneratorState.file-info = "";
             HashGeneratorState.input = "";
             HashGeneratorState.output = "";
         }

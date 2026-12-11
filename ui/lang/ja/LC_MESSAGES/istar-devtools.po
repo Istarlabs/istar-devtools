@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-11 12:01+0000\n"
+"POT-Creation-Date: 2026-12-11 12:10+0000\n"
 "Language: ja\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -265,17 +265,29 @@ msgid "Encode and decode strings using the Base64 format"
 msgstr "Base64形式で文字列をエンコード・デコードします"
 
 # Common labels
-#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+#: ui/pages/base64.slint:28 ui/pages/html-encode-decode.slint:17
 msgid "Encoding"
 msgstr "エンコード中"
 
-#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+#: ui/pages/base64.slint:28 ui/pages/html-encode-decode.slint:17
 msgid "Decoding"
 msgstr "デコード中"
 
-#: ui/pages/base64.slint:34
+#: ui/pages/base64.slint:43
 msgid "URL Safe"
 msgstr "URLセーフ"
+
+#: ui/pages/base64.slint:56 ui/pages/systemd.slint:562
+msgid "Save as file"
+msgstr "ファイルとして保存"
+
+#: ui/pages/base64.slint:71 ui/pages/hash-generator.slint:45
+msgid "File: {}"
+msgstr "ファイル: {}"
+
+#: ui/pages/base64.slint:85 ui/pages/hash-generator.slint:52
+msgid "Back to text input"
+msgstr "テキスト入力に戻る"
 
 # Calculator
 #: ui/pages/calculator.slint:59
@@ -632,7 +644,7 @@ msgstr "整形"
 msgid "Calculate and verify hashes for MD5, SHA1, SHA256, SHA512 and more"
 msgstr "MD5、SHA1、SHA256、SHA512などのハッシュを計算・検証します"
 
-#: ui/pages/hash-generator.slint:17 ui/pages/jwt.slint:156
+#: ui/pages/hash-generator.slint:26 ui/pages/jwt.slint:156
 msgid "Algorithm"
 msgstr "アルゴリズム"
 
@@ -1488,10 +1500,6 @@ msgstr "アーカイブ保持日数 (0 = 無期限)"
 msgid "Service"
 msgstr "サービス"
 
-#: ui/pages/systemd.slint:562
-msgid "Save as file"
-msgstr "ファイルとして保存"
-
 #: ui/pages/systemd.slint:569
 msgid "Install"
 msgstr "インストール"
@@ -1819,9 +1827,37 @@ msgstr "正規化A:"
 msgid "View:"
 msgstr "表示:"
 
-#: src/pages/base64.rs:20
+#: src/pages/base64.rs:34
 msgid "Invalid base64"
 msgstr "無効な Base64"
+
+#: src/pages/base64.rs:42 src/pages/hash_generator.rs:109
+#, rust-format
+msgid "Reading the file failed: {}"
+msgstr "ファイルの読み込みに失敗しました: {}"
+
+#: src/pages/base64.rs:79
+#, rust-format
+msgid "Binary data, {} bytes: use \"Save as file\""
+msgstr "バイナリデータ ({} バイト): 「ファイルとして保存」を使ってください"
+
+#: src/pages/base64.rs:97
+msgid "Save the output as"
+msgstr "出力を名前を付けて保存"
+
+#: src/pages/base64.rs:111 src/pages/color_image_converter.rs:347
+#, rust-format
+msgid "Save failed: {}"
+msgstr "保存に失敗しました: {}"
+
+#: src/pages/base64.rs:116 src/pages/color_image_converter.rs:344
+#, rust-format
+msgid "Saved to {}"
+msgstr "{} に保存しました"
+
+#: src/pages/base64.rs:151
+msgid "Select a file to encode or decode"
+msgstr "エンコードまたはデコードするファイルを選択"
 
 #: src/pages/calculator.rs:174
 #, rust-format
@@ -1845,16 +1881,6 @@ msgstr "画像が読み込まれていません"
 msgid "Resize width/height must be positive integers"
 msgstr "リサイズの幅・高さは正の整数で指定してください"
 
-#: src/pages/color_image_converter.rs:344
-#, rust-format
-msgid "Saved to {}"
-msgstr "{} に保存しました"
-
-#: src/pages/color_image_converter.rs:348
-#, rust-format
-msgid "Save failed: {}"
-msgstr "保存に失敗しました: {}"
-
 #: src/pages/css_tools.rs:52 src/pages/security.rs:41
 #, rust-format
 msgid "{} must be a number"
@@ -1868,11 +1894,11 @@ msgstr "ルートサイズ"
 msgid "Parent size"
 msgstr "親サイズ"
 
-#: src/pages/css_tools.rs:76
+#: src/pages/css_tools.rs:78
 msgid "Viewport width"
 msgstr "ビューポート幅"
 
-#: src/pages/css_tools.rs:79
+#: src/pages/css_tools.rs:82
 msgid "Viewport height"
 msgstr "ビューポート高さ"
 
@@ -1885,17 +1911,34 @@ msgstr "{} 行目: {}"
 msgid "Minify is not supported for YAML"
 msgstr "YAML は圧縮に対応していません"
 
+#: src/pages/hash_generator.rs:69
+#, rust-format
+msgid "{} ({} bytes)"
+msgstr "{} ({} バイト)"
+
+#: src/pages/hash_generator.rs:97
+msgid "Hashing…"
+msgstr "ハッシュを計算中…"
+
+#: src/pages/hash_generator.rs:140
+msgid "Select a file to hash"
+msgstr "ハッシュを計算するファイルを選択"
+
 #: src/pages/hex_viewer.rs:147
 msgid "clipboard (text)"
 msgstr "クリップボード (テキスト)"
 
-#: src/pages/hex_viewer.rs:166
+#: src/pages/hex_viewer.rs:162
 msgid "clipboard (hex)"
 msgstr "クリップボード (16 進)"
 
-#: src/pages/hex_viewer.rs:237
+#: src/pages/hex_viewer.rs:232
 msgid "No match"
 msgstr "一致なし"
+
+#: src/pages/html_encode_decode.rs:55
+msgid "Select a file to import from"
+msgstr "読み込むファイルを選択"
 
 #: src/pages/id_tools.rs:72 src/pages/security.rs:88
 #, rust-format
@@ -2030,16 +2073,16 @@ msgstr "不明"
 msgid "Saved {}"
 msgstr "{} を保存しました"
 
-#: src/pages/systemd.rs:70
+#: src/pages/systemd.rs:67
 msgid "Cannot determine the config directory"
 msgstr "設定ディレクトリを特定できません"
 
-#: src/pages/systemd.rs:104
+#: src/pages/systemd.rs:100
 #, rust-format
 msgid "Installed, but enabling {} failed: {}"
 msgstr "インストールしましたが、{} の有効化に失敗しました: {}"
 
-#: src/pages/systemd.rs:265
+#: src/pages/systemd.rs:261
 #, rust-format
 msgid "Next: {}"
 msgstr "次回: {}"
@@ -2089,103 +2132,103 @@ msgstr "サブジェクト"
 msgid "Issuer"
 msgstr "発行者"
 
-#: src/units/certificate.rs:89
+#: src/units/certificate.rs:91
 msgid "Self-signed"
 msgstr "自己署名"
 
-#: src/units/certificate.rs:89
+#: src/units/certificate.rs:92
 msgid "yes (subject equals issuer)"
 msgstr "はい (サブジェクトと発行者が同一)"
 
-#: src/units/certificate.rs:91
+#: src/units/certificate.rs:95
 msgid "Serial"
 msgstr "シリアル番号"
 
-#: src/units/certificate.rs:97
+#: src/units/certificate.rs:105
 msgid "Not before"
 msgstr "有効期間の開始"
 
-#: src/units/certificate.rs:98
+#: src/units/certificate.rs:106
 msgid "Not after"
 msgstr "有効期間の終了"
 
-#: src/units/certificate.rs:100
+#: src/units/certificate.rs:108
 msgid "not valid yet"
 msgstr "まだ有効ではありません"
 
-#: src/units/certificate.rs:104
+#: src/units/certificate.rs:112
 msgid "Status"
 msgstr "状態"
 
-#: src/units/certificate.rs:108
+#: src/units/certificate.rs:116
 msgid "Signature algorithm"
 msgstr "署名アルゴリズム"
 
-#: src/units/certificate.rs:116
+#: src/units/certificate.rs:124
 msgid "unknown size"
 msgstr "サイズ不明"
 
-#: src/units/certificate.rs:120
+#: src/units/certificate.rs:128
 msgid "Public key"
 msgstr "公開鍵"
 
-#: src/units/certificate.rs:126
+#: src/units/certificate.rs:134
 msgid "Subject alt. names"
 msgstr "サブジェクト代替名"
 
-#: src/units/certificate.rs:130
+#: src/units/certificate.rs:138
 msgid "CA"
 msgstr "CA"
 
-#: src/units/certificate.rs:132
+#: src/units/certificate.rs:140
 msgid "not a CA"
 msgstr "CA ではない"
 
-#: src/units/certificate.rs:135
+#: src/units/certificate.rs:143
 #, rust-format
 msgid ", path length {}"
 msgstr "、パス長 {}"
 
-#: src/units/certificate.rs:137
+#: src/units/certificate.rs:145
 msgid "Basic constraints"
 msgstr "基本制約"
 
-#: src/units/certificate.rs:140
+#: src/units/certificate.rs:148
 msgid "Key usage"
 msgstr "キー使用法"
 
-#: src/units/certificate.rs:158
+#: src/units/certificate.rs:166
 msgid "Extended key usage"
 msgstr "拡張キー使用法"
 
-#: src/units/certificate.rs:170
+#: src/units/certificate.rs:178
 #, rust-format
 msgid "Invalid PEM: {}"
 msgstr "無効な PEM: {}"
 
-#: src/units/certificate.rs:172
+#: src/units/certificate.rs:180
 msgid "No PEM block found (expected -----BEGIN ...-----)"
 msgstr "PEM ブロックが見つかりません (-----BEGIN ...----- が必要です)"
 
-#: src/units/certificate.rs:179
+#: src/units/certificate.rs:185
 #, rust-format
 msgid "Block {}"
 msgstr "ブロック {}"
 
-#: src/units/certificate.rs:189 src/units/hex_viewer.rs:130
+#: src/units/certificate.rs:193 src/units/hex_viewer.rs:136
 msgid "Size"
 msgstr "サイズ"
 
-#: src/units/certificate.rs:190
+#: src/units/certificate.rs:194
 #, rust-format
 msgid "{} bytes (DER)"
 msgstr "{} バイト (DER)"
 
-#: src/units/certificate.rs:193
+#: src/units/certificate.rs:199
 msgid "Note"
 msgstr "注記"
 
-#: src/units/certificate.rs:193
+#: src/units/certificate.rs:200
 msgid "Private key: contents are not shown"
 msgstr "秘密鍵: 内容は表示しません"
 
@@ -2306,27 +2349,27 @@ msgstr "入力は 16 進でも Base64 でもありません"
 msgid "Unknown unit {}"
 msgstr "不明な単位 {}"
 
-#: src/units/css_tools.rs:57
+#: src/units/css_tools.rs:58
 msgid "Root size, parent size and viewport must be positive numbers"
 msgstr "ルートサイズ・親サイズ・ビューポートは正の数で指定してください"
 
-#: src/units/css_tools.rs:134
+#: src/units/css_tools.rs:136
 msgid "Contrast ratio"
 msgstr "コントラスト比"
 
-#: src/units/css_tools.rs:137
+#: src/units/css_tools.rs:139
 msgid "AA, normal text (4.5)"
 msgstr "AA、通常テキスト (4.5)"
 
-#: src/units/css_tools.rs:138
+#: src/units/css_tools.rs:140
 msgid "AA, large text (3)"
 msgstr "AA、大きいテキスト (3)"
 
-#: src/units/css_tools.rs:139
+#: src/units/css_tools.rs:141
 msgid "AAA, normal text (7)"
 msgstr "AAA、通常テキスト (7)"
 
-#: src/units/css_tools.rs:140
+#: src/units/css_tools.rs:142
 msgid "AAA, large text (4.5)"
 msgstr "AAA、大きいテキスト (4.5)"
 
@@ -2355,161 +2398,161 @@ msgstr "GIF 画像"
 msgid "PDF document"
 msgstr "PDF 文書"
 
-#: src/units/hex_viewer.rs:102
+#: src/units/hex_viewer.rs:104
 msgid "ZIP archive (also docx, xlsx, jar, apk)"
 msgstr "ZIP アーカイブ (docx、xlsx、jar、apk を含む)"
 
-#: src/units/hex_viewer.rs:103
+#: src/units/hex_viewer.rs:106
 msgid "gzip data"
 msgstr "gzip データ"
 
-#: src/units/hex_viewer.rs:104
+#: src/units/hex_viewer.rs:107
 msgid "ELF executable"
 msgstr "ELF 実行ファイル"
 
-#: src/units/hex_viewer.rs:105
+#: src/units/hex_viewer.rs:108
 msgid "DOS/Windows executable"
 msgstr "DOS/Windows 実行ファイル"
 
-#: src/units/hex_viewer.rs:106
+#: src/units/hex_viewer.rs:109
 msgid "BMP image"
 msgstr "BMP 画像"
 
-#: src/units/hex_viewer.rs:107
+#: src/units/hex_viewer.rs:110
 msgid "RIFF container (WAV, WebP, AVI)"
 msgstr "RIFF コンテナー (WAV、WebP、AVI)"
 
-#: src/units/hex_viewer.rs:108
+#: src/units/hex_viewer.rs:111
 msgid "Ogg media"
 msgstr "Ogg メディア"
 
-#: src/units/hex_viewer.rs:109
+#: src/units/hex_viewer.rs:112
 msgid "MP3 audio (ID3 tag)"
 msgstr "MP3 音声 (ID3 タグ)"
 
-#: src/units/hex_viewer.rs:110
+#: src/units/hex_viewer.rs:113
 msgid "FLAC audio"
 msgstr "FLAC 音声"
 
-#: src/units/hex_viewer.rs:111
+#: src/units/hex_viewer.rs:114
 msgid "xz data"
 msgstr "xz データ"
 
-#: src/units/hex_viewer.rs:112
+#: src/units/hex_viewer.rs:115
 msgid "bzip2 data"
 msgstr "bzip2 データ"
 
-#: src/units/hex_viewer.rs:113
+#: src/units/hex_viewer.rs:116
 msgid "7-Zip archive"
 msgstr "7-Zip アーカイブ"
 
-#: src/units/hex_viewer.rs:114
+#: src/units/hex_viewer.rs:117
 msgid "Zstandard data"
 msgstr "Zstandard データ"
 
-#: src/units/hex_viewer.rs:115
+#: src/units/hex_viewer.rs:118
 msgid "SQLite database"
 msgstr "SQLite データベース"
 
-#: src/units/hex_viewer.rs:116
+#: src/units/hex_viewer.rs:119
 msgid "PEM text"
 msgstr "PEM テキスト"
 
-#: src/units/hex_viewer.rs:117
+#: src/units/hex_viewer.rs:120
 msgid "RTF document"
 msgstr "RTF 文書"
 
-#: src/units/hex_viewer.rs:118
+#: src/units/hex_viewer.rs:123
 msgid "Java class / Mach-O universal binary"
 msgstr "Java クラス / Mach-O ユニバーサルバイナリ"
 
-#: src/units/hex_viewer.rs:129
+#: src/units/hex_viewer.rs:135
 #, rust-format
 msgid "{} bytes ({})"
 msgstr "{} バイト ({})"
 
-#: src/units/hex_viewer.rs:132
+#: src/units/hex_viewer.rs:138
 msgid "Type"
 msgstr "種類"
 
-#: src/units/hex_viewer.rs:135
+#: src/units/hex_viewer.rs:141
 msgid "valid UTF-8"
 msgstr "有効な UTF-8"
 
-#: src/units/hex_viewer.rs:136
+#: src/units/hex_viewer.rs:142
 #, rust-format
 msgid "invalid at offset {}"
 msgstr "オフセット {} で無効"
 
-#: src/units/hex_viewer.rs:140
+#: src/units/hex_viewer.rs:146
 msgid "UTF-8 byte order mark"
 msgstr "UTF-8 バイトオーダーマーク"
 
-#: src/units/hex_viewer.rs:142
+#: src/units/hex_viewer.rs:148
 msgid "UTF-16 byte order mark"
 msgstr "UTF-16 バイトオーダーマーク"
 
-#: src/units/hex_viewer.rs:148
+#: src/units/hex_viewer.rs:154
 msgid "Line endings"
 msgstr "改行コード"
 
-#: src/units/hex_viewer.rs:154
+#: src/units/hex_viewer.rs:160
 msgid "mixed"
 msgstr "混在"
 
-#: src/units/id_tools.rs:53
+#: src/units/id_tools.rs:54
 msgid "The first character must be 0-7 (the value exceeds 128 bits)"
 msgstr "最初の文字は 0-7 にしてください (値が 128 ビットを超えます)"
 
-#: src/units/id_tools.rs:68 src/units/id_tools.rs:153
+#: src/units/id_tools.rs:70 src/units/id_tools.rs:152
 msgid "out of range"
 msgstr "範囲外"
 
-#: src/units/id_tools.rs:73 src/units/id_tools.rs:156
+#: src/units/id_tools.rs:75 src/units/id_tools.rs:155
 msgid "Unix (ms)"
 msgstr "Unix (ミリ秒)"
 
-#: src/units/id_tools.rs:75
+#: src/units/id_tools.rs:76
 msgid "Randomness"
 msgstr "ランダム部"
 
-#: src/units/id_tools.rs:78
+#: src/units/id_tools.rs:77
 msgid "As UUID"
 msgstr "UUID として"
 
-#: src/units/id_tools.rs:93
+#: src/units/id_tools.rs:92
 msgid "The alphabet needs between 2 and 255 characters"
 msgstr "アルファベットは 2 から 255 文字にしてください"
 
-#: src/units/id_tools.rs:99
+#: src/units/id_tools.rs:98
 msgid "The alphabet must not repeat characters"
 msgstr "アルファベットに重複した文字を含めないでください"
 
-#: src/units/id_tools.rs:113
+#: src/units/id_tools.rs:112
 msgid "The length must be between 1 and 1024"
 msgstr "長さは 1 から 1024 の間で指定してください"
 
-#: src/units/id_tools.rs:141
+#: src/units/id_tools.rs:140
 msgid "The custom epoch must be a Unix timestamp in milliseconds"
 msgstr "カスタムエポックはミリ秒単位の Unix タイムスタンプで指定してください"
 
-#: src/units/id_tools.rs:158
+#: src/units/id_tools.rs:156
 msgid "Worker (5 bit)"
 msgstr "ワーカー (5 ビット)"
 
-#: src/units/id_tools.rs:162
+#: src/units/id_tools.rs:157
 msgid "Process (5 bit)"
 msgstr "プロセス (5 ビット)"
 
-#: src/units/id_tools.rs:166
+#: src/units/id_tools.rs:158
 msgid "Machine (10 bit)"
 msgstr "マシン (10 ビット)"
 
-#: src/units/id_tools.rs:169
+#: src/units/id_tools.rs:159
 msgid "Sequence"
 msgstr "シーケンス"
 
-#: src/units/id_tools.rs:177
+#: src/units/id_tools.rs:167
 msgid "The time is outside the 41-bit range of this epoch"
 msgstr "時刻がこのエポックの 41 ビット範囲外です"
 
@@ -2560,41 +2603,41 @@ msgstr "単語数は 1 から 32 の間で指定してください"
 msgid "Expected {} hex digit(s) in the escape sequence"
 msgstr "エスケープシーケンスに 16 進数字が {} 桁必要です"
 
-#: src/units/string_escape.rs:170 src/units/string_escape.rs:256
-#: src/units/string_escape.rs:298
+#: src/units/string_escape.rs:172 src/units/string_escape.rs:259
+#: src/units/string_escape.rs:304
 msgid "The text ends with a lone backslash"
 msgstr "テキストが単独のバックスラッシュで終わっています"
 
-#: src/units/string_escape.rs:201
+#: src/units/string_escape.rs:203
 msgid "Expected } to close \\u{...}"
 msgstr "\\u{...} を閉じる } が必要です"
 
-#: src/units/string_escape.rs:226
+#: src/units/string_escape.rs:228
 #, rust-format
 msgid "Unknown escape sequence \\{}"
 msgstr "不明なエスケープシーケンス \\{}"
 
-#: src/units/string_escape.rs:232
+#: src/units/string_escape.rs:234
 msgid "Invalid surrogate pair"
 msgstr "無効なサロゲートペア"
 
-#: src/units/string_escape.rs:239
+#: src/units/string_escape.rs:241
 msgid "Unexpected low surrogate"
 msgstr "予期しない下位サロゲート"
 
-#: src/units/string_escape.rs:241
+#: src/units/string_escape.rs:243
 msgid "Not a valid Unicode scalar value"
 msgstr "有効な Unicode スカラー値ではありません"
 
-#: src/units/string_escape.rs:246
+#: src/units/string_escape.rs:247
 msgid "The text ends after a high surrogate"
 msgstr "テキストが上位サロゲートの後で終わっています"
 
-#: src/units/string_escape.rs:280
+#: src/units/string_escape.rs:283
 msgid "Unterminated single quote"
 msgstr "閉じられていない単一引用符"
 
-#: src/units/string_escape.rs:292 src/units/string_escape.rs:295
+#: src/units/string_escape.rs:295 src/units/string_escape.rs:298
 msgid "Unterminated double quote"
 msgstr "閉じられていない二重引用符"
 
@@ -2737,25 +2780,25 @@ msgstr "{}後"
 msgid "Not a Unix timestamp or a recognised date"
 msgstr "Unix タイムスタンプでも認識できる日付でもありません"
 
-#: src/units/timestamp.rs:175
+#: src/units/timestamp.rs:174
 msgid "Unix (seconds)"
 msgstr "Unix (秒)"
 
-#: src/units/timestamp.rs:179
+#: src/units/timestamp.rs:176
 msgid "Unix (milliseconds)"
 msgstr "Unix (ミリ秒)"
 
-#: src/units/timestamp.rs:183
+#: src/units/timestamp.rs:180
 #, rust-format
 msgid "{} (ISO 8601)"
 msgstr "{} (ISO 8601)"
 
-#: src/units/timestamp.rs:184
+#: src/units/timestamp.rs:181
 #, rust-format
 msgid "{} (RFC 2822)"
 msgstr "{} (RFC 2822)"
 
-#: src/units/timestamp.rs:185
+#: src/units/timestamp.rs:182
 msgid "Relative"
 msgstr "相対"
 
