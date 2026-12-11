@@ -15,29 +15,45 @@ pub fn dump(bytes: &[u8], start: usize, length: usize) -> String {
 
     for row_start in (start..end).step_by(BYTES_PER_ROW) {
         let row = &bytes[row_start..(row_start + BYTES_PER_ROW).min(end)];
-        let _ = write!(out, "{row_start:08x}  ");
-        for index in 0..BYTES_PER_ROW {
-            match row.get(index) {
-                Some(byte) => {
-                    let _ = write!(out, "{byte:02x} ");
-                }
-                None => out.push_str("   "),
+        let _ = writeln!(
+            out,
+            "{row_start:08x}  {} |{}|",
+            row_hex(row),
+            row_ascii(row)
+        );
+    }
+    out
+}
+
+/// One row's bytes as `48 65 6c …`, with an extra gap after the eighth and padded to a full row,
+/// so the columns after it line up in a monospace font.
+pub fn row_hex(row: &[u8]) -> String {
+    let mut out = String::with_capacity(BYTES_PER_ROW * 3 + 1);
+    for index in 0..BYTES_PER_ROW {
+        match row.get(index) {
+            Some(byte) => {
+                let _ = write!(out, "{byte:02x} ");
             }
-            if index == 7 {
-                out.push(' ');
-            }
+            None => out.push_str("   "),
         }
-        out.push_str(" |");
-        out.extend(row.iter().map(|&b| {
+        if index == 7 {
+            out.push(' ');
+        }
+    }
+    out
+}
+
+/// One row's bytes as text: printable ASCII as itself, everything else as `.`.
+pub fn row_ascii(row: &[u8]) -> String {
+    row.iter()
+        .map(|&b| {
             if (0x20..0x7f).contains(&b) {
                 b as char
             } else {
                 '.'
             }
-        }));
-        out.push_str("|\n");
-    }
-    out
+        })
+        .collect()
 }
 
 /// Parse `de ad be ef`, `0xDE,0xAD` or `deadbeef` into bytes.
@@ -108,24 +124,15 @@ pub fn detect_type(bytes: &[u8]) -> Option<&'static str> {
 }
 
 /// Size, type and encoding facts as label / value pairs.
-pub fn facts(bytes: &[u8], source: &str, truncated: bool) -> Vec<(String, String)> {
+pub fn facts(bytes: &[u8], source: &str) -> Vec<(String, String)> {
     let mut rows = vec![("Source".to_string(), source.to_string())];
-    let size = if truncated {
-        format!(
-            "{} bytes loaded (file is larger, only the beginning is shown)",
-            bytes.len()
-        )
-    } else {
-        format!("{} bytes (0x{:x})", bytes.len(), bytes.len())
-    };
+    let size = format!("{} bytes (0x{:x})", bytes.len(), bytes.len());
     rows.push(("Size".to_string(), size));
     if let Some(kind) = detect_type(bytes) {
         rows.push(("Type".to_string(), kind.to_string()));
     }
     let utf8 = match std::str::from_utf8(bytes) {
         Ok(_) => "valid UTF-8".to_string(),
-        // A cut-off multi-byte character at the end of a truncated file is not an error.
-        Err(e) if truncated && e.error_len().is_none() => "valid UTF-8".to_string(),
         Err(e) => format!("invalid at offset {}", e.valid_up_to()),
     };
     rows.push(("Encoding".to_string(), utf8));
@@ -177,6 +184,13 @@ mod tests {
     }
 
     #[test]
+    fn row_columns_line_up() {
+        assert_eq!(row_hex(b"Hi"), format!("48 69 {}", " ".repeat(14 * 3 + 1)));
+        assert_eq!(row_hex(&[0; 16]).len(), row_hex(b"").len());
+        assert_eq!(row_ascii(b"a\x00~\x7f"), "a.~.");
+    }
+
+    #[test]
     fn parsing_hex_and_offsets() {
         assert_eq!(parse_hex("de ad BE:ef").unwrap(), [0xde, 0xad, 0xbe, 0xef]);
         assert_eq!(parse_hex("0xDE,0xAD").unwrap(), [0xde, 0xad]);
@@ -201,7 +215,7 @@ mod tests {
         assert_eq!(detect_type(b"\x89PNG\r\n\x1a\nrest"), Some("PNG image"));
         assert_eq!(detect_type(b"plain text"), None);
 
-        let rows = facts(b"\xef\xbb\xbfa\r\nb\r\n", "test", false);
+        let rows = facts(b"\xef\xbb\xbfa\r\nb\r\n", "test");
         let get = |label: &str| {
             rows.iter()
                 .find(|(l, _)| l == label)
@@ -212,16 +226,11 @@ mod tests {
         assert_eq!(get("Line endings").unwrap(), "CRLF (Windows)");
         assert_eq!(get("Size").unwrap(), "9 bytes (0x9)");
 
-        let broken = facts(b"ab\xffcd", "test", false);
+        let broken = facts(b"ab\xffcd", "test");
         assert!(
             broken
                 .iter()
                 .any(|(l, v)| l == "Encoding" && v == "invalid at offset 2")
-        );
-        let cut = facts(b"ab\xc3", "test", true);
-        assert!(
-            cut.iter()
-                .any(|(l, v)| l == "Encoding" && v == "valid UTF-8")
         );
     }
 }

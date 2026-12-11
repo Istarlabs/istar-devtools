@@ -4,14 +4,21 @@ export enum AppPages { Home, Info, Settings, Base64, TextInspector, HashGenerato
 
 export enum DiffLineKind { Equal, Added, Removed, Header }
 
+// old-line / new-line: the line number on each side, padded to one width; empty where the line
+// does not exist on that side.
 export struct DiffLine {
     kind: DiffLineKind,
+    old-line: string,
+    new-line: string,
     content: string,
 }
 
 export struct MdBlock { kind: int, level: int, text: string }
 
 export struct ResultRow { label: string, value: string }
+
+// One 16-byte row of the Hex Viewer; every column is padded to a fixed width, so they line up.
+export struct HexRow { line: string, offset: string, hex: string, ascii: string }
 
 export struct AstNode { depth: int, label: string }
 

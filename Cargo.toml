@@ -51,6 +51,9 @@ jsonschema = { version = "0.46.5", default-features = false }
 quick-xml = "0.40.1"
 uppsala = "0.12"
 css-color-parser2 = "1.0.1"
+# Slow work off the UI thread (src/background.rs), and the Hex Viewer reading files on demand.
+blocking = "1.6.2"
+memmap2 = "0.9.10"
 
 # The Slint backend differs per platform: Wayland only on Linux, winit on Windows.
 [target.'cfg(target_os = "linux")'.dependencies]
