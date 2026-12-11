@@ -1,0 +1,1811 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: istar-devtools VERSION\n"
+"POT-Creation-Date: 2026-12-11 10:41+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ui/app-window.slint:112
+msgid "Get Started"
+msgstr ""
+
+#: ui/app-window.slint:112
+msgid "Start"
+msgstr ""
+
+#: ui/app-window.slint:113
+msgid "Base64"
+msgstr ""
+
+#: ui/app-window.slint:113 ui/app-window.slint:114 ui/app-window.slint:115
+#: ui/app-window.slint:113 ui/app-window.slint:114 ui/app-window.slint:115 ui/app-window.slint:117 ui/app-window.slint:118
+#: ui/app-window.slint:113 ui/app-window.slint:114 ui/app-window.slint:115 ui/app-window.slint:117 ui/app-window.slint:118 ui/app-window.slint:120 ui/app-window.slint:121
+msgid "Text & Encoding"
+msgstr ""
+
+#: ui/app-window.slint:114 ui/pages/url-tools.slint:9
+msgid "URL"
+msgstr ""
+
+#: ui/app-window.slint:115
+msgid "HTML"
+msgstr ""
+
+#: ui/app-window.slint:116 ui/pages/string-escape.slint:8
+#: ui/app-window.slint:116 ui/pages/string-escape.slint:8
+msgid "Escape"
+msgstr ""
+
+#: ui/app-window.slint:117
+msgid "Text Inspector"
+msgstr ""
+
+#: ui/app-window.slint:118
+msgid "Text Diff"
+msgstr ""
+
+#: ui/app-window.slint:119 ui/pages/markdown-preview.slint:90
+msgid "Markdown"
+msgstr ""
+
+#: ui/app-window.slint:120
+msgid "Regex"
+msgstr ""
+
+#: ui/app-window.slint:121
+msgid "Lorem Ipsum"
+msgstr ""
+
+#: ui/app-window.slint:122 ui/pages/format-converter.slint:8
+msgid "Converter"
+msgstr ""
+
+#: ui/app-window.slint:122 ui/app-window.slint:123 ui/app-window.slint:124
+#: ui/app-window.slint:122 ui/app-window.slint:123 ui/app-window.slint:124 ui/app-window.slint:126 ui/app-window.slint:127
+#: ui/app-window.slint:122 ui/app-window.slint:123 ui/app-window.slint:124 ui/app-window.slint:126 ui/app-window.slint:127
+msgid "Data & Formats"
+msgstr ""
+
+#: ui/app-window.slint:123 ui/pages/formatter.slint:9
+msgid "Formatter"
+msgstr ""
+
+#: ui/app-window.slint:124 ui/pages/path-query.slint:9
+msgid "Path Query"
+msgstr ""
+
+#: ui/app-window.slint:125 ui/pages/schema-validator.slint:9
+msgid "Schema Validator"
+msgstr ""
+
+#: ui/app-window.slint:126 ui/pages/sql-formatter.slint:8
+msgid "SQL"
+msgstr ""
+
+#: ui/app-window.slint:127 ui/pages/hex-viewer.slint:9
+msgid "Hex Viewer"
+msgstr ""
+
+#: ui/app-window.slint:128 ui/pages/compression.slint:8
+#: ui/app-window.slint:128 ui/pages/compression.slint:8
+msgid "Compress"
+msgstr ""
+
+#: ui/app-window.slint:129 ui/pages/hash-generator.slint:9
+msgid "Hash Generator"
+msgstr ""
+
+#: ui/app-window.slint:129 ui/app-window.slint:130 ui/app-window.slint:131
+#: ui/app-window.slint:129 ui/app-window.slint:130 ui/app-window.slint:131
+msgid "Security"
+msgstr ""
+
+#: ui/app-window.slint:130 ui/pages/security.slint:35
+msgid "HMAC & Passwords"
+msgstr ""
+
+#: ui/app-window.slint:131
+msgid "JWT"
+msgstr ""
+
+#: ui/app-window.slint:132 ui/pages/certificate.slint:9
+msgid "Certificate"
+msgstr ""
+
+#: ui/app-window.slint:133
+msgid "UUID"
+msgstr ""
+
+#: ui/app-window.slint:133 ui/app-window.slint:134 ui/app-window.slint:135
+msgid "Generators"
+msgstr ""
+
+#: ui/app-window.slint:134 ui/pages/id-tools.slint:34
+msgid "ULID / NanoID"
+msgstr ""
+
+#: ui/app-window.slint:135
+msgid "Random"
+msgstr ""
+
+#: ui/app-window.slint:136 ui/pages/timestamp.slint:8
+msgid "Timestamp"
+msgstr ""
+
+#: ui/app-window.slint:136 ui/app-window.slint:137 ui/app-window.slint:138
+msgid "Time & Scheduling"
+msgstr ""
+
+#: ui/app-window.slint:137
+msgid "CRON"
+msgstr ""
+
+#: ui/app-window.slint:138 ui/pages/systemd.slint:58
+msgid "Systemd"
+msgstr ""
+
+#: ui/app-window.slint:139 ui/pages/calculator.slint:58
+msgid "Calculator"
+msgstr ""
+
+#: ui/app-window.slint:139 ui/app-window.slint:140 ui/app-window.slint:141
+#: ui/app-window.slint:139 ui/app-window.slint:140 ui/app-window.slint:141
+msgid "Numbers & Units"
+msgstr ""
+
+#: ui/app-window.slint:140
+msgid "Vector Calc"
+msgstr ""
+
+#: ui/app-window.slint:141
+msgid "Number Base"
+msgstr ""
+
+#: ui/app-window.slint:142 ui/pages/unit-converter.slint:8
+msgid "Unit Converter"
+msgstr ""
+
+#: ui/app-window.slint:143
+msgid "Color & Image"
+msgstr ""
+
+#: ui/app-window.slint:143 ui/app-window.slint:144 ui/app-window.slint:145
+msgid "Color & Media"
+msgstr ""
+
+#: ui/app-window.slint:144 ui/pages/css-tools.slint:34
+msgid "CSS"
+msgstr ""
+
+#: ui/app-window.slint:145
+msgid "QR Code"
+msgstr ""
+
+#: ui/app-window.slint:146
+msgid "System Info"
+msgstr ""
+
+#: ui/app-window.slint:146 ui/app-window.slint:147 ui/app-window.slint:148
+msgid "System & Network"
+msgstr ""
+
+#: ui/app-window.slint:147
+msgid "Chmod-Notation"
+msgstr ""
+
+#: ui/app-window.slint:148 ui/pages/cidr.slint:33
+msgid "CIDR"
+msgstr ""
+
+#: ui/app-window.slint:149
+msgid "Info"
+msgstr ""
+
+#: ui/app-window.slint:149 ui/app-window.slint:150
+msgid "App"
+msgstr ""
+
+#: ui/app-window.slint:150 ui/pages/settings.slint:7
+msgid "Settings"
+msgstr ""
+
+#: ui/app-window.slint:169
+msgid "Search tools"
+msgstr ""
+
+#: ui/components/advanced-text-edit.slint:65
+msgid "Cut"
+msgstr ""
+
+#: ui/components/advanced-text-edit.slint:70
+#: ui/components/advanced-text-edit.slint:70
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222
+#: ui/components/advanced-text-edit.slint:70 ui/components/result-list.slint:45 ui/pages/compression.slint:73 ui/pages/format-converter.slint:55 ui/pages/hex-viewer.slint:114 ui/pages/lorem-ipsum.slint:63 ui/pages/regex-tester.slint:141 ui/pages/string-escape.slint:57 ui/pages/systemd.slint:555 ui/pages/unit-converter.slint:222 ui/pages/vector-calculator.slint:280
+msgid "Copy"
+msgstr ""
+
+#: ui/components/advanced-text-edit.slint:75
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24 ui/pages/format-converter.slint:48
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24 ui/pages/format-converter.slint:48 ui/pages/jwt.slint:66
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24 ui/pages/format-converter.slint:48 ui/pages/jwt.slint:66 ui/pages/sql-formatter.slint:32
+#: ui/components/advanced-text-edit.slint:75 ui/pages/certificate.slint:24 ui/pages/format-converter.slint:48 ui/pages/jwt.slint:66 ui/pages/sql-formatter.slint:32 ui/pages/url-tools.slint:26
+msgid "Paste"
+msgstr ""
+
+#: ui/components/advanced-text-edit.slint:80
+msgid "Select All"
+msgstr ""
+
+#: ui/components/input-output-panel.slint:36
+msgid "Open File"
+msgstr ""
+
+#: ui/components/input-output-panel.slint:46 ui/pages/text-differ.slint:108
+msgid "Clear"
+msgstr ""
+
+#: ui/components/labeled-field.slint:32 ui/pages/unit-converter.slint:64
+#: ui/components/labeled-field.slint:32 ui/pages/unit-converter.slint:64
+msgid "Enter value..."
+msgstr ""
+
+#: ui/components/labeled-field.slint:40
+msgid "Edit"
+msgstr ""
+
+#: ui/components/labeled-field.slint:50
+msgid "Delete"
+msgstr ""
+
+#: ui/pages/base64.slint:9
+msgid "Base64 Encoder & Decoder"
+msgstr ""
+
+#: ui/pages/base64.slint:10
+msgid "Encode and decode strings using the Base64 format"
+msgstr ""
+
+#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+msgid "Encoding"
+msgstr ""
+
+#: ui/pages/base64.slint:19 ui/pages/html-encode-decode.slint:17
+msgid "Decoding"
+msgstr ""
+
+#: ui/pages/base64.slint:34
+msgid "URL Safe"
+msgstr ""
+
+#: ui/pages/calculator.slint:59
+msgid "Scientific calculator with expression AST visualization"
+msgstr ""
+
+#: ui/pages/calculator.slint:210
+msgid "Expression Tree"
+msgstr ""
+
+#: ui/pages/calculator.slint:222
+msgid "Evaluate an expression to see the AST"
+msgstr ""
+
+#: ui/pages/certificate.slint:10
+msgid "Decode PEM blocks and X.509 certificates"
+msgstr ""
+
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:16
+#: ui/pages/certificate.slint:17 ui/pages/hex-viewer.slint:16
+msgid "Open file"
+msgstr ""
+
+#: ui/pages/certificate.slint:62 ui/pages/hex-viewer.slint:137
+msgid "Details"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:8
+msgid "chmod Notation"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:9
+msgid "Calculate numeric and symbolic notation values for chmod"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:16
+msgid "Permission"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:31
+msgid "Set UID"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:37
+msgid "Set GID"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:43
+msgid "Sticky"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:51
+msgid "Special"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:90
+msgid "Owner"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:96
+msgid "Group"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:102
+msgid "Other"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:110
+msgid "Read"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:139
+msgid "Write"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:168
+msgid "Execute"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:206
+msgid "Numeric:"
+msgstr ""
+
+#: ui/pages/chmod-notation.slint:221
+msgid "Symbolic:"
+msgstr ""
+
+#: ui/pages/cidr.slint:34
+msgid "IPv4 and IPv6 subnet calculator"
+msgstr ""
+
+#: ui/pages/cidr.slint:40
+msgid "Network (address/prefix or address netmask)"
+msgstr ""
+
+#: ui/pages/cidr.slint:48
+msgid "Contains address?"
+msgstr ""
+
+#: ui/pages/cidr.slint:56
+msgid "Split into prefix"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:41
+msgid "Color & Image Converter"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:42
+msgid "Convert color spaces and image formats"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:50
+msgid "Color"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:58 ui/pages/systemd.slint:152
+msgid "Image"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:76 ui/pages/format-converter.slint:72
+#: ui/pages/color-image-converter.slint:76 ui/pages/format-converter.slint:72 ui/pages/qr-code.slint:15
+#: ui/pages/color-image-converter.slint:76 ui/pages/format-converter.slint:72 ui/pages/qr-code.slint:15 ui/pages/string-escape.slint:81
+#: ui/pages/color-image-converter.slint:76 ui/pages/format-converter.slint:72 ui/pages/qr-code.slint:15 ui/pages/string-escape.slint:81
+msgid "Input"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:83
+msgid "#1a2b3c, rgb(26,43,60), hsl(…) or a CSS name"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:91 ui/pages/cron.slint:28
+msgid "Parse"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:159
+msgid "Open Image"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:177
+msgid "Output format"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:192
+msgid "JPEG quality"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:219
+msgid "Resize"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:229
+msgid "Width"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:240
+msgid "Height"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:251
+msgid "Keep ratio"
+msgstr ""
+
+#: ui/pages/color-image-converter.slint:260
+msgid "Convert & Save"
+msgstr ""
+
+#: ui/pages/compression.slint:9
+msgid "Compress text with gzip, zlib or deflate, and decompress it"
+msgstr ""
+
+#: ui/pages/compression.slint:24
+msgid "Decompress"
+msgstr ""
+
+#: ui/pages/compression.slint:48
+msgid "Fast"
+msgstr ""
+
+#: ui/pages/compression.slint:48
+msgid "Default"
+msgstr ""
+
+#: ui/pages/compression.slint:48
+msgid "Best"
+msgstr ""
+
+#: ui/pages/compression.slint:82
+msgid ""
+"Paste Base64 or hex; the format (gzip, zlib, raw deflate) is detected "
+"automatically."
+msgstr ""
+
+#: ui/pages/compression.slint:96
+msgid "Compressed (Base64 / hex)"
+msgstr ""
+
+#: ui/pages/compression.slint:96 ui/pages/random-generator.slint:52
+msgid "Text"
+msgstr ""
+
+#: ui/pages/compression.slint:117 ui/pages/format-converter.slint:93
+#: ui/pages/compression.slint:117 ui/pages/format-converter.slint:93 ui/pages/sql-formatter.slint:84
+#: ui/pages/compression.slint:117 ui/pages/format-converter.slint:93 ui/pages/sql-formatter.slint:84 ui/pages/url-tools.slint:63
+msgid "Output"
+msgstr ""
+
+#: ui/pages/cron.slint:8
+msgid "CRON Parser / Generator"
+msgstr ""
+
+#: ui/pages/cron.slint:9
+msgid "Parse expressions and preview upcoming execution times"
+msgstr ""
+
+#: ui/pages/cron.slint:16
+msgid "Expression"
+msgstr ""
+
+#: ui/pages/cron.slint:55
+msgid "Builder"
+msgstr ""
+
+#: ui/pages/cron.slint:65
+msgid "Minute"
+msgstr ""
+
+#: ui/pages/cron.slint:77
+msgid "Hour"
+msgstr ""
+
+#: ui/pages/cron.slint:89
+msgid "Day"
+msgstr ""
+
+#: ui/pages/cron.slint:106
+msgid "Month"
+msgstr ""
+
+#: ui/pages/cron.slint:118
+msgid "Weekday"
+msgstr ""
+
+#: ui/pages/cron.slint:130
+msgid "Generate Expression"
+msgstr ""
+
+#: ui/pages/cron.slint:144 ui/pages/info.slint:106 ui/pages/systemd.slint:144
+#: ui/pages/cron.slint:144 ui/pages/info.slint:106 ui/pages/systemd.slint:144
+msgid "Description"
+msgstr ""
+
+#: ui/pages/cron.slint:161
+msgid "Next 10 Executions (UTC)"
+msgstr ""
+
+#: ui/pages/css-tools.slint:35
+msgid "Convert CSS units and check colour contrast"
+msgstr ""
+
+#: ui/pages/css-tools.slint:42
+msgid "Units"
+msgstr ""
+
+#: ui/pages/css-tools.slint:50
+msgid "Contrast"
+msgstr ""
+
+#: ui/pages/css-tools.slint:64
+msgid "Value"
+msgstr ""
+
+#: ui/pages/css-tools.slint:73 ui/pages/lorem-ipsum.slint:17
+#: ui/pages/css-tools.slint:73 ui/pages/lorem-ipsum.slint:17
+msgid "Unit"
+msgstr ""
+
+#: ui/pages/css-tools.slint:86
+msgid "Root font size (px)"
+msgstr ""
+
+#: ui/pages/css-tools.slint:94
+msgid "Parent font size (px)"
+msgstr ""
+
+#: ui/pages/css-tools.slint:102
+msgid "Viewport width (px)"
+msgstr ""
+
+#: ui/pages/css-tools.slint:110
+msgid "Viewport height (px)"
+msgstr ""
+
+#: ui/pages/css-tools.slint:124
+msgid "Foreground"
+msgstr ""
+
+#: ui/pages/css-tools.slint:140
+msgid "Background"
+msgstr ""
+
+#: ui/pages/css-tools.slint:158
+msgid "The quick brown fox jumps over the lazy dog"
+msgstr ""
+
+#: ui/pages/format-converter.slint:9
+msgid "Convert between JSON, YAML, TOML, CSV and XML"
+msgstr ""
+
+#: ui/pages/format-converter.slint:38
+msgid "Comma"
+msgstr ""
+
+#: ui/pages/format-converter.slint:38
+msgid "Semicolon"
+msgstr ""
+
+#: ui/pages/format-converter.slint:38 ui/pages/formatter.slint:132
+#: ui/pages/format-converter.slint:38 ui/pages/formatter.slint:132
+msgid "Tab"
+msgstr ""
+
+#: ui/pages/formatter.slint:10
+msgid "Format and minify JSON, XML and YAML"
+msgstr ""
+
+#: ui/pages/formatter.slint:94 ui/pages/sql-formatter.slint:92
+msgid "Use as input"
+msgstr ""
+
+#: ui/pages/formatter.slint:125
+msgid "Indent"
+msgstr ""
+
+#: ui/pages/formatter.slint:132 ui/pages/sql-formatter.slint:20
+msgid "2 spaces"
+msgstr ""
+
+#: ui/pages/formatter.slint:132 ui/pages/sql-formatter.slint:20
+msgid "4 spaces"
+msgstr ""
+
+#: ui/pages/formatter.slint:137 ui/pages/sql-formatter.slint:39
+msgid "Minify"
+msgstr ""
+
+#: ui/pages/formatter.slint:145 ui/pages/sql-formatter.slint:46
+msgid "Format"
+msgstr ""
+
+#: ui/pages/hash-generator.slint:10
+msgid "Calculate and verify hashes for MD5, SHA1, SHA256, SHA512 and more"
+msgstr ""
+
+#: ui/pages/hash-generator.slint:17 ui/pages/jwt.slint:156
+#: ui/pages/hash-generator.slint:17 ui/pages/jwt.slint:156
+msgid "Algorithm"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:10
+msgid "Inspect the bytes of a file or of pasted text"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:23
+msgid "Paste text"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:29
+msgid "Paste hex"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:39
+msgid "Offset (0x… or decimal)"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:46
+msgid "Go"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:55
+msgid "Search text"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:66
+msgid "Find"
+msgstr ""
+
+#: ui/pages/hex-viewer.slint:155 ui/pages/path-query.slint:71
+msgid "Matches"
+msgstr ""
+
+#: ui/pages/html-encode-decode.slint:9
+msgid "HTML Encode & Decode"
+msgstr ""
+
+#: ui/pages/html-encode-decode.slint:10
+msgid "Encode and decode HTML entities"
+msgstr ""
+
+#: ui/pages/id-tools.slint:35
+msgid "Generate and decode ULIDs, NanoIDs and Snowflake IDs"
+msgstr ""
+
+#: ui/pages/id-tools.slint:77 ui/pages/id-tools.slint:108
+#: ui/pages/id-tools.slint:77 ui/pages/id-tools.slint:108 ui/pages/random-generator.slint:80
+#: ui/pages/id-tools.slint:77 ui/pages/id-tools.slint:108 ui/pages/random-generator.slint:80 ui/pages/security.slint:129
+#: ui/pages/id-tools.slint:77 ui/pages/id-tools.slint:108 ui/pages/random-generator.slint:80 ui/pages/security.slint:129 ui/pages/uuid-generator.slint:37
+msgid "Count"
+msgstr ""
+
+#: ui/pages/id-tools.slint:82 ui/pages/id-tools.slint:130
+#: ui/pages/id-tools.slint:82 ui/pages/id-tools.slint:130 ui/pages/qr-code.slint:36
+#: ui/pages/id-tools.slint:82 ui/pages/id-tools.slint:130 ui/pages/qr-code.slint:36 ui/pages/security.slint:144
+#: ui/pages/id-tools.slint:82 ui/pages/id-tools.slint:130 ui/pages/qr-code.slint:36 ui/pages/security.slint:144 ui/pages/uuid-generator.slint:47
+msgid "Generate"
+msgstr ""
+
+#: ui/pages/id-tools.slint:89
+msgid "Decode a ULID"
+msgstr ""
+
+#: ui/pages/id-tools.slint:103 ui/pages/random-generator.slint:74
+#: ui/pages/id-tools.slint:103 ui/pages/random-generator.slint:74 ui/pages/unit-converter.slint:22
+msgid "Length"
+msgstr ""
+
+#: ui/pages/id-tools.slint:115
+msgid "Alphabet"
+msgstr ""
+
+#: ui/pages/id-tools.slint:120
+msgid "URL-safe (A-Za-z0-9_-)"
+msgstr ""
+
+#: ui/pages/id-tools.slint:120
+msgid "Alphanumeric"
+msgstr ""
+
+#: ui/pages/id-tools.slint:120 ui/pages/security.slint:134
+msgid "Lowercase"
+msgstr ""
+
+#: ui/pages/id-tools.slint:120 ui/pages/security.slint:139
+msgid "Digits"
+msgstr ""
+
+#: ui/pages/id-tools.slint:120 ui/pages/systemd.slint:384
+#: ui/pages/id-tools.slint:120 ui/pages/systemd.slint:384
+msgid "Custom"
+msgstr ""
+
+#: ui/pages/id-tools.slint:125
+msgid "Custom alphabet"
+msgstr ""
+
+#: ui/pages/id-tools.slint:142
+msgid "Snowflake ID"
+msgstr ""
+
+#: ui/pages/id-tools.slint:153
+msgid "Epoch"
+msgstr ""
+
+#: ui/pages/id-tools.slint:158
+msgid "Custom (ms)"
+msgstr ""
+
+#: ui/pages/id-tools.slint:166
+msgid "Epoch in ms"
+msgstr ""
+
+#: ui/pages/id-tools.slint:173
+msgid "ID for time (UTC, empty = now)"
+msgstr ""
+
+#: ui/pages/id-tools.slint:179
+msgid "Create"
+msgstr ""
+
+#: ui/pages/info.slint:9
+msgid "About"
+msgstr ""
+
+#: ui/pages/info.slint:10
+msgid "Developer toolbox built with Rust and Slint"
+msgstr ""
+
+#: ui/pages/info.slint:54
+msgid ""
+"This program is free software; you can redistribute it and/or modify it "
+"under the terms of the GNU General Public License, version 2 only, as "
+"published by the Free Software Foundation. It is distributed in the hope "
+"that it will be useful, but WITHOUT ANY WARRANTY; without even the implied "
+"warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+msgstr ""
+
+#: ui/pages/info.slint:63
+msgid "View license"
+msgstr ""
+
+#: ui/pages/info.slint:74
+msgid "Third-Party Dependencies"
+msgstr ""
+
+#: ui/pages/info.slint:85
+msgid "Package"
+msgstr ""
+
+#: ui/pages/info.slint:92 ui/pages/uuid-generator.slint:17
+msgid "Version"
+msgstr ""
+
+#: ui/pages/info.slint:99
+msgid "License"
+msgstr ""
+
+#: ui/pages/jwt.slint:9
+msgid "JWT Encoder / Decoder"
+msgstr ""
+
+#: ui/pages/jwt.slint:10
+msgid "Decode, encode and verify JSON Web Tokens"
+msgstr ""
+
+#: ui/pages/jwt.slint:20 ui/pages/jwt.slint:73 ui/pages/url-tools.slint:16
+msgid "Decode"
+msgstr ""
+
+#: ui/pages/jwt.slint:28 ui/pages/jwt.slint:277
+msgid "Encode"
+msgstr ""
+
+#: ui/pages/jwt.slint:47
+msgid "Token"
+msgstr ""
+
+#: ui/pages/jwt.slint:54
+msgid "Paste a JWT (header.payload.signature)…"
+msgstr ""
+
+#: ui/pages/jwt.slint:98
+msgid "Header"
+msgstr ""
+
+#: ui/pages/jwt.slint:117
+msgid "Payload"
+msgstr ""
+
+#: ui/pages/jwt.slint:136
+msgid "Signature (hex)"
+msgstr ""
+
+#: ui/pages/jwt.slint:166
+msgid "Secret / Public Key"
+msgstr ""
+
+#: ui/pages/jwt.slint:172
+msgid "HMAC secret or PEM public key"
+msgstr ""
+
+#: ui/pages/jwt.slint:178
+msgid "Verify"
+msgstr ""
+
+#: ui/pages/jwt.slint:186
+msgid "Signature valid"
+msgstr ""
+
+#: ui/pages/jwt.slint:192
+msgid "Invalid signature"
+msgstr ""
+
+#: ui/pages/jwt.slint:219
+msgid "Header JSON"
+msgstr ""
+
+#: ui/pages/jwt.slint:237
+msgid "Payload JSON"
+msgstr ""
+
+#: ui/pages/jwt.slint:265
+msgid "Secret / Private Key"
+msgstr ""
+
+#: ui/pages/jwt.slint:271
+msgid "HMAC secret or PEM private key"
+msgstr ""
+
+#: ui/pages/jwt.slint:299 ui/pages/unit-converter.slint:110
+#: ui/pages/jwt.slint:299 ui/pages/unit-converter.slint:110 ui/pages/vector-calculator.slint:315
+#: ui/pages/jwt.slint:299 ui/pages/unit-converter.slint:110 ui/pages/vector-calculator.slint:315
+msgid "Result"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:9
+msgid "Lorem Ipsum Generator"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:10
+msgid "Generate placeholder text by words, sentences, or paragraphs"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:22 ui/pages/security.slint:157
+msgid "Words"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:22
+msgid "Sentences"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:22
+msgid "Paragraphs"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:37
+msgid "Classic opening"
+msgstr ""
+
+#: ui/pages/lorem-ipsum.slint:55
+msgid "Generated text will appear here..."
+msgstr ""
+
+#: ui/pages/markdown-preview.slint:91
+msgid "Write Markdown and preview it"
+msgstr ""
+
+#: ui/pages/markdown-preview.slint:110
+msgid "Copy HTML"
+msgstr ""
+
+#: ui/pages/markdown-preview.slint:116
+msgid "Open in browser"
+msgstr ""
+
+#: ui/pages/markdown-preview.slint:154
+msgid "Preview (bold and italic are shown in the browser view)"
+msgstr ""
+
+#: ui/pages/number-base.slint:7
+msgid "Number Base Converter"
+msgstr ""
+
+#: ui/pages/number-base.slint:8
+msgid "Converts numbers into different number bases or ASCII/UTF-8 characters"
+msgstr ""
+
+#: ui/pages/number-base.slint:14
+msgid "Decimal"
+msgstr ""
+
+#: ui/pages/number-base.slint:25
+msgid "Binary"
+msgstr ""
+
+#: ui/pages/number-base.slint:36
+msgid "Octal"
+msgstr ""
+
+#: ui/pages/number-base.slint:47
+msgid "Hexadecimal"
+msgstr ""
+
+#: ui/pages/number-base.slint:58
+msgid "ASCII"
+msgstr ""
+
+#: ui/pages/number-base.slint:69
+msgid "UTF-8"
+msgstr ""
+
+#: ui/pages/path-query.slint:10
+msgid "Query JSON/YAML with JSONPath or XML with XPath"
+msgstr ""
+
+#: ui/pages/path-query.slint:34
+msgid "Paste document"
+msgstr ""
+
+#: ui/pages/path-query.slint:50
+msgid "JSON / YAML document"
+msgstr ""
+
+#: ui/pages/path-query.slint:50
+msgid "XML document"
+msgstr ""
+
+#: ui/pages/qr-code.slint:8
+msgid "QR Code Generator"
+msgstr ""
+
+#: ui/pages/qr-code.slint:9
+msgid "Encode text or URLs as a QR code image"
+msgstr ""
+
+#: ui/pages/qr-code.slint:21
+msgid "Enter text or URL…"
+msgstr ""
+
+#: ui/pages/qr-code.slint:26
+msgid "Error Correction"
+msgstr ""
+
+#: ui/pages/qr-code.slint:67
+msgid "QR code will appear here"
+msgstr ""
+
+#: ui/pages/qr-code.slint:81
+msgid "Save PNG"
+msgstr ""
+
+#: ui/pages/qr-code.slint:89
+msgid "Copy Image"
+msgstr ""
+
+#: ui/pages/random-generator.slint:44
+msgid "Random Generator"
+msgstr ""
+
+#: ui/pages/random-generator.slint:45
+msgid "Generate random text strings and numbers"
+msgstr ""
+
+#: ui/pages/random-generator.slint:58
+msgid "Number"
+msgstr ""
+
+#: ui/pages/random-generator.slint:88
+msgid "Character set"
+msgstr ""
+
+#: ui/pages/random-generator.slint:98
+msgid "Uppercase A-Z"
+msgstr ""
+
+#: ui/pages/random-generator.slint:103
+msgid "Lowercase a-z"
+msgstr ""
+
+#: ui/pages/random-generator.slint:108
+msgid "Digits 0-9"
+msgstr ""
+
+#: ui/pages/random-generator.slint:113
+msgid "Special !\"#$%..."
+msgstr ""
+
+#: ui/pages/random-generator.slint:128
+msgid "Integer"
+msgstr ""
+
+#: ui/pages/random-generator.slint:134
+msgid "Float"
+msgstr ""
+
+#: ui/pages/random-generator.slint:150
+msgid "Min"
+msgstr ""
+
+#: ui/pages/random-generator.slint:156
+msgid "Max"
+msgstr ""
+
+#: ui/pages/random-generator.slint:163
+msgid "Decimal places"
+msgstr ""
+
+#: ui/pages/random-generator.slint:197
+msgid "Generated values will appear here..."
+msgstr ""
+
+#: ui/pages/regex-tester.slint:9
+msgid "Regex Tester"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:10
+msgid "Test regular expressions against text with match and replace support"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:16
+msgid "Pattern"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:22
+msgid "Enter regex pattern…"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:27
+msgid "(?i)"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:32
+msgid "(?m)"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:37
+msgid "(?s)"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:42
+msgid "Run"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:62
+msgid "Mode"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:68
+msgid "Match"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:76
+msgid "Replace"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:95
+msgid "Test Input"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:102
+msgid "Paste text to match against…"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:111
+msgid "Replacement"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:117
+msgid "e.g. $1_$2"
+msgstr ""
+
+#: ui/pages/regex-tester.slint:151
+msgid "Results will appear here…"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:10
+msgid "Validate JSON, XML and YAML documents against schemas"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:43
+msgid ""
+"XML is validated against the XSD (XSD 1.1). Without an XSD only well-"
+"formedness is checked. xs:include/xs:import of external files are not "
+"resolved."
+msgstr ""
+
+#: ui/pages/schema-validator.slint:50
+msgid ""
+"YAML is validated against a JSON Schema, which may be written as YAML or "
+"JSON."
+msgstr ""
+
+#: ui/pages/schema-validator.slint:68
+msgid "Document"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:103
+msgid "XSD Schema (optional)"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:103
+msgid "JSON Schema"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:139
+msgid "Pretty-print"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:146
+msgid "Validate"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:162
+msgid "Valid"
+msgstr ""
+
+#: ui/pages/schema-validator.slint:172
+msgid "{} error(s)"
+msgstr ""
+
+#: ui/pages/security.slint:36
+msgid "Compute HMACs, generate passwords and passphrases"
+msgstr ""
+
+#: ui/pages/security.slint:51
+msgid "Password"
+msgstr ""
+
+#: ui/pages/security.slint:59
+msgid "Passphrase"
+msgstr ""
+
+#: ui/pages/security.slint:83
+msgid "Key is hex"
+msgstr ""
+
+#: ui/pages/security.slint:92
+msgid "Key"
+msgstr ""
+
+#: ui/pages/security.slint:105
+msgid "Message"
+msgstr ""
+
+#: ui/pages/security.slint:135
+msgid "Uppercase"
+msgstr ""
+
+#: ui/pages/security.slint:140
+msgid "Symbols"
+msgstr ""
+
+#: ui/pages/security.slint:142
+msgid "Exclude look-alikes (Il1O0o|)"
+msgstr ""
+
+#: ui/pages/security.slint:161
+msgid "Separator"
+msgstr ""
+
+#: ui/pages/security.slint:169
+msgid "Capitalize"
+msgstr ""
+
+#: ui/pages/security.slint:170
+msgid "Add a digit"
+msgstr ""
+
+#: ui/pages/settings.slint:8
+msgid "Customize application settings"
+msgstr ""
+
+#: ui/pages/settings.slint:17
+msgid "Language"
+msgstr ""
+
+#: ui/pages/sql-formatter.slint:9
+msgid "Format and minify SQL"
+msgstr ""
+
+#: ui/pages/sql-formatter.slint:15
+msgid "Generic"
+msgstr ""
+
+#: ui/pages/sql-formatter.slint:25
+msgid "Keep keyword case"
+msgstr ""
+
+#: ui/pages/sql-formatter.slint:25
+msgid "UPPERCASE"
+msgstr ""
+
+#: ui/pages/sql-formatter.slint:25
+msgid "lowercase"
+msgstr ""
+
+#: ui/pages/string-escape.slint:9
+msgid "Escape and unescape text for string literals and formats"
+msgstr ""
+
+#: ui/pages/string-escape.slint:32
+msgid "Unescape"
+msgstr ""
+
+#: ui/pages/string-escape.slint:66
+msgid ""
+"The result is the text between the quotes; Shell and CSV include their own "
+"quoting. Surrounding double quotes are accepted when unescaping."
+msgstr ""
+
+#: ui/pages/system-info.slint:43
+msgid "System Information"
+msgstr ""
+
+#: ui/pages/system-info.slint:44
+msgid "Overview of your system hardware and OS"
+msgstr ""
+
+#: ui/pages/system-info.slint:55
+msgid "Operating System"
+msgstr ""
+
+#: ui/pages/system-info.slint:60
+msgid "Distribution"
+msgstr ""
+
+#: ui/pages/system-info.slint:69
+msgid "Kernel"
+msgstr ""
+
+#: ui/pages/system-info.slint:78
+msgid "Desktop Environment"
+msgstr ""
+
+#: ui/pages/system-info.slint:89
+msgid "Hardware"
+msgstr ""
+
+#: ui/pages/system-info.slint:94
+msgid "CPU"
+msgstr ""
+
+#: ui/pages/system-info.slint:103
+msgid "GPU"
+msgstr ""
+
+#: ui/pages/system-info.slint:112
+msgid "RAM"
+msgstr ""
+
+#: ui/pages/system-info.slint:113 ui/pages/system-info.slint:125
+msgid "used"
+msgstr ""
+
+#: ui/pages/system-info.slint:113 ui/pages/system-info.slint:125
+msgid "total"
+msgstr ""
+
+#: ui/pages/system-info.slint:119
+msgid "Storage"
+msgstr ""
+
+#: ui/pages/system-info.slint:125
+msgid "free"
+msgstr ""
+
+#: ui/pages/system-info.slint:133 ui/pages/uuid-generator.slint:116
+msgid "Copy All"
+msgstr ""
+
+#: ui/pages/systemd.slint:59
+msgid "Generate Podman Quadlet and systemd units"
+msgstr ""
+
+#: ui/pages/systemd.slint:66
+msgid "Container"
+msgstr ""
+
+#: ui/pages/systemd.slint:75 ui/pages/unit-converter.slint:27
+msgid "Volume"
+msgstr ""
+
+#: ui/pages/systemd.slint:84 ui/pages/systemd.slint:184
+#: ui/pages/systemd.slint:84 ui/pages/systemd.slint:184
+msgid "Network"
+msgstr ""
+
+#: ui/pages/systemd.slint:93
+msgid "Pod"
+msgstr ""
+
+#: ui/pages/systemd.slint:102 ui/pages/systemd.slint:540
+msgid "Timer"
+msgstr ""
+
+#: ui/pages/systemd.slint:111
+msgid "Backup"
+msgstr ""
+
+#: ui/pages/systemd.slint:136 ui/pages/systemd.slint:228
+#: ui/pages/systemd.slint:136 ui/pages/systemd.slint:228 ui/pages/systemd.slint:308
+#: ui/pages/systemd.slint:136 ui/pages/systemd.slint:228 ui/pages/systemd.slint:308 ui/pages/systemd.slint:429
+#: ui/pages/systemd.slint:136 ui/pages/systemd.slint:228 ui/pages/systemd.slint:308 ui/pages/systemd.slint:429
+msgid "Name"
+msgstr ""
+
+#: ui/pages/systemd.slint:145
+msgid "Web server"
+msgstr ""
+
+#: ui/pages/systemd.slint:160
+msgid "Ports (one per line)"
+msgstr ""
+
+#: ui/pages/systemd.slint:168
+msgid "Volumes (one per line)"
+msgstr ""
+
+#: ui/pages/systemd.slint:176
+msgid "Environment (KEY=VALUE, one per line)"
+msgstr ""
+
+#: ui/pages/systemd.slint:196
+msgid "Restart"
+msgstr ""
+
+#: ui/pages/systemd.slint:209
+msgid "Auto-update (registry)"
+msgstr ""
+
+#: ui/pages/systemd.slint:216 ui/pages/systemd.slint:332
+msgid "Start on login/boot"
+msgstr ""
+
+#: ui/pages/systemd.slint:236 ui/pages/systemd.slint:265
+msgid "Driver (optional)"
+msgstr ""
+
+#: ui/pages/systemd.slint:244
+msgid "Labels (key=value, one per line)"
+msgstr ""
+
+#: ui/pages/systemd.slint:273
+msgid "Subnet"
+msgstr ""
+
+#: ui/pages/systemd.slint:281
+msgid "Gateway"
+msgstr ""
+
+#: ui/pages/systemd.slint:289
+msgid "IPv6"
+msgstr ""
+
+#: ui/pages/systemd.slint:296
+msgid "Internal (no external access)"
+msgstr ""
+
+#: ui/pages/systemd.slint:316
+msgid "Published ports (one per line)"
+msgstr ""
+
+#: ui/pages/systemd.slint:360
+msgid "Command (absolute path)"
+msgstr ""
+
+#: ui/pages/systemd.slint:368
+msgid "Working directory (optional)"
+msgstr ""
+
+#: ui/pages/systemd.slint:380 ui/pages/systemd.slint:494
+msgid "Schedule"
+msgstr ""
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Hourly"
+msgstr ""
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Daily"
+msgstr ""
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Weekly"
+msgstr ""
+
+#: ui/pages/systemd.slint:384 ui/pages/systemd.slint:498
+msgid "Monthly"
+msgstr ""
+
+#: ui/pages/systemd.slint:393 ui/pages/systemd.slint:507
+msgid "OnCalendar expression"
+msgstr ""
+
+#: ui/pages/systemd.slint:402
+msgid "Randomized delay in seconds (optional)"
+msgstr ""
+
+#: ui/pages/systemd.slint:410
+msgid "Persistent (catch up after downtime)"
+msgstr ""
+
+#: ui/pages/systemd.slint:417 ui/pages/systemd.slint:516
+msgid "Enable and start the timer when installing"
+msgstr ""
+
+#: ui/pages/systemd.slint:440
+msgid "Source"
+msgstr ""
+
+#: ui/pages/systemd.slint:444
+msgid "Directory"
+msgstr ""
+
+#: ui/pages/systemd.slint:444
+msgid "Podman volume"
+msgstr ""
+
+#: ui/pages/systemd.slint:452
+msgid "Source (absolute directory or volume name)"
+msgstr ""
+
+#: ui/pages/systemd.slint:460
+msgid "Target directory"
+msgstr ""
+
+#: ui/pages/systemd.slint:471
+msgid "Compression"
+msgstr ""
+
+#: ui/pages/systemd.slint:483
+msgid "Keep archives for days (0 = forever)"
+msgstr ""
+
+#: ui/pages/systemd.slint:547
+msgid "Service"
+msgstr ""
+
+#: ui/pages/systemd.slint:562
+msgid "Save as file"
+msgstr ""
+
+#: ui/pages/systemd.slint:569
+msgid "Install"
+msgstr ""
+
+#: ui/pages/text-differ.slint:45
+msgid "Text Differ"
+msgstr ""
+
+#: ui/pages/text-differ.slint:46
+msgid "Compare two text inputs and view the unified diff"
+msgstr ""
+
+#: ui/pages/text-differ.slint:57 ui/pages/text-inspector.slint:25
+msgid "Original"
+msgstr ""
+
+#: ui/pages/text-differ.slint:64
+msgid "Paste original text here…"
+msgstr ""
+
+#: ui/pages/text-differ.slint:79
+msgid "Modified"
+msgstr ""
+
+#: ui/pages/text-differ.slint:86
+msgid "Paste modified text here…"
+msgstr ""
+
+#: ui/pages/text-differ.slint:100
+msgid "Compare"
+msgstr ""
+
+#: ui/pages/text-differ.slint:117
+msgid "Copy Diff"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:9
+msgid "Text Inspector and Case Converter"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:10
+msgid "Shows text statistics and change sentence case"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:19
+msgid "Change case"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:26
+msgid "Sentence case"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:27
+msgid "lower case"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:28
+msgid "UPPER CASE"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:29
+msgid "Title Case"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:39
+msgid "Reverse"
+msgstr ""
+
+#: ui/pages/text-inspector.slint:52
+msgid "Line: "
+msgstr ""
+
+#: ui/pages/text-inspector.slint:56
+msgid "Row: "
+msgstr ""
+
+#: ui/pages/text-inspector.slint:60
+msgid "Characters: "
+msgstr ""
+
+#: ui/pages/text-inspector.slint:64
+msgid "Words: "
+msgstr ""
+
+#: ui/pages/text-inspector.slint:68
+msgid "Lines: "
+msgstr ""
+
+#: ui/pages/timestamp.slint:9
+msgid "Convert Unix timestamps and dates, in any time zone"
+msgstr ""
+
+#: ui/pages/timestamp.slint:16
+msgid "Unix timestamp or date, e.g. 1700000000 or 2024-01-15 12:00:00"
+msgstr ""
+
+#: ui/pages/timestamp.slint:24
+msgid "Local"
+msgstr ""
+
+#: ui/pages/timestamp.slint:32
+msgid "Now"
+msgstr ""
+
+#: ui/pages/timestamp.slint:41
+msgid ""
+"Numbers are read as Unix time (seconds, milliseconds, microseconds or "
+"nanoseconds, guessed by size). Dates without an offset are read in the "
+"selected zone."
+msgstr ""
+
+#: ui/pages/unit-converter.slint:9
+msgid "Convert values between different units of measurement"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:16
+msgid "Category:"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:23
+msgid "Mass"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:24
+msgid "Temperature"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:25
+msgid "Speed"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:26
+msgid "Area"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:28
+msgid "Time"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:49 ui/pages/unit-converter.slint:145
+msgid "From"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:90 ui/pages/unit-converter.slint:192
+msgid "To"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:126
+msgid "Byte / Data Size"
+msgstr ""
+
+#: ui/pages/unit-converter.slint:131
+msgid "Convert between decimal (SI) and binary (IEC) units"
+msgstr ""
+
+#: ui/pages/url-tools.slint:10
+msgid "Percent-encode, decode and parse URLs"
+msgstr ""
+
+#: ui/pages/url-tools.slint:16
+msgid "Encode component"
+msgstr ""
+
+#: ui/pages/url-tools.slint:16
+msgid "Encode URL"
+msgstr ""
+
+#: ui/pages/url-tools.slint:16
+msgid "Decode form data (+ = space)"
+msgstr ""
+
+#: ui/pages/url-tools.slint:16
+msgid "Parse URL"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:9
+msgid "UUID Generator"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:10
+msgid "Generate universally unique identifiers, versions 1–7"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:23
+msgid "v1 – Timestamp + MAC"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:24
+msgid "v3 – MD5 name-based"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:25
+msgid "v4 – Random"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:26
+msgid "v5 – SHA-1 name-based"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:27
+msgid "v6 – Reordered timestamp"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:28
+msgid "v7 – Unix timestamp + random"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:61
+msgid "Namespace"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:77
+msgid "e.g. example.com"
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:100
+msgid "Generated UUIDs will appear here..."
+msgstr ""
+
+#: ui/pages/uuid-generator.slint:109
+msgid "Copy First"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:151
+msgid "Vector Calculator"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:152
+msgid "2D/3D vector operations with canvas visualization"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:165
+msgid "Vector A"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:175
+msgid "Normal vector (B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:175
+msgid "Vector B"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:187
+msgid "Scalar"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:204
+msgid "t"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:234
+msgid "Operation"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:241
+msgid "Add (A + B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:242
+msgid "Subtract (A − B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:243
+msgid "Dot Product (A · B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:244
+msgid "Cross Product (A × B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:245
+msgid "Scale A"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:246
+msgid "Normalize A"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:247
+msgid "Angle"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:248
+msgid "Distance"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:249
+msgid "Reflect (A off normal B)"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:250
+msgid "Lerp"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:263
+msgid "Calculate"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:386
+msgid "Length:"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:392
+msgid "Dot A·B:"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:398
+msgid "Angle A,B:"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:404
+msgid "Normalized A:"
+msgstr ""
+
+#: ui/pages/vector-calculator.slint:823
+msgid "View:"
+msgstr ""

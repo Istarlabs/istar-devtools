@@ -52,3 +52,14 @@ description = "Unit conversion"
 name = "area:ui"
 color = "d4c5f9"
 description = "Pages and navigation"
+
+# python3 Scripts/i18n.py update: the @tr() strings of ui/, merged into the .po files Slint bundles at build time.
+[i18n]
+domain = "istar-devtools"
+languages = ["de", "es", "ja"]
+flavour = "slint"
+sources = ["ui"]
+po_dir = "ui/lang"
+po_subdir = "LC_MESSAGES"
+# build.rs compiles with DefaultTranslationContext::None: no component name as msgctxt.
+extract_args = ["--no-default-translation-context"]
