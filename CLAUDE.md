@@ -28,7 +28,7 @@ There are no tests in this project currently.
 
 The build step compiles Slint UI files via `build.rs`, which uses `slint-build` to compile `ui/app-window.slint` into Rust code. The `lucide-slint` crate provides icon assets as a library path. The compiled UI types are brought into scope via `slint::include_modules!()` in `main.rs`.
 
-This project targets Wayland on Linux. The Slint backend is `backend-winit-wayland` with `renderer-femtovg`. The clipboard crate (`arboard`) is configured with `wayland-data-control`. The file dialog (`rfd`) uses `xdg-portal`.
+This project targets Wayland on Linux. The Slint backend is `backend-winit-wayland` with `renderer-femtovg-wgpu`, which renders through Vulkan on Linux (Slint excludes wgpu's GL backend) and DX12/Vulkan on Windows; there is deliberately no OpenGL fallback. The clipboard crate (`arboard`) is configured with `wayland-data-control`. The file dialog (`rfd`) uses `xdg-portal`.
 
 ## Architecture
 
@@ -82,7 +82,7 @@ src/
 
 | Crate | Purpose |
 |---|---|
-| `slint` | UI framework (Wayland, femtovg renderer) |
+| `slint` | UI framework (Wayland, femtovg-wgpu renderer on Vulkan) |
 | `slint-build` / `lucide-slint` | Build-time UI compilation + Lucide icon set |
 | `arboard` | Clipboard (Wayland data-control protocol) |
 | `rfd` | Native file dialogs (xdg-portal) |
