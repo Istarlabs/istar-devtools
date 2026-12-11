@@ -73,7 +73,7 @@ fn calculate(state: &CidrState) {
             .trim()
             .trim_start_matches('/')
             .parse::<u32>()
-            .map_err(|_| "The split prefix must be a number".to_string())
+            .map_err(|_| tr!("The split prefix must be a number"))
             .and_then(|prefix| cidr::split(network, prefix, SUBNET_LIMIT));
         match result {
             Ok((subnets, total)) => {

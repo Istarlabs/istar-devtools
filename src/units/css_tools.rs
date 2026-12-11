@@ -44,7 +44,7 @@ pub fn convert_all(
     from: &str,
     context: Context,
 ) -> Result<Vec<(String, String)>, String> {
-    let from_px = pixels_per(from, context).ok_or_else(|| format!("Unknown unit {from}"))?;
+    let from_px = pixels_per(from, context).ok_or_else(|| tr!("Unknown unit {}", from))?;
     if [
         context.root_px,
         context.parent_px,
@@ -54,7 +54,9 @@ pub fn convert_all(
     .iter()
     .any(|v| !v.is_finite() || *v <= 0.0)
     {
-        return Err("Root size, parent size and viewport must be positive numbers".to_string());
+        return Err(tr!(
+            "Root size, parent size and viewport must be positive numbers"
+        ));
     }
     let pixels = value * from_px;
     Ok(UNITS
@@ -131,13 +133,13 @@ pub fn contrast(foreground: &str, background: &str) -> Result<Contrast, String> 
     };
     let rows = vec![
         (
-            "Contrast ratio".to_string(),
+            tr!("Contrast ratio"),
             format!("{:.2} : 1", (ratio * 100.0).floor() / 100.0),
         ),
-        ("AA, normal text (4.5)".to_string(), verdict(4.5)),
-        ("AA, large text (3)".to_string(), verdict(3.0)),
-        ("AAA, normal text (7)".to_string(), verdict(7.0)),
-        ("AAA, large text (4.5)".to_string(), verdict(4.5)),
+        (tr!("AA, normal text (4.5)"), verdict(4.5)),
+        (tr!("AA, large text (3)"), verdict(3.0)),
+        (tr!("AAA, normal text (7)"), verdict(7.0)),
+        (tr!("AAA, large text (4.5)"), verdict(4.5)),
         ("UI components (3)".to_string(), verdict(3.0)),
     ];
     Ok(Contrast {

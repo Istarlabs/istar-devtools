@@ -63,9 +63,9 @@ pub fn parse_hex(text: &str) -> Result<Vec<u8>, String> {
         .map(|part| part.trim_start_matches("0x").trim_start_matches("0X"))
         .collect();
     if cleaned.is_empty() {
-        return Err("No hex digits given".to_string());
+        return Err(tr!("No hex digits given"));
     }
-    hex::decode(&cleaned).map_err(|e| format!("Not valid hex: {e}"))
+    hex::decode(&cleaned).map_err(|e| tr!("Not valid hex: {}", e))
 }
 
 /// A decimal number, or hexadecimal with a `0x` prefix.
@@ -94,28 +94,34 @@ pub fn find_all(bytes: &[u8], pattern: &[u8], limit: usize) -> Vec<usize> {
 
 pub fn detect_type(bytes: &[u8]) -> Option<&'static str> {
     const SIGNATURES: &[(&[u8], &str)] = &[
-        (b"\x89PNG\r\n\x1a\n", "PNG image"),
-        (b"\xff\xd8\xff", "JPEG image"),
-        (b"GIF87a", "GIF image"),
-        (b"GIF89a", "GIF image"),
-        (b"%PDF-", "PDF document"),
-        (b"PK\x03\x04", "ZIP archive (also docx, xlsx, jar, apk)"),
-        (b"\x1f\x8b", "gzip data"),
-        (b"\x7fELF", "ELF executable"),
-        (b"MZ", "DOS/Windows executable"),
-        (b"BM", "BMP image"),
-        (b"RIFF", "RIFF container (WAV, WebP, AVI)"),
-        (b"OggS", "Ogg media"),
-        (b"ID3", "MP3 audio (ID3 tag)"),
-        (b"fLaC", "FLAC audio"),
-        (b"\xfd7zXZ\0", "xz data"),
-        (b"BZh", "bzip2 data"),
-        (b"7z\xbc\xaf\x27\x1c", "7-Zip archive"),
-        (b"\x28\xb5\x2f\xfd", "Zstandard data"),
-        (b"SQLite format 3\0", "SQLite database"),
-        (b"-----BEGIN", "PEM text"),
-        (b"{\\rtf", "RTF document"),
-        (b"\xca\xfe\xba\xbe", "Java class / Mach-O universal binary"),
+        (b"\x89PNG\r\n\x1a\n", tr_noop!("PNG image")),
+        (b"\xff\xd8\xff", tr_noop!("JPEG image")),
+        (b"GIF87a", tr_noop!("GIF image")),
+        (b"GIF89a", tr_noop!("GIF image")),
+        (b"%PDF-", tr_noop!("PDF document")),
+        (
+            b"PK\x03\x04",
+            tr_noop!("ZIP archive (also docx, xlsx, jar, apk)"),
+        ),
+        (b"\x1f\x8b", tr_noop!("gzip data")),
+        (b"\x7fELF", tr_noop!("ELF executable")),
+        (b"MZ", tr_noop!("DOS/Windows executable")),
+        (b"BM", tr_noop!("BMP image")),
+        (b"RIFF", tr_noop!("RIFF container (WAV, WebP, AVI)")),
+        (b"OggS", tr_noop!("Ogg media")),
+        (b"ID3", tr_noop!("MP3 audio (ID3 tag)")),
+        (b"fLaC", tr_noop!("FLAC audio")),
+        (b"\xfd7zXZ\0", tr_noop!("xz data")),
+        (b"BZh", tr_noop!("bzip2 data")),
+        (b"7z\xbc\xaf\x27\x1c", tr_noop!("7-Zip archive")),
+        (b"\x28\xb5\x2f\xfd", tr_noop!("Zstandard data")),
+        (b"SQLite format 3\0", tr_noop!("SQLite database")),
+        (b"-----BEGIN", tr_noop!("PEM text")),
+        (b"{\\rtf", tr_noop!("RTF document")),
+        (
+            b"\xca\xfe\xba\xbe",
+            tr_noop!("Java class / Mach-O universal binary"),
+        ),
     ];
     SIGNATURES
         .iter()
@@ -125,33 +131,33 @@ pub fn detect_type(bytes: &[u8]) -> Option<&'static str> {
 
 /// Size, type and encoding facts as label / value pairs.
 pub fn facts(bytes: &[u8], source: &str) -> Vec<(String, String)> {
-    let mut rows = vec![("Source".to_string(), source.to_string())];
-    let size = format!("{} bytes (0x{:x})", bytes.len(), bytes.len());
-    rows.push(("Size".to_string(), size));
+    let mut rows = vec![(tr!("Source"), source.to_string())];
+    let size = tr!("{} bytes ({})", bytes.len(), format!("0x{:x}", bytes.len()));
+    rows.push((tr!("Size"), size));
     if let Some(kind) = detect_type(bytes) {
-        rows.push(("Type".to_string(), kind.to_string()));
+        rows.push((tr!("Type"), crate::i18n::gettext(kind)));
     }
     let utf8 = match std::str::from_utf8(bytes) {
-        Ok(_) => "valid UTF-8".to_string(),
-        Err(e) => format!("invalid at offset {}", e.valid_up_to()),
+        Ok(_) => tr!("valid UTF-8"),
+        Err(e) => tr!("invalid at offset {}", e.valid_up_to()),
     };
-    rows.push(("Encoding".to_string(), utf8));
+    rows.push((tr!("Encoding"), utf8));
     if bytes.starts_with(&[0xef, 0xbb, 0xbf]) {
-        rows.push(("BOM".to_string(), "UTF-8 byte order mark".to_string()));
+        rows.push(("BOM".to_string(), tr!("UTF-8 byte order mark")));
     } else if bytes.starts_with(&[0xff, 0xfe]) || bytes.starts_with(&[0xfe, 0xff]) {
-        rows.push(("BOM".to_string(), "UTF-16 byte order mark".to_string()));
+        rows.push(("BOM".to_string(), tr!("UTF-16 byte order mark")));
     }
     let crlf = bytes.windows(2).filter(|w| *w == b"\r\n").count();
     let lf = bytes.iter().filter(|&&b| b == b'\n').count();
     if lf > 0 {
         rows.push((
-            "Line endings".to_string(),
+            tr!("Line endings"),
             if crlf == lf {
                 "CRLF (Windows)".to_string()
             } else if crlf == 0 {
                 "LF (Unix)".to_string()
             } else {
-                "mixed".to_string()
+                tr!("mixed")
             },
         ));
     }

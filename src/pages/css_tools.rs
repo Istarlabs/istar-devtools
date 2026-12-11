@@ -49,7 +49,7 @@ fn number(text: &str, what: &str) -> Result<f64, String> {
         .parse::<f64>()
         .ok()
         .filter(|value| value.is_finite())
-        .ok_or_else(|| format!("{what} must be a number"))
+        .ok_or_else(|| tr!("{} must be a number", what))
 }
 
 fn convert(state: &CssToolsState) {
@@ -71,15 +71,18 @@ fn convert(state: &CssToolsState) {
     } else {
         (|| {
             let context = Context {
-                root_px: number(state.get_root_size().as_str(), "Root size")?,
-                parent_px: number(state.get_parent_size().as_str(), "Parent size")?,
-                viewport_width_px: number(state.get_viewport_width().as_str(), "Viewport width")?,
+                root_px: number(state.get_root_size().as_str(), &tr!("Root size"))?,
+                parent_px: number(state.get_parent_size().as_str(), &tr!("Parent size"))?,
+                viewport_width_px: number(
+                    state.get_viewport_width().as_str(),
+                    &tr!("Viewport width"),
+                )?,
                 viewport_height_px: number(
                     state.get_viewport_height().as_str(),
-                    "Viewport height",
+                    &tr!("Viewport height"),
                 )?,
             };
-            let value = number(state.get_value().as_str(), "Value")?;
+            let value = number(state.get_value().as_str(), &tr!("Value"))?;
             let unit = css_tools::UNITS
                 .get(state.get_unit_index().max(0) as usize)
                 .copied()

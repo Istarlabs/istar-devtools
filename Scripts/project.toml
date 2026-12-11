@@ -57,9 +57,10 @@ description = "Pages and navigation"
 [i18n]
 domain = "istar-devtools"
 languages = ["de", "es", "ja"]
-flavour = "slint"
-sources = ["ui"]
+# The @tr() strings of ui/ and the gettext() messages the Rust side builds (src/i18n.rs), in one .pot.
+flavour = ["slint", "rust"]
+sources = ["ui", "src"]
 po_dir = "ui/lang"
 po_subdir = "LC_MESSAGES"
 # build.rs compiles with DefaultTranslationContext::None: no component name as msgctxt.
-extract_args = ["--no-default-translation-context"]
+extract_args = { slint = ["--no-default-translation-context"], rust = ["--keyword=tr!", "--keyword=tr_noop!"] }

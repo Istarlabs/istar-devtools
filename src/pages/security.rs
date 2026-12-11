@@ -38,7 +38,7 @@ fn to_rows(pairs: Vec<(String, String)>) -> ModelRc<ResultRow> {
 fn parse_number(text: &str, what: &str) -> Result<usize, String> {
     text.trim()
         .parse::<usize>()
-        .map_err(|_| format!("{what} must be a number"))
+        .map_err(|_| tr!("{} must be a number", what))
 }
 
 fn generate(state: &SecurityState) {
@@ -81,17 +81,17 @@ fn hmac(state: &SecurityState) -> Outcome {
 }
 
 fn count(state: &SecurityState) -> Result<usize, String> {
-    let count = parse_number(state.get_count().as_str(), "Count")?;
+    let count = parse_number(state.get_count().as_str(), &tr!("Count"))?;
     if (1..=MAX_COUNT).contains(&count) {
         Ok(count)
     } else {
-        Err(format!("Count must be between 1 and {MAX_COUNT}"))
+        Err(tr!("Count must be between 1 and {}", MAX_COUNT))
     }
 }
 
 fn passwords(state: &SecurityState) -> Outcome {
     let options = PasswordOptions {
-        length: parse_number(state.get_password_length().as_str(), "Length")?,
+        length: parse_number(state.get_password_length().as_str(), &tr!("Length"))?,
         lower: state.get_password_lower(),
         upper: state.get_password_upper(),
         digits: state.get_password_digits(),
@@ -112,7 +112,7 @@ fn passwords(state: &SecurityState) -> Outcome {
 
 fn passphrases(state: &SecurityState) -> Outcome {
     let options = PassphraseOptions {
-        words: parse_number(state.get_passphrase_words().as_str(), "Words")?,
+        words: parse_number(state.get_passphrase_words().as_str(), &tr!("Words"))?,
         separator: state.get_passphrase_separator().to_string(),
         capitalize: state.get_passphrase_capitalize(),
         add_digit: state.get_passphrase_digit(),

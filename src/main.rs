@@ -5,6 +5,8 @@
 #![cfg_attr(all(not(debug_assertions), windows), windows_subsystem = "windows")]
 
 slint::include_modules!();
+#[macro_use]
+mod i18n;
 mod background;
 mod config;
 mod nav_search;
@@ -27,6 +29,7 @@ fn main() -> Result<(), slint::PlatformError> {
         _ => "en",
     };
     let _ = slint::select_bundled_translation(lang_code);
+    i18n::set_language(lang_code);
     app_window.global::<SettingsState>().set_current_language(saved.language);
     app_window.set_current_page(AppPages::from_index(saved.last_page));
 

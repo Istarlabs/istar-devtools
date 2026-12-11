@@ -63,12 +63,12 @@ fn validate_json(state: &SchemaValidatorState) {
 
     let document: Value = match serde_json::from_str(document_text.as_str()) {
         Ok(value) => value,
-        Err(e) => return report_parse_error(state, format!("Document JSON: {e}")),
+        Err(e) => return report_parse_error(state, tr!("Document JSON: {}", e)),
     };
 
     let schema: Value = match serde_json::from_str(schema_text.as_str()) {
         Ok(value) => value,
-        Err(e) => return report_parse_error(state, format!("Schema JSON: {e}")),
+        Err(e) => return report_parse_error(state, tr!("Schema JSON: {}", e)),
     };
 
     validate_against_json_schema(state, &document, &schema);
@@ -80,13 +80,13 @@ fn validate_yaml(state: &SchemaValidatorState) {
 
     let document: Value = match serde_norway::from_str(document_text.as_str()) {
         Ok(value) => value,
-        Err(e) => return report_parse_error(state, format!("Document YAML: {e}")),
+        Err(e) => return report_parse_error(state, tr!("Document YAML: {}", e)),
     };
 
     // The schema may be written as YAML or JSON (JSON is a subset of YAML).
     let schema: Value = match serde_norway::from_str(schema_text.as_str()) {
         Ok(value) => value,
-        Err(e) => return report_parse_error(state, format!("Schema: {e}")),
+        Err(e) => return report_parse_error(state, tr!("Schema: {}", e)),
     };
 
     validate_against_json_schema(state, &document, &schema);
@@ -100,7 +100,7 @@ fn report_parse_error(state: &SchemaValidatorState, message: String) {
 fn validate_against_json_schema(state: &SchemaValidatorState, document: &Value, schema: &Value) {
     let validator = match jsonschema::validator_for(schema) {
         Ok(validator) => validator,
-        Err(e) => return report_parse_error(state, format!("Invalid schema: {e}")),
+        Err(e) => return report_parse_error(state, tr!("Invalid schema: {}", e)),
     };
 
     state.set_parse_error("".to_shared_string());
@@ -143,7 +143,7 @@ fn validate_xml(state: &SchemaValidatorState) {
 fn xml_validation_errors(document: &str, xsd: &str) -> Vec<String> {
     let document = match uppsala::parse(document) {
         Ok(document) => document,
-        Err(e) => return vec![format!("Document: {e}")],
+        Err(e) => return vec![tr!("Document: {}", e)],
     };
 
     if xsd.trim().is_empty() {
@@ -189,7 +189,7 @@ fn pretty_print_xml(input: &str) -> Result<String, String> {
             Ok(event) => writer.write_event(event).map_err(|e| e.to_string())?,
             Err(e) => {
                 let line = line_at_offset(input, reader.error_position() as usize);
-                return Err(format!("line {line}: {e}"));
+                return Err(tr!("line {}: {}", line, e));
             }
         }
     }

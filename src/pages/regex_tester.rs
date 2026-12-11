@@ -44,15 +44,15 @@ pub fn register(app: &AppWindow) {
                     let replacement = state.get_replacement();
                     let result = re.replace_all(input, replacement.as_str());
                     state.set_output(result.into_owned().to_shared_string());
-                    state.set_match_label("Replace preview".to_shared_string());
+                    state.set_match_label(tr!("Replace preview").to_shared_string());
                 } else {
                     let captures: Vec<_> = re.captures_iter(input).collect();
                     let count = captures.len();
 
                     let label = match count {
-                        0 => "No matches".to_string(),
-                        1 => "1 match found".to_string(),
-                        n => format!("{n} matches found"),
+                        0 => tr!("No matches"),
+                        1 => tr!("1 match found"),
+                        n => tr!("{} matches found", n),
                     };
 
                     let output = captures

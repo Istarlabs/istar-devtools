@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-11 11:14+0000\n"
+"POT-Creation-Date: 2026-12-11 12:01+0000\n"
 "Language: es\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1822,3 +1822,1184 @@ msgstr "A normalizado:"
 #: ui/pages/vector-calculator.slint:823
 msgid "View:"
 msgstr "Vista:"
+
+#: src/pages/base64.rs:20
+msgid "Invalid base64"
+msgstr "Base64 no válido"
+
+#: src/pages/calculator.rs:174
+#, rust-format
+msgid "Error: {}"
+msgstr "Error: {}"
+
+#: src/pages/cidr.rs:76
+msgid "The split prefix must be a number"
+msgstr "El prefijo de división debe ser un número"
+
+#: src/pages/color_image_converter.rs:258
+#, rust-format
+msgid "Failed to load: {}"
+msgstr "Error al cargar: {}"
+
+#: src/pages/color_image_converter.rs:276
+msgid "No image loaded"
+msgstr "Ninguna imagen cargada"
+
+#: src/pages/color_image_converter.rs:294
+msgid "Resize width/height must be positive integers"
+msgstr "El ancho/alto de redimensión debe ser un entero positivo"
+
+#: src/pages/color_image_converter.rs:344
+#, rust-format
+msgid "Saved to {}"
+msgstr "Guardado en {}"
+
+#: src/pages/color_image_converter.rs:348
+#, rust-format
+msgid "Save failed: {}"
+msgstr "Error al guardar: {}"
+
+#: src/pages/css_tools.rs:52 src/pages/security.rs:41
+#, rust-format
+msgid "{} must be a number"
+msgstr "{} debe ser un número"
+
+#: src/pages/css_tools.rs:74
+msgid "Root size"
+msgstr "Tamaño raíz"
+
+#: src/pages/css_tools.rs:75
+msgid "Parent size"
+msgstr "Tamaño del padre"
+
+#: src/pages/css_tools.rs:76
+msgid "Viewport width"
+msgstr "Ancho del viewport"
+
+#: src/pages/css_tools.rs:79
+msgid "Viewport height"
+msgstr "Alto del viewport"
+
+#: src/pages/formatter.rs:145 src/pages/schema_validator.rs:192
+#, rust-format
+msgid "line {}: {}"
+msgstr "línea {}: {}"
+
+#: src/pages/formatter.rs:159
+msgid "Minify is not supported for YAML"
+msgstr "Minificar no está disponible para YAML"
+
+#: src/pages/hex_viewer.rs:147
+msgid "clipboard (text)"
+msgstr "portapapeles (texto)"
+
+#: src/pages/hex_viewer.rs:166
+msgid "clipboard (hex)"
+msgstr "portapapeles (hex)"
+
+#: src/pages/hex_viewer.rs:237
+msgid "No match"
+msgstr "Sin coincidencias"
+
+#: src/pages/id_tools.rs:72 src/pages/security.rs:88
+#, rust-format
+msgid "Count must be between 1 and {}"
+msgstr "La cantidad debe estar entre 1 y {}"
+
+#: src/pages/id_tools.rs:88
+msgid "Length must be a number"
+msgstr "La longitud debe ser un número"
+
+#: src/pages/id_tools.rs:159
+msgid "Not a Unix timestamp or a recognised date (UTC)"
+msgstr "No es una marca de tiempo Unix ni una fecha reconocida (UTC)"
+
+#: src/pages/id_tools.rs:166
+msgid "First ID at that time"
+msgstr "Primer ID en ese momento"
+
+#: src/pages/jwt.rs:133
+msgid "Token must have three dot-separated segments"
+msgstr "El token debe tener tres segmentos separados por puntos"
+
+#: src/pages/jwt.rs:136
+#, rust-format
+msgid "Header: {}"
+msgstr "Encabezado: {}"
+
+#: src/pages/jwt.rs:137
+#, rust-format
+msgid "Payload: {}"
+msgstr "Carga útil: {}"
+
+#: src/pages/jwt.rs:141
+#, rust-format
+msgid "Signature: {}"
+msgstr "Firma: {}"
+
+#: src/pages/jwt.rs:198
+#, rust-format
+msgid "Payload JSON: {}"
+msgstr "JSON de la carga útil: {}"
+
+#: src/pages/qr_code.rs:102
+msgid "Input is empty"
+msgstr "La entrada está vacía"
+
+#: src/pages/random_generator.rs:59
+msgid "Invalid length."
+msgstr "Longitud no válida."
+
+#: src/pages/random_generator.rs:63 src/pages/random_generator.rs:93
+msgid "Invalid count."
+msgstr "Cantidad no válida."
+
+#: src/pages/random_generator.rs:73
+msgid "Select at least one character set."
+msgstr "Selecciona al menos un conjunto de caracteres."
+
+#: src/pages/random_generator.rs:101 src/pages/random_generator.rs:118
+msgid "Invalid minimum."
+msgstr "Mínimo no válido."
+
+#: src/pages/random_generator.rs:105 src/pages/random_generator.rs:122
+msgid "Invalid maximum."
+msgstr "Máximo no válido."
+
+#: src/pages/random_generator.rs:108
+msgid "Minimum must be < maximum."
+msgstr "El mínimo debe ser < máximo."
+
+#: src/pages/random_generator.rs:125
+msgid "Minimum must be <= maximum."
+msgstr "El mínimo debe ser <= máximo."
+
+#: src/pages/regex_tester.rs:47
+msgid "Replace preview"
+msgstr "Vista previa del reemplazo"
+
+#: src/pages/regex_tester.rs:53
+msgid "No matches"
+msgstr "Sin coincidencias"
+
+#: src/pages/regex_tester.rs:54
+msgid "1 match found"
+msgstr "1 coincidencia encontrada"
+
+#: src/pages/regex_tester.rs:55
+#, rust-format
+msgid "{} matches found"
+msgstr "{} coincidencias encontradas"
+
+#: src/pages/schema_validator.rs:66
+#, rust-format
+msgid "Document JSON: {}"
+msgstr "JSON del documento: {}"
+
+#: src/pages/schema_validator.rs:71
+#, rust-format
+msgid "Schema JSON: {}"
+msgstr "JSON del esquema: {}"
+
+#: src/pages/schema_validator.rs:83
+#, rust-format
+msgid "Document YAML: {}"
+msgstr "YAML del documento: {}"
+
+#: src/pages/schema_validator.rs:89
+#, rust-format
+msgid "Schema: {}"
+msgstr "Esquema: {}"
+
+#: src/pages/schema_validator.rs:103
+#, rust-format
+msgid "Invalid schema: {}"
+msgstr "Esquema no válido: {}"
+
+#: src/pages/schema_validator.rs:146 src/units/path_query.rs:14
+#: src/units/path_query.rs:32
+#, rust-format
+msgid "Document: {}"
+msgstr "Documento: {}"
+
+#: src/pages/system_info.rs:12 src/pages/system_info.rs:24
+#: src/pages/system_info.rs:38 src/pages/system_info.rs:70
+#: src/pages/system_info.rs:99 src/pages/system_info.rs:115
+#: src/pages/system_info.rs:116 src/pages/system_info.rs:117
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: src/pages/systemd.rs:52
+#, rust-format
+msgid "Saved {}"
+msgstr "Guardado {}"
+
+#: src/pages/systemd.rs:70
+msgid "Cannot determine the config directory"
+msgstr "No se puede determinar el directorio de configuración"
+
+#: src/pages/systemd.rs:104
+#, rust-format
+msgid "Installed, but enabling {} failed: {}"
+msgstr "Instalado, pero no se pudo activar {}: {}"
+
+#: src/pages/systemd.rs:265
+#, rust-format
+msgid "Next: {}"
+msgstr "Siguiente: {}"
+
+#: src/pages/uuid_generator.rs:102
+msgid "Name required for v3."
+msgstr "Se necesita un nombre para v3."
+
+#: src/pages/uuid_generator.rs:109
+msgid "Name required for v5."
+msgstr "Se necesita un nombre para v5."
+
+#: src/pages/uuid_generator.rs:115
+msgid "Unknown version."
+msgstr "Versión desconocida."
+
+#: src/pages/vector_calculator.rs:173
+#, rust-format
+msgid "Scalar: {}"
+msgstr "Escalar: {}"
+
+#: src/pages/vector_calculator.rs:200
+#, rust-format
+msgid "Normal: {}"
+msgstr "Normal: {}"
+
+#: src/units/certificate.rs:54
+#, rust-format
+msgid "expired {} day(s) ago"
+msgstr "caducó hace {} día(s)"
+
+#: src/units/certificate.rs:56
+#, rust-format
+msgid "expires in {} day(s)"
+msgstr "caduca en {} día(s)"
+
+#: src/units/certificate.rs:84
+#, rust-format
+msgid "Not a valid certificate: {}"
+msgstr "No es un certificado válido: {}"
+
+#: src/units/certificate.rs:86
+msgid "Subject"
+msgstr "Sujeto"
+
+#: src/units/certificate.rs:87
+msgid "Issuer"
+msgstr "Emisor"
+
+#: src/units/certificate.rs:89
+msgid "Self-signed"
+msgstr "Autofirmado"
+
+#: src/units/certificate.rs:89
+msgid "yes (subject equals issuer)"
+msgstr "sí (el sujeto coincide con el emisor)"
+
+#: src/units/certificate.rs:91
+msgid "Serial"
+msgstr "Número de serie"
+
+#: src/units/certificate.rs:97
+msgid "Not before"
+msgstr "No antes de"
+
+#: src/units/certificate.rs:98
+msgid "Not after"
+msgstr "No después de"
+
+#: src/units/certificate.rs:100
+msgid "not valid yet"
+msgstr "aún no es válido"
+
+#: src/units/certificate.rs:104
+msgid "Status"
+msgstr "Estado"
+
+#: src/units/certificate.rs:108
+msgid "Signature algorithm"
+msgstr "Algoritmo de firma"
+
+#: src/units/certificate.rs:116
+msgid "unknown size"
+msgstr "tamaño desconocido"
+
+#: src/units/certificate.rs:120
+msgid "Public key"
+msgstr "Clave pública"
+
+#: src/units/certificate.rs:126
+msgid "Subject alt. names"
+msgstr "Nombres alternativos del sujeto"
+
+#: src/units/certificate.rs:130
+msgid "CA"
+msgstr "CA"
+
+#: src/units/certificate.rs:132
+msgid "not a CA"
+msgstr "no es una CA"
+
+#: src/units/certificate.rs:135
+#, rust-format
+msgid ", path length {}"
+msgstr ", longitud de ruta {}"
+
+#: src/units/certificate.rs:137
+msgid "Basic constraints"
+msgstr "Restricciones básicas"
+
+#: src/units/certificate.rs:140
+msgid "Key usage"
+msgstr "Uso de clave"
+
+#: src/units/certificate.rs:158
+msgid "Extended key usage"
+msgstr "Uso extendido de clave"
+
+#: src/units/certificate.rs:170
+#, rust-format
+msgid "Invalid PEM: {}"
+msgstr "PEM no válido: {}"
+
+#: src/units/certificate.rs:172
+msgid "No PEM block found (expected -----BEGIN ...-----)"
+msgstr "No se encontró ningún bloque PEM (se esperaba -----BEGIN ...-----)"
+
+#: src/units/certificate.rs:179
+#, rust-format
+msgid "Block {}"
+msgstr "Bloque {}"
+
+#: src/units/certificate.rs:189 src/units/hex_viewer.rs:130
+msgid "Size"
+msgstr "Tamaño"
+
+#: src/units/certificate.rs:190
+#, rust-format
+msgid "{} bytes (DER)"
+msgstr "{} bytes (DER)"
+
+#: src/units/certificate.rs:193
+msgid "Note"
+msgstr "Nota"
+
+#: src/units/certificate.rs:193
+msgid "Private key: contents are not shown"
+msgstr "Clave privada: no se muestra el contenido"
+
+#: src/units/cidr.rs:95
+msgid "The netmask is not contiguous"
+msgstr "La máscara de red no es contigua"
+
+#: src/units/cidr.rs:100
+#, rust-format
+msgid "The prefix length must be between 0 and {}"
+msgstr "La longitud del prefijo debe estar entre 0 y {}"
+
+#: src/units/cidr.rs:128 src/units/cidr.rs:155
+msgid "Unspecified"
+msgstr "Sin especificar"
+
+#: src/units/cidr.rs:130 src/units/cidr.rs:157
+msgid "Loopback"
+msgstr "Loopback"
+
+#: src/units/cidr.rs:132
+msgid "Private (RFC 1918)"
+msgstr "Privada (RFC 1918)"
+
+#: src/units/cidr.rs:134
+msgid "Shared address space (CGNAT, RFC 6598)"
+msgstr "Espacio de direcciones compartido (CGNAT, RFC 6598)"
+
+#: src/units/cidr.rs:136
+msgid "Link-local"
+msgstr "Enlace local"
+
+#: src/units/cidr.rs:138 src/units/cidr.rs:159
+msgid "Multicast"
+msgstr "Multidifusión"
+
+#: src/units/cidr.rs:140 src/units/cidr.rs:191
+msgid "Broadcast"
+msgstr "Difusión"
+
+#: src/units/cidr.rs:145
+msgid "Documentation (TEST-NET)"
+msgstr "Documentación (TEST-NET)"
+
+#: src/units/cidr.rs:147
+msgid "Reserved"
+msgstr "Reservada"
+
+#: src/units/cidr.rs:149
+msgid "Public"
+msgstr "Pública"
+
+#: src/units/cidr.rs:161
+msgid "Unique local (fc00::/7)"
+msgstr "Local única (fc00::/7)"
+
+#: src/units/cidr.rs:163
+msgid "Link-local (fe80::/10)"
+msgstr "Enlace local (fe80::/10)"
+
+#: src/units/cidr.rs:165
+msgid "Documentation (2001:db8::/32)"
+msgstr "Documentación (2001:db8::/32)"
+
+#: src/units/cidr.rs:167
+msgid "Global unicast"
+msgstr "Unidifusión global"
+
+#: src/units/cidr.rs:188
+msgid "Netmask"
+msgstr "Máscara de red"
+
+#: src/units/cidr.rs:189
+msgid "Wildcard"
+msgstr "Máscara comodín"
+
+#: src/units/cidr.rs:206
+msgid "First host"
+msgstr "Primer host"
+
+#: src/units/cidr.rs:207
+msgid "Last host"
+msgstr "Último host"
+
+#: src/units/cidr.rs:208
+msgid "Addresses"
+msgstr "Direcciones"
+
+#: src/units/cidr.rs:209
+msgid "Usable hosts"
+msgstr "Hosts utilizables"
+
+#: src/units/cidr.rs:211
+msgid "Scope"
+msgstr "Ámbito"
+
+#: src/units/cidr.rs:229
+#, rust-format
+msgid "The new prefix must be between {} and {}"
+msgstr "El nuevo prefijo debe estar entre {} y {}"
+
+#: src/units/compression.rs:89
+#, rust-format
+msgid "Not valid compressed data: {}"
+msgstr "No son datos comprimidos válidos: {}"
+
+#: src/units/compression.rs:92
+#, rust-format
+msgid "The data expands to more than {} MiB; refusing to decompress it"
+msgstr "Los datos ocuparían más de {} MiB descomprimidos; no se descomprimen"
+
+#: src/units/compression.rs:160
+msgid "The input is neither hex nor Base64"
+msgstr "La entrada no es ni hex ni Base64"
+
+#: src/units/css_tools.rs:47
+#, rust-format
+msgid "Unknown unit {}"
+msgstr "Unidad desconocida {}"
+
+#: src/units/css_tools.rs:57
+msgid "Root size, parent size and viewport must be positive numbers"
+msgstr "El tamaño raíz, el del padre y el viewport deben ser números positivos"
+
+#: src/units/css_tools.rs:134
+msgid "Contrast ratio"
+msgstr "Relación de contraste"
+
+#: src/units/css_tools.rs:137
+msgid "AA, normal text (4.5)"
+msgstr "AA, texto normal (4.5)"
+
+#: src/units/css_tools.rs:138
+msgid "AA, large text (3)"
+msgstr "AA, texto grande (3)"
+
+#: src/units/css_tools.rs:139
+msgid "AAA, normal text (7)"
+msgstr "AAA, texto normal (7)"
+
+#: src/units/css_tools.rs:140
+msgid "AAA, large text (4.5)"
+msgstr "AAA, texto grande (4.5)"
+
+#: src/units/hex_viewer.rs:66
+msgid "No hex digits given"
+msgstr "No se indicaron dígitos hex"
+
+#: src/units/hex_viewer.rs:68
+#, rust-format
+msgid "Not valid hex: {}"
+msgstr "Hex no válido: {}"
+
+#: src/units/hex_viewer.rs:97
+msgid "PNG image"
+msgstr "Imagen PNG"
+
+#: src/units/hex_viewer.rs:98
+msgid "JPEG image"
+msgstr "Imagen JPEG"
+
+#: src/units/hex_viewer.rs:99 src/units/hex_viewer.rs:100
+msgid "GIF image"
+msgstr "Imagen GIF"
+
+#: src/units/hex_viewer.rs:101
+msgid "PDF document"
+msgstr "Documento PDF"
+
+#: src/units/hex_viewer.rs:102
+msgid "ZIP archive (also docx, xlsx, jar, apk)"
+msgstr "Archivo ZIP (también docx, xlsx, jar, apk)"
+
+#: src/units/hex_viewer.rs:103
+msgid "gzip data"
+msgstr "Datos gzip"
+
+#: src/units/hex_viewer.rs:104
+msgid "ELF executable"
+msgstr "Ejecutable ELF"
+
+#: src/units/hex_viewer.rs:105
+msgid "DOS/Windows executable"
+msgstr "Ejecutable DOS/Windows"
+
+#: src/units/hex_viewer.rs:106
+msgid "BMP image"
+msgstr "Imagen BMP"
+
+#: src/units/hex_viewer.rs:107
+msgid "RIFF container (WAV, WebP, AVI)"
+msgstr "Contenedor RIFF (WAV, WebP, AVI)"
+
+#: src/units/hex_viewer.rs:108
+msgid "Ogg media"
+msgstr "Multimedia Ogg"
+
+#: src/units/hex_viewer.rs:109
+msgid "MP3 audio (ID3 tag)"
+msgstr "Audio MP3 (etiqueta ID3)"
+
+#: src/units/hex_viewer.rs:110
+msgid "FLAC audio"
+msgstr "Audio FLAC"
+
+#: src/units/hex_viewer.rs:111
+msgid "xz data"
+msgstr "Datos xz"
+
+#: src/units/hex_viewer.rs:112
+msgid "bzip2 data"
+msgstr "Datos bzip2"
+
+#: src/units/hex_viewer.rs:113
+msgid "7-Zip archive"
+msgstr "Archivo 7-Zip"
+
+#: src/units/hex_viewer.rs:114
+msgid "Zstandard data"
+msgstr "Datos Zstandard"
+
+#: src/units/hex_viewer.rs:115
+msgid "SQLite database"
+msgstr "Base de datos SQLite"
+
+#: src/units/hex_viewer.rs:116
+msgid "PEM text"
+msgstr "Texto PEM"
+
+#: src/units/hex_viewer.rs:117
+msgid "RTF document"
+msgstr "Documento RTF"
+
+#: src/units/hex_viewer.rs:118
+msgid "Java class / Mach-O universal binary"
+msgstr "Clase Java / binario universal Mach-O"
+
+#: src/units/hex_viewer.rs:129
+#, rust-format
+msgid "{} bytes ({})"
+msgstr "{} bytes ({})"
+
+#: src/units/hex_viewer.rs:132
+msgid "Type"
+msgstr "Tipo"
+
+#: src/units/hex_viewer.rs:135
+msgid "valid UTF-8"
+msgstr "UTF-8 válido"
+
+#: src/units/hex_viewer.rs:136
+#, rust-format
+msgid "invalid at offset {}"
+msgstr "no válido en el desplazamiento {}"
+
+#: src/units/hex_viewer.rs:140
+msgid "UTF-8 byte order mark"
+msgstr "Marca de orden de bytes UTF-8"
+
+#: src/units/hex_viewer.rs:142
+msgid "UTF-16 byte order mark"
+msgstr "Marca de orden de bytes UTF-16"
+
+#: src/units/hex_viewer.rs:148
+msgid "Line endings"
+msgstr "Finales de línea"
+
+#: src/units/hex_viewer.rs:154
+msgid "mixed"
+msgstr "mixtos"
+
+#: src/units/id_tools.rs:53
+msgid "The first character must be 0-7 (the value exceeds 128 bits)"
+msgstr "El primer carácter debe ser 0-7 (el valor supera los 128 bits)"
+
+#: src/units/id_tools.rs:68 src/units/id_tools.rs:153
+msgid "out of range"
+msgstr "fuera de rango"
+
+#: src/units/id_tools.rs:73 src/units/id_tools.rs:156
+msgid "Unix (ms)"
+msgstr "Unix (ms)"
+
+#: src/units/id_tools.rs:75
+msgid "Randomness"
+msgstr "Parte aleatoria"
+
+#: src/units/id_tools.rs:78
+msgid "As UUID"
+msgstr "Como UUID"
+
+#: src/units/id_tools.rs:93
+msgid "The alphabet needs between 2 and 255 characters"
+msgstr "El alfabeto necesita entre 2 y 255 caracteres"
+
+#: src/units/id_tools.rs:99
+msgid "The alphabet must not repeat characters"
+msgstr "El alfabeto no debe repetir caracteres"
+
+#: src/units/id_tools.rs:113
+msgid "The length must be between 1 and 1024"
+msgstr "La longitud debe estar entre 1 y 1024"
+
+#: src/units/id_tools.rs:141
+msgid "The custom epoch must be a Unix timestamp in milliseconds"
+msgstr "La época personalizada debe ser una marca de tiempo Unix en milisegundos"
+
+#: src/units/id_tools.rs:158
+msgid "Worker (5 bit)"
+msgstr "Worker (5 bits)"
+
+#: src/units/id_tools.rs:162
+msgid "Process (5 bit)"
+msgstr "Proceso (5 bits)"
+
+#: src/units/id_tools.rs:166
+msgid "Machine (10 bit)"
+msgstr "Máquina (10 bits)"
+
+#: src/units/id_tools.rs:169
+msgid "Sequence"
+msgstr "Secuencia"
+
+#: src/units/id_tools.rs:177
+msgid "The time is outside the 41-bit range of this epoch"
+msgstr "La hora está fuera del rango de 41 bits de esta época"
+
+#: src/units/path_query.rs:45
+msgid "element"
+msgstr "elemento"
+
+#: src/units/path_query.rs:46
+msgid "attribute"
+msgstr "atributo"
+
+#: src/units/path_query.rs:47
+msgid "text"
+msgstr "texto"
+
+#: src/units/path_query.rs:48
+msgid "node"
+msgstr "nodo"
+
+#: src/units/path_query.rs:52
+msgid "result"
+msgstr "resultado"
+
+#: src/units/security.rs:73
+#, rust-format
+msgid "Key is not valid hex: {}"
+msgstr "La clave no es hex válido: {}"
+
+#: src/units/security.rs:137
+msgid "Select at least one character class"
+msgstr "Selecciona al menos una clase de caracteres"
+
+#: src/units/security.rs:141
+#, rust-format
+msgid "The length must be at least {} to include every selected class"
+msgstr "La longitud debe ser al menos {} para incluir todas las clases seleccionadas"
+
+#: src/units/security.rs:146
+msgid "The length must be at most 1024"
+msgstr "La longitud debe ser como máximo 1024"
+
+#: src/units/security.rs:191
+msgid "The number of words must be between 1 and 32"
+msgstr "El número de palabras debe estar entre 1 y 32"
+
+#: src/units/string_escape.rs:150
+#, rust-format
+msgid "Expected {} hex digit(s) in the escape sequence"
+msgstr "Se esperaban {} dígito(s) hex en la secuencia de escape"
+
+#: src/units/string_escape.rs:170 src/units/string_escape.rs:256
+#: src/units/string_escape.rs:298
+msgid "The text ends with a lone backslash"
+msgstr "El texto termina con una barra invertida suelta"
+
+#: src/units/string_escape.rs:201
+msgid "Expected } to close \\u{...}"
+msgstr "Se esperaba } para cerrar \\u{...}"
+
+#: src/units/string_escape.rs:226
+#, rust-format
+msgid "Unknown escape sequence \\{}"
+msgstr "Secuencia de escape desconocida \\{}"
+
+#: src/units/string_escape.rs:232
+msgid "Invalid surrogate pair"
+msgstr "Par sustituto no válido"
+
+#: src/units/string_escape.rs:239
+msgid "Unexpected low surrogate"
+msgstr "Sustituto bajo inesperado"
+
+#: src/units/string_escape.rs:241
+msgid "Not a valid Unicode scalar value"
+msgstr "No es un valor escalar Unicode válido"
+
+#: src/units/string_escape.rs:246
+msgid "The text ends after a high surrogate"
+msgstr "El texto termina tras un sustituto alto"
+
+#: src/units/string_escape.rs:280
+msgid "Unterminated single quote"
+msgstr "Comilla simple sin cerrar"
+
+#: src/units/string_escape.rs:292 src/units/string_escape.rs:295
+msgid "Unterminated double quote"
+msgstr "Comilla doble sin cerrar"
+
+#: src/units/systemd.rs:48 src/units/systemd.rs:205
+msgid "Name may only contain letters, digits and - _ . @"
+msgstr "El nombre solo puede contener letras, dígitos y - _ . @"
+
+#: src/units/systemd.rs:52
+msgid "Image is required"
+msgstr "Se requiere una imagen"
+
+#: src/units/systemd.rs:245
+msgid "Command is required"
+msgstr "Se requiere un comando"
+
+#: src/units/systemd.rs:250
+msgid "The command must start with an absolute path (e.g. /usr/bin/true)"
+msgstr "El comando debe empezar con una ruta absoluta (p. ej. /usr/bin/true)"
+
+#: src/units/systemd.rs:254
+msgid "Schedule is required"
+msgstr "Se requiere una programación"
+
+#: src/units/systemd.rs:258
+msgid "Randomized delay must be a number of seconds"
+msgstr "El retraso aleatorio debe ser un número de segundos"
+
+#: src/units/systemd.rs:367
+msgid "Source and target directory are required"
+msgstr "Se requieren el directorio de origen y el de destino"
+
+#: src/units/systemd.rs:371
+msgid "Paths must not contain quotes, $, backticks, backslashes or %"
+msgstr "Las rutas no deben contener comillas, $, acentos graves, barras invertidas ni %"
+
+#: src/units/systemd.rs:375
+msgid "The target directory must be an absolute path"
+msgstr "El directorio de destino debe ser una ruta absoluta"
+
+#: src/units/systemd.rs:383
+msgid "Retention must be a number of days"
+msgstr "La retención debe ser un número de días"
+
+#: src/units/systemd.rs:397
+msgid "The source must be an absolute path"
+msgstr "El origen debe ser una ruta absoluta"
+
+#: src/units/systemd.rs:399
+msgid "The source must be an absolute path to a directory"
+msgstr "El origen debe ser una ruta absoluta a un directorio"
+
+#: src/units/systemd.rs:407
+msgid "Volume name may only contain letters, digits and - _ . @"
+msgstr "El nombre del volumen solo puede contener letras, dígitos y - _ . @"
+
+#: src/units/systemd.rs:470
+msgid "Invalid file name"
+msgstr "Nombre de archivo no válido"
+
+#: src/units/systemd.rs:481
+#, rust-format
+msgid "replaced {}"
+msgstr "reemplazado {}"
+
+#: src/units/systemd.rs:483
+#, rust-format
+msgid "installed {}"
+msgstr "instalado {}"
+
+#: src/units/systemd.rs:488
+#, rust-format
+msgid "Files written, but daemon-reload failed: {}"
+msgstr "Archivos escritos, pero daemon-reload falló: {}"
+
+#: src/units/timestamp.rs:132
+msgid "just now"
+msgstr "justo ahora"
+
+#: src/units/timestamp.rs:133
+#, rust-format
+msgid "{} seconds"
+msgstr "{} segundos"
+
+#: src/units/timestamp.rs:135
+msgid "1 minute"
+msgstr "1 minuto"
+
+#: src/units/timestamp.rs:136
+#, rust-format
+msgid "{} minutes"
+msgstr "{} minutos"
+
+#: src/units/timestamp.rs:139
+msgid "1 hour"
+msgstr "1 hora"
+
+#: src/units/timestamp.rs:140
+#, rust-format
+msgid "{} hours"
+msgstr "{} horas"
+
+#: src/units/timestamp.rs:143
+msgid "1 day"
+msgstr "1 día"
+
+#: src/units/timestamp.rs:144
+#, rust-format
+msgid "{} days"
+msgstr "{} días"
+
+#: src/units/timestamp.rs:147
+msgid "1 month"
+msgstr "1 mes"
+
+#: src/units/timestamp.rs:148
+#, rust-format
+msgid "{} months"
+msgstr "{} meses"
+
+#: src/units/timestamp.rs:151
+msgid "1 year"
+msgstr "1 año"
+
+#: src/units/timestamp.rs:152
+#, rust-format
+msgid "{} years"
+msgstr "{} años"
+
+#: src/units/timestamp.rs:156
+#, rust-format
+msgid "{} ago"
+msgstr "hace {}"
+
+#: src/units/timestamp.rs:158
+#, rust-format
+msgid "in {}"
+msgstr "en {}"
+
+#: src/units/timestamp.rs:171
+msgid "Not a Unix timestamp or a recognised date"
+msgstr "No es una marca de tiempo Unix ni una fecha reconocida"
+
+#: src/units/timestamp.rs:175
+msgid "Unix (seconds)"
+msgstr "Unix (segundos)"
+
+#: src/units/timestamp.rs:179
+msgid "Unix (milliseconds)"
+msgstr "Unix (milisegundos)"
+
+#: src/units/timestamp.rs:183
+#, rust-format
+msgid "{} (ISO 8601)"
+msgstr "{} (ISO 8601)"
+
+#: src/units/timestamp.rs:184
+#, rust-format
+msgid "{} (RFC 2822)"
+msgstr "{} (RFC 2822)"
+
+#: src/units/timestamp.rs:185
+msgid "Relative"
+msgstr "Relativo"
+
+#: src/units/unit_converter.rs:19
+msgid "Millimeter"
+msgstr "Milímetro"
+
+#: src/units/unit_converter.rs:20
+msgid "Centimeter"
+msgstr "Centímetro"
+
+#: src/units/unit_converter.rs:21
+msgid "Meter"
+msgstr "Metro"
+
+#: src/units/unit_converter.rs:22
+msgid "Kilometer"
+msgstr "Kilómetro"
+
+#: src/units/unit_converter.rs:23
+msgid "Inch"
+msgstr "Pulgada"
+
+#: src/units/unit_converter.rs:24
+msgid "Foot"
+msgstr "Pie"
+
+#: src/units/unit_converter.rs:25
+msgid "Yard"
+msgstr "Yarda"
+
+#: src/units/unit_converter.rs:26
+msgid "Mile"
+msgstr "Milla"
+
+#: src/units/unit_converter.rs:27
+msgid "Nautical Mile"
+msgstr "Milla náutica"
+
+#: src/units/unit_converter.rs:31
+msgid "Milligram"
+msgstr "Miligramo"
+
+#: src/units/unit_converter.rs:32
+msgid "Gram"
+msgstr "Gramo"
+
+#: src/units/unit_converter.rs:33
+msgid "Kilogram"
+msgstr "Kilogramo"
+
+#: src/units/unit_converter.rs:34
+msgid "Tonne"
+msgstr "Tonelada"
+
+#: src/units/unit_converter.rs:35
+msgid "Ounce"
+msgstr "Onza"
+
+#: src/units/unit_converter.rs:36
+msgid "Pound"
+msgstr "Libra"
+
+#: src/units/unit_converter.rs:37
+msgid "Stone"
+msgstr "Stone"
+
+#: src/units/unit_converter.rs:41
+msgid "Celsius"
+msgstr "Celsius"
+
+#: src/units/unit_converter.rs:42
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+#: src/units/unit_converter.rs:43
+msgid "Kelvin"
+msgstr "Kelvin"
+
+#: src/units/unit_converter.rs:47
+msgid "Meter per second"
+msgstr "Metro por segundo"
+
+#: src/units/unit_converter.rs:48
+msgid "Kilometer per hour"
+msgstr "Kilómetro por hora"
+
+#: src/units/unit_converter.rs:49
+msgid "Mile per hour"
+msgstr "Milla por hora"
+
+#: src/units/unit_converter.rs:50
+msgid "Knot"
+msgstr "Nudo"
+
+#: src/units/unit_converter.rs:51
+msgid "Foot per second"
+msgstr "Pie por segundo"
+
+#: src/units/unit_converter.rs:55
+msgid "Square millimeter"
+msgstr "Milímetro cuadrado"
+
+#: src/units/unit_converter.rs:56
+msgid "Square centimeter"
+msgstr "Centímetro cuadrado"
+
+#: src/units/unit_converter.rs:57
+msgid "Square meter"
+msgstr "Metro cuadrado"
+
+#: src/units/unit_converter.rs:58
+msgid "Square kilometer"
+msgstr "Kilómetro cuadrado"
+
+#: src/units/unit_converter.rs:59
+msgid "Square inch"
+msgstr "Pulgada cuadrada"
+
+#: src/units/unit_converter.rs:60
+msgid "Square foot"
+msgstr "Pie cuadrado"
+
+#: src/units/unit_converter.rs:61
+msgid "Square yard"
+msgstr "Yarda cuadrada"
+
+#: src/units/unit_converter.rs:62
+msgid "Acre"
+msgstr "Acre"
+
+#: src/units/unit_converter.rs:63
+msgid "Hectare"
+msgstr "Hectárea"
+
+#: src/units/unit_converter.rs:64
+msgid "Square mile"
+msgstr "Milla cuadrada"
+
+#: src/units/unit_converter.rs:69
+msgid "Milliliter"
+msgstr "Mililitro"
+
+#: src/units/unit_converter.rs:70
+msgid "Liter"
+msgstr "Litro"
+
+#: src/units/unit_converter.rs:71
+msgid "Cubic meter"
+msgstr "Metro cúbico"
+
+#: src/units/unit_converter.rs:72
+msgid "Cubic centimeter"
+msgstr "Centímetro cúbico"
+
+#: src/units/unit_converter.rs:73
+msgid "Fluid ounce (US)"
+msgstr "Onza líquida (EE. UU.)"
+
+#: src/units/unit_converter.rs:74
+msgid "Cup (US)"
+msgstr "Taza (EE. UU.)"
+
+#: src/units/unit_converter.rs:75
+msgid "Pint (US)"
+msgstr "Pinta (EE. UU.)"
+
+#: src/units/unit_converter.rs:76
+msgid "Quart (US)"
+msgstr "Cuarto (EE. UU.)"
+
+#: src/units/unit_converter.rs:77
+msgid "Gallon (US)"
+msgstr "Galón (EE. UU.)"
+
+#: src/units/unit_converter.rs:78
+msgid "Tablespoon (US)"
+msgstr "Cucharada (EE. UU.)"
+
+#: src/units/unit_converter.rs:79
+msgid "Teaspoon (US)"
+msgstr "Cucharadita (EE. UU.)"
+
+#: src/units/unit_converter.rs:84
+msgid "Millisecond"
+msgstr "Milisegundo"
+
+#: src/units/unit_converter.rs:85
+msgid "Second"
+msgstr "Segundo"
+
+#: src/units/unit_converter.rs:89
+msgid "Week"
+msgstr "Semana"
+
+#: src/units/unit_converter.rs:90
+msgid "Month (avg)"
+msgstr "Mes (promedio)"
+
+#: src/units/unit_converter.rs:91
+msgid "Year"
+msgstr "Año"
+
+#: src/units/url_tools.rs:58
+msgid "The decoded bytes are not valid UTF-8"
+msgstr "Los bytes decodificados no son UTF-8 válido"
+
+#: src/units/url_tools.rs:65
+msgid "Scheme"
+msgstr "Esquema"
+
+#: src/units/url_tools.rs:67
+msgid "User"
+msgstr "Usuario"
+
+#: src/units/url_tools.rs:73
+msgid "Host"
+msgstr "Host"
+
+#: src/units/url_tools.rs:77
+msgid " (default)"
+msgstr " (predeterminado)"
+
+#: src/units/url_tools.rs:81
+msgid "Port"
+msgstr "Puerto"
+
+#: src/units/url_tools.rs:83
+msgid "Path"
+msgstr "Ruta"
+
+#: src/units/url_tools.rs:85
+msgid "Query"
+msgstr "Consulta"
+
+#: src/units/url_tools.rs:88
+msgid "Fragment"
+msgstr "Fragmento"
+
+#: src/units/url_tools.rs:91
+#, rust-format
+msgid "Param: {}"
+msgstr "Parámetro: {}"

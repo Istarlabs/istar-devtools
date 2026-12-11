@@ -17,7 +17,7 @@ fn encode_decode(engine: &impl Engine, input: &str, encode: bool) -> String {
         engine
             .decode(input)
             .map(|b| String::from_utf8_lossy(&b).to_string())
-            .unwrap_or_else(|_| "Invalid base64".to_string())
+            .unwrap_or_else(|_| tr!("Invalid base64"))
     }
 }
 

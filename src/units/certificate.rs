@@ -51,9 +51,9 @@ fn format_time(timestamp: i64) -> String {
 fn validity_text(not_after: i64, now: i64) -> String {
     let days = (not_after - now).div_euclid(86_400);
     if not_after < now {
-        format!("expired {} day(s) ago", -days)
+        tr!("expired {} day(s) ago", -days)
     } else {
-        format!("expires in {days} day(s)")
+        tr!("expires in {} day(s)", days)
     }
 }
 
@@ -81,31 +81,39 @@ fn general_name(name: &GeneralName) -> String {
 
 fn describe_certificate(der: &[u8], now: i64, rows: &mut Rows) -> Result<(), String> {
     let (_, certificate) =
-        X509Certificate::from_der(der).map_err(|e| format!("Not a valid certificate: {e}"))?;
+        X509Certificate::from_der(der).map_err(|e| tr!("Not a valid certificate: {}", e))?;
 
-    row(rows, "Subject", certificate.subject().to_string());
-    row(rows, "Issuer", certificate.issuer().to_string());
+    row(rows, &tr!("Subject"), certificate.subject().to_string());
+    row(rows, &tr!("Issuer"), certificate.issuer().to_string());
     if certificate.subject() == certificate.issuer() {
-        row(rows, "Self-signed", "yes (subject equals issuer)");
+        row(
+            rows,
+            &tr!("Self-signed"),
+            tr!("yes (subject equals issuer)"),
+        );
     }
-    row(rows, "Serial", certificate.raw_serial_as_string());
-    row(rows, "Version", format!("v{}", certificate.version().0 + 1));
+    row(rows, &tr!("Serial"), certificate.raw_serial_as_string());
+    row(
+        rows,
+        &tr!("Version"),
+        format!("v{}", certificate.version().0 + 1),
+    );
 
     let validity = certificate.validity();
     let not_before = validity.not_before.timestamp();
     let not_after = validity.not_after.timestamp();
-    row(rows, "Not before", format_time(not_before));
-    row(rows, "Not after", format_time(not_after));
+    row(rows, &tr!("Not before"), format_time(not_before));
+    row(rows, &tr!("Not after"), format_time(not_after));
     let status = if now < not_before {
-        "not valid yet".to_string()
+        tr!("not valid yet")
     } else {
         validity_text(not_after, now)
     };
-    row(rows, "Status", status);
+    row(rows, &tr!("Status"), status);
 
     row(
         rows,
-        "Signature algorithm",
+        &tr!("Signature algorithm"),
         algorithm_name(&certificate.signature_algorithm),
     );
     let public_key = certificate.public_key();
@@ -113,31 +121,31 @@ fn describe_certificate(der: &[u8], now: i64, rows: &mut Rows) -> Result<(), Str
         Ok(PublicKey::RSA(rsa)) => format!("{} bit", rsa.key_size()),
         Ok(PublicKey::EC(point)) => format!("{} bit", point.key_size()),
         Ok(PublicKey::DSA(_)) => "DSA".to_string(),
-        _ => "unknown size".to_string(),
+        _ => tr!("unknown size"),
     };
     row(
         rows,
-        "Public key",
+        &tr!("Public key"),
         format!("{} ({key_size})", algorithm_name(&public_key.algorithm)),
     );
 
     if let Ok(Some(san)) = certificate.subject_alternative_name() {
         let names: Vec<String> = san.value.general_names.iter().map(general_name).collect();
-        row(rows, "Subject alt. names", names.join(", "));
+        row(rows, &tr!("Subject alt. names"), names.join(", "));
     }
     if let Ok(Some(constraints)) = certificate.basic_constraints() {
         let mut text = if constraints.value.ca {
-            "CA".to_string()
+            tr!("CA")
         } else {
-            "not a CA".to_string()
+            tr!("not a CA")
         };
         if let Some(length) = constraints.value.path_len_constraint {
-            let _ = write!(text, ", path length {length}");
+            text.push_str(&tr!(", path length {}", length));
         }
-        row(rows, "Basic constraints", text);
+        row(rows, &tr!("Basic constraints"), text);
     }
     if let Ok(Some(usage)) = certificate.key_usage() {
-        row(rows, "Key usage", usage.value.to_string());
+        row(rows, &tr!("Key usage"), usage.value.to_string());
     }
     if let Ok(Some(extended)) = certificate.extended_key_usage() {
         let usage = extended.value;
@@ -155,7 +163,7 @@ fn describe_certificate(der: &[u8], now: i64, rows: &mut Rows) -> Result<(), Str
         .map(|(_, name)| name.to_string())
         .collect();
         names.extend(usage.other.iter().map(|oid| oid.to_id_string()));
-        row(rows, "Extended key usage", names.join(", "));
+        row(rows, &tr!("Extended key usage"), names.join(", "));
     }
 
     row(rows, "SHA-256", hex_fingerprint(&Sha256::digest(der)));
@@ -167,18 +175,14 @@ fn describe_certificate(der: &[u8], now: i64, rows: &mut Rows) -> Result<(), Str
 pub fn decode(text: &str, now: i64) -> Result<Rows, String> {
     let blocks: Vec<Pem> = Pem::iter_from_buffer(text.as_bytes())
         .collect::<Result<_, _>>()
-        .map_err(|e| format!("Invalid PEM: {e}"))?;
+        .map_err(|e| tr!("Invalid PEM: {}", e))?;
     if blocks.is_empty() {
-        return Err("No PEM block found (expected -----BEGIN ...-----)".to_string());
+        return Err(tr!("No PEM block found (expected -----BEGIN ...-----)"));
     }
 
     let mut rows = Rows::new();
     for (index, block) in blocks.iter().enumerate() {
-        row(
-            &mut rows,
-            &format!("Block {}", index + 1),
-            block.label.clone(),
-        );
+        row(&mut rows, &tr!("Block {}", index + 1), block.label.clone());
         match block.label.as_str() {
             "CERTIFICATE" | "TRUSTED CERTIFICATE" | "X509 CERTIFICATE" => {
                 describe_certificate(&block.contents, now, &mut rows)?;
@@ -186,11 +190,15 @@ pub fn decode(text: &str, now: i64) -> Result<Rows, String> {
             label => {
                 row(
                     &mut rows,
-                    "Size",
-                    format!("{} bytes (DER)", block.contents.len()),
+                    &tr!("Size"),
+                    tr!("{} bytes (DER)", block.contents.len()),
                 );
                 if label.contains("PRIVATE KEY") {
-                    row(&mut rows, "Note", "Private key: contents are not shown");
+                    row(
+                        &mut rows,
+                        &tr!("Note"),
+                        tr!("Private key: contents are not shown"),
+                    );
                 } else {
                     row(
                         &mut rows,

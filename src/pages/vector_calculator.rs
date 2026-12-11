@@ -170,7 +170,7 @@ fn do_calculate(app: &AppWindow, shared: &mut SharedCalcState) {
             let s = match scalar_str.trim().parse::<f64>() {
                 Ok(v) => v,
                 Err(e) => {
-                    state.set_result(error_result(format!("Scalar: {e}")));
+                    state.set_result(error_result(tr!("Scalar: {}", e)));
                     return;
                 }
             };
@@ -197,7 +197,7 @@ fn do_calculate(app: &AppWindow, shared: &mut SharedCalcState) {
             let normal = match vb.unwrap().normalize() {
                 Ok(n) => n,
                 Err(e) => {
-                    state.set_result(error_result(format!("Normal: {e}")));
+                    state.set_result(error_result(tr!("Normal: {}", e)));
                     return;
                 }
             };

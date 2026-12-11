@@ -130,15 +130,15 @@ fn map_algorithm(index: i32) -> Algorithm {
 fn decode_token(token: &str) -> Result<(String, String, String), String> {
     let parts: Vec<&str> = token.split('.').collect();
     if parts.len() != 3 {
-        return Err("Token must have three dot-separated segments".to_string());
+        return Err(tr!("Token must have three dot-separated segments"));
     }
 
-    let header = decode_segment_json(parts[0]).map_err(|e| format!("Header: {e}"))?;
-    let payload = decode_segment_json(parts[1]).map_err(|e| format!("Payload: {e}"))?;
+    let header = decode_segment_json(parts[0]).map_err(|e| tr!("Header: {}", e))?;
+    let payload = decode_segment_json(parts[1]).map_err(|e| tr!("Payload: {}", e))?;
 
     let signature_bytes = URL_SAFE_NO_PAD
         .decode(parts[2])
-        .map_err(|e| format!("Signature: {e}"))?;
+        .map_err(|e| tr!("Signature: {}", e))?;
     let signature = hex::encode(signature_bytes);
 
     Ok((header, payload, signature))
@@ -195,7 +195,7 @@ fn encode_token(
     header.alg = alg;
 
     let payload: Value =
-        serde_json::from_str(payload_json).map_err(|e| format!("Payload JSON: {e}"))?;
+        serde_json::from_str(payload_json).map_err(|e| tr!("Payload JSON: {}", e))?;
 
     let key = build_encoding_key(alg, secret)?;
     encode(&header, &payload, &key).map_err(|e| e.to_string())

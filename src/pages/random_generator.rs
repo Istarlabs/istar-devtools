@@ -56,11 +56,11 @@ fn generate_text(
 ) -> (String, String) {
     let length = match length_str.trim().parse::<usize>() {
         Ok(n) if n > 0 => n.min(10_000),
-        _ => return (String::new(), "Invalid length.".into()),
+        _ => return (String::new(), tr!("Invalid length.")),
     };
     let count = match count_str.trim().parse::<usize>() {
         Ok(n) if n > 0 => n.min(1_000),
-        _ => return (String::new(), "Invalid count.".into()),
+        _ => return (String::new(), tr!("Invalid count.")),
     };
 
     let mut pool: Vec<u8> = Vec::new();
@@ -70,7 +70,7 @@ fn generate_text(
     if special   { pool.extend((0x21u8..=0x7E).filter(|b| !b.is_ascii_alphanumeric())); }
 
     if pool.is_empty() {
-        return (String::new(), "Select at least one character set.".into());
+        return (String::new(), tr!("Select at least one character set."));
     }
 
     let mut rng = rand::thread_rng();
@@ -90,7 +90,7 @@ fn generate_numbers(
 ) -> (String, String) {
     let count = match count_str.trim().parse::<usize>() {
         Ok(n) if n > 0 => n.min(10_000),
-        _ => return (String::new(), "Invalid count.".into()),
+        _ => return (String::new(), tr!("Invalid count.")),
     };
 
     let mut rng = rand::thread_rng();
@@ -98,14 +98,14 @@ fn generate_numbers(
     if is_float {
         let min = match min_str.trim().parse::<f64>() {
             Ok(n) => n,
-            Err(_) => return (String::new(), "Invalid minimum.".into()),
+            Err(_) => return (String::new(), tr!("Invalid minimum.")),
         };
         let max = match max_str.trim().parse::<f64>() {
             Ok(n) => n,
-            Err(_) => return (String::new(), "Invalid maximum.".into()),
+            Err(_) => return (String::new(), tr!("Invalid maximum.")),
         };
         if min >= max {
-            return (String::new(), "Minimum must be < maximum.".into());
+            return (String::new(), tr!("Minimum must be < maximum."));
         }
         let decimals = decimals_str.trim().parse::<usize>().unwrap_or(2).min(10);
         let lines: Vec<String> = (0..count)
@@ -115,14 +115,14 @@ fn generate_numbers(
     } else {
         let min = match min_str.trim().parse::<i64>() {
             Ok(n) => n,
-            Err(_) => return (String::new(), "Invalid minimum.".into()),
+            Err(_) => return (String::new(), tr!("Invalid minimum.")),
         };
         let max = match max_str.trim().parse::<i64>() {
             Ok(n) => n,
-            Err(_) => return (String::new(), "Invalid maximum.".into()),
+            Err(_) => return (String::new(), tr!("Invalid maximum.")),
         };
         if min > max {
-            return (String::new(), "Minimum must be <= maximum.".into());
+            return (String::new(), tr!("Minimum must be <= maximum."));
         }
         let lines: Vec<String> = (0..count)
             .map(|_| rng.gen_range(min..=max).to_string())

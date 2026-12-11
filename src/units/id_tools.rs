@@ -50,7 +50,9 @@ pub fn decode_ulid(text: &str) -> Result<DecodedUlid, String> {
             .position(|&b| b as char == c.to_ascii_uppercase())
             .ok_or_else(|| format!("\"{c}\" is not a Crockford base32 character"))?;
         if index == 0 && digit > 7 {
-            return Err("The first character must be 0-7 (the value exceeds 128 bits)".to_string());
+            return Err(tr!(
+                "The first character must be 0-7 (the value exceeds 128 bits)"
+            ));
         }
         value = (value << 5) | digit as u128;
     }
@@ -65,17 +67,14 @@ pub fn ulid_rows(text: &str) -> Result<Vec<(String, String)>, String> {
     debug_assert!(decoded.timestamp_ms <= ULID_MAX_TIME);
     let time = DateTime::from_timestamp_millis(decoded.timestamp_ms as i64)
         .map(|t| t.format("%Y-%m-%d %H:%M:%S%.3f UTC").to_string())
-        .unwrap_or_else(|| "out of range".to_string());
+        .unwrap_or_else(|| tr!("out of range"));
     let value = (u128::from(decoded.timestamp_ms) << 80) | decoded.randomness;
     let uuid = uuid::Uuid::from_u128(value);
     Ok(vec![
-        ("Time".to_string(), time),
-        ("Unix (ms)".to_string(), decoded.timestamp_ms.to_string()),
-        (
-            "Randomness".to_string(),
-            format!("{:020x}", decoded.randomness),
-        ),
-        ("As UUID".to_string(), uuid.to_string()),
+        (tr!("Time"), time),
+        (tr!("Unix (ms)"), decoded.timestamp_ms.to_string()),
+        (tr!("Randomness"), format!("{:020x}", decoded.randomness)),
+        (tr!("As UUID"), uuid.to_string()),
     ])
 }
 
@@ -90,13 +89,13 @@ pub const NANOID_HEX: &str = "0123456789abcdef";
 fn alphabet_chars(alphabet: &str) -> Result<Vec<char>, String> {
     let chars: Vec<char> = alphabet.chars().collect();
     if chars.len() < 2 || chars.len() > 255 {
-        return Err("The alphabet needs between 2 and 255 characters".to_string());
+        return Err(tr!("The alphabet needs between 2 and 255 characters"));
     }
     let mut unique = chars.clone();
     unique.sort_unstable();
     unique.dedup();
     if unique.len() != chars.len() {
-        return Err("The alphabet must not repeat characters".to_string());
+        return Err(tr!("The alphabet must not repeat characters"));
     }
     Ok(chars)
 }
@@ -110,7 +109,7 @@ pub fn generate_nanoid(
 ) -> Result<String, String> {
     let chars = alphabet_chars(alphabet)?;
     if !(1..=1024).contains(&length) {
-        return Err("The length must be between 1 and 1024".to_string());
+        return Err(tr!("The length must be between 1 and 1024"));
     }
     let mask = (chars.len().next_power_of_two() - 1) as u8;
     let mut id = String::with_capacity(length);
@@ -138,7 +137,7 @@ pub fn snowflake_epoch(index: i32, custom: &str) -> Result<i64, String> {
         _ => custom
             .trim()
             .parse::<i64>()
-            .map_err(|_| "The custom epoch must be a Unix timestamp in milliseconds".to_string()),
+            .map_err(|_| tr!("The custom epoch must be a Unix timestamp in milliseconds")),
     }
 }
 
@@ -150,23 +149,14 @@ pub fn snowflake_rows(text: &str, epoch_ms: i64) -> Result<Vec<(String, String)>
     let timestamp = (id >> 22) as i64 + epoch_ms;
     let time = DateTime::from_timestamp_millis(timestamp)
         .map(|t| t.format("%Y-%m-%d %H:%M:%S%.3f UTC").to_string())
-        .unwrap_or_else(|| "out of range".to_string());
+        .unwrap_or_else(|| tr!("out of range"));
     Ok(vec![
-        ("Time".to_string(), time),
-        ("Unix (ms)".to_string(), timestamp.to_string()),
-        (
-            "Worker (5 bit)".to_string(),
-            ((id >> 17) & 0x1f).to_string(),
-        ),
-        (
-            "Process (5 bit)".to_string(),
-            ((id >> 12) & 0x1f).to_string(),
-        ),
-        (
-            "Machine (10 bit)".to_string(),
-            ((id >> 12) & 0x3ff).to_string(),
-        ),
-        ("Sequence".to_string(), (id & 0xfff).to_string()),
+        (tr!("Time"), time),
+        (tr!("Unix (ms)"), timestamp.to_string()),
+        (tr!("Worker (5 bit)"), ((id >> 17) & 0x1f).to_string()),
+        (tr!("Process (5 bit)"), ((id >> 12) & 0x1f).to_string()),
+        (tr!("Machine (10 bit)"), ((id >> 12) & 0x3ff).to_string()),
+        (tr!("Sequence"), (id & 0xfff).to_string()),
     ])
 }
 
@@ -174,7 +164,7 @@ pub fn snowflake_rows(text: &str, epoch_ms: i64) -> Result<Vec<(String, String)>
 pub fn snowflake_for_time(timestamp_ms: i64, epoch_ms: i64) -> Result<u64, String> {
     let offset = timestamp_ms - epoch_ms;
     if !(0..(1i64 << 41)).contains(&offset) {
-        return Err("The time is outside the 41-bit range of this epoch".to_string());
+        return Err(tr!("The time is outside the 41-bit range of this epoch"));
     }
     Ok((offset as u64) << 22)
 }

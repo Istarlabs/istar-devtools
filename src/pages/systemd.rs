@@ -49,7 +49,7 @@ pub fn register(app: &AppWindow) {
                 };
                 let state = ui.global::<SystemdState>();
                 match std::fs::write(&path, content.as_str()) {
-                    Ok(()) => set_status(&state, false, format!("Saved {}", path.display())),
+                    Ok(()) => set_status(&state, false, tr!("Saved {}", path.display())),
                     Err(e) => set_status(&state, true, format!("{}: {e}", path.display())),
                 }
             },
@@ -64,11 +64,7 @@ pub fn register(app: &AppWindow) {
             return;
         }
         let Some(dir) = target_dir(state.get_tab()) else {
-            set_status(
-                &state,
-                true,
-                "Cannot determine the config directory".to_string(),
-            );
+            set_status(&state, true, tr!("Cannot determine the config directory"));
             return;
         };
         let mut units = vec![(
@@ -101,7 +97,7 @@ pub fn register(app: &AppWindow) {
                         result.unwrap_or_default()
                     )
                 })
-                .map_err(|e| format!("Installed, but enabling {timer} failed: {e}"));
+                .map_err(|e| tr!("Installed, but enabling {} failed: {}", timer, e));
         }
         match result {
             Ok(message) => set_status(&state, false, message),
@@ -262,7 +258,7 @@ fn generate(state: &SystemdState) {
 /// Let systemd parse the schedule; a valid one shows the next elapse times, an invalid one the parser's message.
 fn set_calendar_preview(state: &SystemdState, schedule: &str) {
     match systemd::calendar_preview(schedule) {
-        Some(Ok(next)) => set_status(state, false, format!("Next: {next}")),
+        Some(Ok(next)) => set_status(state, false, tr!("Next: {}", next)),
         Some(Err(e)) => set_status(state, true, e),
         None => state.set_status("".to_shared_string()),
     }

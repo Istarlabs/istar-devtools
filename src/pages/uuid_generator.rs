@@ -99,20 +99,20 @@ fn generate_uuid(version_index: i32, namespace: Uuid, name: &str) -> Result<Uuid
         0 => Ok(Uuid::new_v1(Timestamp::now(NoContext), node_id())),
         1 => {
             if name.is_empty() {
-                return Err("Name required for v3.".into());
+                return Err(tr!("Name required for v3."));
             }
             Ok(Uuid::new_v3(&namespace, name.as_bytes()))
         }
         2 => Ok(Uuid::new_v4()),
         3 => {
             if name.is_empty() {
-                return Err("Name required for v5.".into());
+                return Err(tr!("Name required for v5."));
             }
             Ok(Uuid::new_v5(&namespace, name.as_bytes()))
         }
         4 => Ok(Uuid::new_v6(Timestamp::now(NoContext), node_id())),
         5 => Ok(Uuid::now_v7()),
-        _ => Err("Unknown version.".into()),
+        _ => Err(tr!("Unknown version.")),
     }
 }
 

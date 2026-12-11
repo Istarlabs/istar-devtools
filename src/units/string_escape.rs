@@ -147,9 +147,7 @@ fn hex_digits(
         }
     }
     if count < min {
-        Err(format!(
-            "Expected {min} hex digit(s) in the escape sequence"
-        ))
+        Err(tr!("Expected {} hex digit(s) in the escape sequence", min))
     } else {
         Ok(value)
     }
@@ -169,7 +167,9 @@ fn unescape_backslash(text: &str, style: Style) -> Result<String, String> {
             continue;
         }
 
-        let escape = chars.next().ok_or("The text ends with a lone backslash")?;
+        let escape = chars
+            .next()
+            .ok_or_else(|| tr!("The text ends with a lone backslash"))?;
         let simple = match escape {
             '\\' => Some('\\'),
             '"' => Some('"'),
@@ -200,7 +200,7 @@ fn unescape_backslash(text: &str, style: Style) -> Result<String, String> {
                 chars.next();
                 let value = hex_digits(&mut chars, 1, 6)?;
                 if chars.next() != Some('}') {
-                    return Err("Expected } to close \\u{...}".to_string());
+                    return Err(tr!("Expected } to close \\u{...}"));
                 }
                 value
             }
@@ -225,27 +225,26 @@ fn unescape_backslash(text: &str, style: Style) -> Result<String, String> {
                 }
                 continue;
             }
-            other => return Err(format!("Unknown escape sequence \\{other}")),
+            other => return Err(tr!("Unknown escape sequence \\{}", other)),
         };
 
         match (pending_high, code) {
             (Some(high), 0xDC00..=0xDFFF) => {
                 let combined = 0x10000 + ((high - 0xD800) << 10) + (code - 0xDC00);
-                out.push(char::from_u32(combined).ok_or("Invalid surrogate pair")?);
+                out.push(char::from_u32(combined).ok_or_else(|| tr!("Invalid surrogate pair"))?);
                 pending_high = None;
             }
             (Some(_), _) => {
                 return Err("A high surrogate must be followed by a low surrogate".to_string());
             }
             (None, 0xD800..=0xDBFF) => pending_high = Some(code),
-            (None, 0xDC00..=0xDFFF) => return Err("Unexpected low surrogate".to_string()),
-            (None, code) => {
-                out.push(char::from_u32(code).ok_or("Not a valid Unicode scalar value")?)
-            }
+            (None, 0xDC00..=0xDFFF) => return Err(tr!("Unexpected low surrogate")),
+            (None, code) => out
+                .push(char::from_u32(code).ok_or_else(|| tr!("Not a valid Unicode scalar value"))?),
         }
     }
     if pending_high.is_some() {
-        return Err("The text ends after a high surrogate".to_string());
+        return Err(tr!("The text ends after a high surrogate"));
     }
     Ok(out)
 }
@@ -255,7 +254,9 @@ fn unescape_regex(text: &str) -> Result<String, String> {
     let mut chars = text.chars();
     while let Some(c) = chars.next() {
         if c == '\\' {
-            let next = chars.next().ok_or("The text ends with a lone backslash")?;
+            let next = chars
+                .next()
+                .ok_or_else(|| tr!("The text ends with a lone backslash"))?;
             if next.is_alphanumeric() {
                 return Err(format!(
                     "\\{next} is a regex class or escape, not an escaped character"
@@ -279,7 +280,7 @@ fn unescape_shell(text: &str) -> Result<String, String> {
                 match chars.next() {
                     Some('\'') => break,
                     Some(c) => out.push(c),
-                    None => return Err("Unterminated single quote".to_string()),
+                    None => return Err(tr!("Unterminated single quote")),
                 }
             },
             '"' => loop {
@@ -291,13 +292,17 @@ fn unescape_shell(text: &str) -> Result<String, String> {
                             out.push('\\');
                             out.push(other);
                         }
-                        None => return Err("Unterminated double quote".to_string()),
+                        None => return Err(tr!("Unterminated double quote")),
                     },
                     Some(c) => out.push(c),
-                    None => return Err("Unterminated double quote".to_string()),
+                    None => return Err(tr!("Unterminated double quote")),
                 }
             },
-            '\\' => out.push(chars.next().ok_or("The text ends with a lone backslash")?),
+            '\\' => out.push(
+                chars
+                    .next()
+                    .ok_or_else(|| tr!("The text ends with a lone backslash"))?,
+            ),
             c => out.push(c),
         }
     }
