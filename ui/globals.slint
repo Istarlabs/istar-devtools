@@ -24,7 +24,15 @@ export global Base64State {
     in-out property <string> output;
     in-out property <bool> encode-mode: true;
     in-out property <bool> url-safe: false;
+    // The opened file, when the page works on one instead of the input text.
+    in-out property <string> file-path;
+    in-out property <string> file-info;
+    // The decoded output is not text: shown as a note, saved with save-output.
+    in-out property <bool> binary-output;
+    // The outcome of the last save-output.
+    in-out property <string> status;
     callback convert();
+    callback save-output();
     callback copy-output();
     callback paste-input();
     callback open-from-file();
@@ -42,6 +50,9 @@ export global HashGeneratorState {
     in-out property <string> input;
     in-out property <string> output;
     in-out property <int> selected-algorithm: 0;
+    // The opened file, when the page hashes one instead of the input text.
+    in-out property <string> file-path;
+    in-out property <string> file-info;
     callback convert(int);
     callback copy-output();
     callback paste-input();

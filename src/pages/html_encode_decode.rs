@@ -52,7 +52,7 @@ pub fn register(app: &AppWindow) {
         .on_open_from_file(move || {
             let ui_handle = ui_handle.clone();
             crate::background::open_and_read(
-                rfd::AsyncFileDialog::new().set_title("Select a file to import from."),
+                rfd::AsyncFileDialog::new().set_title(tr!("Select a file to import from")),
                 move |_, read| {
                     let Some(ui) = ui_handle.upgrade() else {
                         return;
